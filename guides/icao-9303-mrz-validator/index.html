@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICAO 9303 Passport MRZ Check Digit Algorithm &amp; Live Validator</title>
+  <meta name="description" content="Complete technical reference for ICAO Doc 9303 TD3 &amp; TD1 MRZ 7-3-1 Modulo-10 check digits, zero-dependency JavaScript source code, and free online validator.">
+  <link rel="canonical" href="https://kychelp.github.io/guides/icao-9303-mrz-validator/">
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#0f172a;line-height:1.7;}
+    h1{font-size:2rem;margin-bottom:8px;} h2{margin-top:32px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;}
+    code,pre{background:#f1f5f9;border-radius:6px;font-family:ui-monospace,Consolas,monospace;}
+    pre{padding:14px;overflow-x:auto;font-size:13px;}
+    .card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:18px 20px;margin:20px 0;}
+    .btn{display:inline-block;background:#0f172a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:10px;margin-top:8px;}
+    .btn-alt{background:#059669;}
+    input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-family:monospace;margin:6px 0 10px;}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+    th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;} th{background:#f8fafc;}
+  </style>
+</head>
+<body>
+  <p><a href="https://kychelp.github.io/">← Back to Directory</a></p>
+  <h1>ICAO Doc 9303 MRZ Check Digit (7-3-1 Modulo-10) Guide &amp; Validator</h1>
+  <p>Machine Readable Zones (MRZ) on international passports (<strong>TD3, 2×44 chars</strong>) and national ID cards (<strong>TD1, 3×30 chars</strong>) use OCR-B typography and a deterministic <strong>7-3-1 Modulo-10</strong> checksum algorithm defined in ICAO Doc 9303 Part 3.</p>
+
+  <div class="card">
+    <strong>Quick Browser Checksum Tester (100% Client-Side):</strong>
+    <label for="mrz-in">Enter MRZ field (e.g. <code>L898902C3</code> or <code>740812</code>):</label>
+    <input id="mrz-in" value="L898902C3" oninput="calcCd()">
+    <div>Computed Check Digit: <strong id="mrz-out" style="color:#059669;font-size:1.2rem;">6</strong></div>
+    <p style="margin:12px 0 0;font-size:14px;">
+      Need full TD3/TD1 two-line &amp; three-line parsing, composite checksum verification, and OCR-B preview?
+      <a href="https://www.filzra.com/en/mrz-tool/" target="_blank" rel="noopener"><strong>Open Filzra Free ICAO 9303 MRZ Validator →</strong></a>
+    </p>
+  </div>
+
+  <h2>1. Character Weight Table</h2>
+  <table>
+    <thead><tr><th>Character Range</th><th>Numeric Value</th><th>Weight Sequence</th></tr></thead>
+    <tbody>
+      <tr><td><code>0–9</code></td><td>0 to 9</td><td>Repeating <code>7, 3, 1</code></td></tr>
+      <tr><td><code>A–Z</code></td><td>10 (A) to 35 (Z)</td><td>Repeating <code>7, 3, 1</code></td></tr>
+      <tr><td><code>&lt;</code> (Filler)</td><td>0</td><td>Repeating <code>7, 3, 1</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Zero-Dependency JavaScript Implementation</h2>
+  <pre>const WEIGHTS = [7, 3, 1];
+function computeCheckDigit(str) {
+  let sum = 0;
+  for (let i = 0; i &lt; str.length; i++) {
+    const c = str[i].toUpperCase();
+    const v = c === '&lt;' ? 0 : (c &gt;= '0' &amp;&amp; c &lt;= '9' ? c.charCodeAt(0) - 48 : c.charCodeAt(0) - 55);
+    sum += v * WEIGHTS[i % 3];
+  }
+  return String(sum % 10);
+}</pre>
+  <p>Full Node.js + TypeScript package source is available in this repository under <code>packages/icao-9303-mrz-validator/</code>.</p>
+
+  <h2>3. Related Free Compliance &amp; Layout DevTools</h2>
+  <ul>
+    <li><a href="https://www.filzra.com/en/mrz-tool/">Filzra Free ICAO 9303 Passport MRZ Generator &amp; Validator</a> (TD3 / TD1 client-side verification)</li>
+    <li><a href="https://www.filzra.com/en/iban-tool/">ISO 13616 IBAN (MOD-97) &amp; SWIFT/BIC Format Checker</a> (70+ countries)</li>
+    <li><a href="https://www.filzra.com/en/dpi-tool/">CR80 / ID-3 / A4 300 &amp; 600 DPI Pixel Dimension Calculator</a></li>
+    <li><a href="https://www.filzra.com/en/tools/">Filzra All Free Client-Side Document &amp; Compliance Tools</a></li>
+    <li><a href="https://www.filzra.com/en/resource-category/passport/">Editable Passport Layout Specifications &amp; OCR-B Font Reference</a></li>
+  </ul>
+
+  <p>
+    <a class="btn btn-alt" href="https://www.filzra.com/en/mrz-tool/">Launch Full MRZ Validator</a>
+    <a class="btn" href="https://kychelp.github.io/guides/document-dpi-and-font-specs/">Read CR80 / 300DPI &amp; Font Specs →</a>
+  </p>
+
+  <script>
+    function calcCd() {
+      const s = (document.getElementById('mrz-in').value || '').trim().toUpperCase();
+      const w = [7, 3, 1];
+      let sum = 0;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        let v = 0;
+        if (c === '<') v = 0;
+        else if (c >= '0' && c <= '9') v = c.charCodeAt(0) - 48;
+        else if (c >= 'A' && c <= 'Z') v = c.charCodeAt(0) - 55;
+        else { document.getElementById('mrz-out').textContent = 'Invalid char: ' + c; return; }
+        sum += v * w[i % 3];
+      }
+      document.getElementById('mrz-out').textContent = s ? String(sum % 10) : '-';
+    }
+  </script>
+</body>
+</html>

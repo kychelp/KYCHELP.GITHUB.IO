@@ -44,3 +44,11 @@ Filzra 静态资源目录面向需要了解 KYC（Know Your Customer，了解你
 - [图片站点地图](https://kychelp.github.io/images-sitemap.xml)
 - [站点地图索引](https://kychelp.github.io/sitemap.xml)
 - [访问静态目录](https://kychelp.github.io/)
+
+## 开源校验代码与免费合规工具（Filzra DevTools）
+
+- 开源包：`packages/icao-9303-mrz-validator/`（零依赖 ICAO Doc 9303 TD3/TD1 MRZ 7-3-1 校验算法）
+- [ICAO 9303 MRZ 机读码算法指南与在线测试](https://kychelp.github.io/guides/icao-9303-mrz-validator/) · [Filzra 完整版 MRZ 校验器](https://www.filzra.com/en/mrz-tool/)
+- [ISO 7810 CR80 / 护照 / A4 300DPI 尺寸与字体规范表](https://kychelp.github.io/guides/document-dpi-and-font-specs/) · [Filzra 300DPI 像素换算器](https://www.filzra.com/en/dpi-tool/)
+- [Filzra 免费合规工具箱（IBAN / 商业发票 / POA / 余额核对）](https://www.filzra.com/en/tools/)
+- [Filzra 在线文档与 OCR 测试样张工作台](https://www.filzra.com/kyc/en/)

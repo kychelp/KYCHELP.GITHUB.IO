@@ -1,0 +1,27 @@
+{
+  "name": "icao-9303-mrz-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency ICAO Doc 9303 Passport (TD3) & ID Card (TD1) MRZ 7-3-1 Modulo-10 check digit calculator and parser.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "icao-9303",
+    "mrz",
+    "passport",
+    "check-digit",
+    "td3",
+    "td1",
+    "ocr",
+    "kyc",
+    "validator"
+  ],
+  "homepage": "https://www.filzra.com/en/mrz-tool/",
+  "author": "Filzra DevTools",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
