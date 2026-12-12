@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>前往外部官方源文件目录｜KYCHelp</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .go-wrap{max-width:640px;margin:64px auto;padding:0 16px}
+    .go-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+    .go-url{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all;color:#334155;margin:16px 0}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span>全球文档版式与合规结构研究库</span>
+      <span>外部资源跳转提示页</span>
+    </div>
+  </div>
+  <main class="go-wrap">
+    <div class="go-card">
+      <div class="tag">OUTBOUND RESOURCE NOTICE</div>
+      <h1 style="font-size:24px;margin:10px 0">即将前往外部官方源文件目录</h1>
+      <p class="muted">当前站点（kychelp.github.io）仅提供公开文档版式结构、字段拆解与合规研究参考，不提供文件下载或账号服务。点击下方按钮将离开本站，前往外部官方源文件目录。</p>
+      <div class="go-url" id="targetPreview">https://www.filzra.com/</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+        <a id="goBtn" class="btn primary" href="https://www.filzra.com/" rel="noopener nofollow">确认前往外部资源站 →</a>
+        <a class="btn" href="/">← 返回研究目录首页</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var BASE = 'https://www.filzra.com';
+      var p = new URLSearchParams(location.search);
+      var type = p.get('type') || 'home';
+      var id = (p.get('id') || '').replace(/[^a-zA-Z0-9._-]/g, '');
+      var target = BASE + '/';
+      if (type === 'resource' && id) target = BASE + '/resources/' + encodeURIComponent(id);
+      else if (type === 'vip') target = BASE + '/vip/';
+      else if (type === 'login') target = BASE + '/wp-login.php';
+      else if (type === 'register') target = BASE + '/wp-login.php?action=register';
+      else if (type === 'tools') target = BASE + '/tools/';
+      else if (type === 'services') target = BASE + '/services/';
+      document.getElementById('targetPreview').textContent = target;
+      document.getElementById('goBtn').href = target;
+    })();
+  </script>
+</body>
+</html>
