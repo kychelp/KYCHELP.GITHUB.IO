@@ -74,10 +74,19 @@ function renderArticleSection(row, related) {
     <div>${a.faq.map(item => `<div class="faq-item"><strong>${esc(item.q)}</strong><p class="muted" style="margin:0">${esc(item.a)}</p></div>`).join('')}</div>` : ''}
   </section>` : '';
 
+  const extraGuides = [];
+  if (row.documentType === 'Passport' || row.documentType === 'Identity Document') {
+    extraGuides.push('<a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照与证件 MRZ 机读码校验规则</a>');
+  }
+  if ((row.format || '').includes('PSD') || (row.format || '').includes('PDF')) {
+    extraGuides.push('<a href="/guides/document-dpi-and-font-specs/" style="color:var(--brand);text-decoration:underline">文档版面 DPI 分辨率与字体排版技术规范</a>');
+  }
+  extraGuides.push('<a href="/guides/claude-code-compliance-guide/" style="color:var(--brand);text-decoration:underline">Claude Code 合规使用与 Persona 身份核验机制完整指南</a>');
+
   const relatedHtml = related.length ? `<section class="related-section">
     <h2>相关资源推荐</h2>
     <div class="grid">${related.map(x => `<a class="card" href="/resources/${encodeURIComponent(x.seoSlug)}/"><div class="thumb">${x.image ? `<img loading="lazy" decoding="async" width="320" height="220" src="/assets/images/${encodeURIComponent(x.image)}" alt="${esc(x.title)}">` : ''}</div><div class="card-body"><div class="tag">${esc(x.country)} · ${esc(x.documentType)}</div><h3>${esc(x.title)}</h3><div class="meta">查看详情 →</div></div></a>`).join('')}</div>
-    <p class="muted" style="margin-top:14px">延伸阅读：<a href="/guides/claude-code-compliance-guide/" style="color:var(--brand);text-decoration:underline">Claude Code 合规使用与 Persona 身份核验机制完整指南</a></p>
+    <p class="muted" style="margin-top:14px">延伸阅读：${extraGuides.join(' · ')}</p>
   </section>` : '';
 
   return articleHtml + relatedHtml;
@@ -216,7 +225,14 @@ const firstImgRow = data.find(r => r.image);
 const homeOgImg = firstImgRow ? `${SITE}/assets/images/${encodeURIComponent(firstImgRow.image)}` : '';
 const catLinksHtml = [...byCategory.entries()].map(([cs, g]) => `<a href="/categories/${cs}/">${esc((CATEGORY_META[cs] || {}).zh || g.type)}（${g.rows.length}）</a>`).join(' · ');
 const featuredHtml = data.slice(0, 12).map(r => `<li><a href="/resources/${encodeURIComponent(r.seoSlug)}/">${esc(r.title)}</a>（${esc(r.country)} · ${esc(r.format || r.documentType)}）</li>`).join('');
-const homeHtml = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="description" content="Filzra 全球文件模板资源库，检索全球国家和地区的驾照、护照、ID 卡、水电账单、银行账单及证明文件模板，提供 PSD、Word、PDF 等格式结构解析与预览。"><link rel="canonical" href="${SITE}/"><meta property="og:type" content="website"><meta property="og:site_name" content="Filzra 全球文件模板资源库"><meta property="og:title" content="Filzra 全球文件模板资源库｜驾照、护照、ID卡与账单模板"><meta property="og:description" content="按国家/地区和文件类型检索驾照、护照、ID 卡、账单及证明文件模板，查看结构解析与预览图。"><meta property="og:url" content="${SITE}/">${homeOgImg ? `<meta property="og:image" content="${homeOgImg}">` : ''}<meta name="twitter:card" content="summary_large_image"><title>Filzra 全球文件模板资源库｜驾照、护照、ID卡与账单模板</title><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Filzra 全球文件模板资源库","url":"${SITE}/","description":"按国家/地区和文件类型检索全球文件模板目录及结构解析。","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"${SITE}/#/resources/{search_term_string}","query-input":"required name=search_term_string"}}</script></head><body><div id="app"><main class="page wrap"><h1>全球文件模板资源检索平台</h1><p>Filzra 资源目录按国家/地区和文件类型整理驾照、ID 卡、护照、水电账单、银行账单、收入及存款证明等 ${data.length} 条模板结构解析，支持检索 PSD、Word、PDF 等格式条目并查看预览。</p><p>该静态目录用于浏览资源介绍、字段拆解与预览；登录、注册、购买、会员和下载请前往 <a href="https://www.filzra.com/">Filzra 官方网站</a>。</p><nav aria-label="主要资源分类">${catLinksHtml} · <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与 Persona 核验指南</a></nav>${countryNavLinks.length ? `<nav aria-label="主要国家地区" style="margin-top:10px">${countryNavLinks.join(' · ')}</nav>` : ''}<section style="margin-top:20px"><h2>精选模板与结构解析</h2><ul>${featuredHtml}</ul></section></main></div><script src="/app.js" defer></script></body></html>`;
+const guidesDir = path.join(ROOT, 'guides');
+const guideSlugs = fs.existsSync(guidesDir)
+  ? fs.readdirSync(guidesDir).filter(d => fs.existsSync(path.join(guidesDir, d, 'index.html')))
+  : [];
+const guideUrls = guideSlugs.map(g => `${SITE}/guides/${encodeURIComponent(g)}/`);
+const guideLinksHtml = guideSlugs.map(g => `<a href="/guides/${encodeURIComponent(g)}/">${esc(g)}</a>`).join(' · ');
+
+const homeHtml = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="description" content="Filzra 全球文件模板资源库，检索全球国家和地区的驾照、护照、ID 卡、水电账单、银行账单及证明文件模板，提供 PSD、Word、PDF 等格式结构解析与预览。"><link rel="canonical" href="${SITE}/"><meta property="og:type" content="website"><meta property="og:site_name" content="Filzra 全球文件模板资源库"><meta property="og:title" content="Filzra 全球文件模板资源库｜驾照、护照、ID卡与账单模板"><meta property="og:description" content="按国家/地区和文件类型检索驾照、护照、ID 卡、账单及证明文件模板，查看结构解析与预览图。"><meta property="og:url" content="${SITE}/">${homeOgImg ? `<meta property="og:image" content="${homeOgImg}">` : ''}<meta name="twitter:card" content="summary_large_image"><title>Filzra 全球文件模板资源库｜驾照、护照、ID卡与账单模板</title><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Filzra 全球文件模板资源库","url":"${SITE}/","description":"按国家/地区和文件类型检索全球文件模板目录及结构解析。","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"${SITE}/#/resources/{search_term_string}","query-input":"required name=search_term_string"}}</script></head><body><div id="app"><main class="page wrap"><h1>全球文件模板资源检索平台</h1><p>Filzra 资源目录按国家/地区和文件类型整理驾照、ID 卡、护照、水电账单、银行账单、收入及存款证明等 ${data.length} 条模板结构解析，支持检索 PSD、Word、PDF 等格式条目并查看预览。</p><p>该静态目录用于浏览资源介绍、字段拆解与预览；登录、注册、购买、会员和下载请前往 <a href="https://www.filzra.com/">Filzra 官方网站</a>。</p><nav aria-label="主要资源分类">${catLinksHtml}</nav>${guideLinksHtml ? `<nav aria-label="技术与合规指南" style="margin-top:10px">专题指南：${guideLinksHtml}</nav>` : ''}${countryNavLinks.length ? `<nav aria-label="主要国家地区" style="margin-top:10px">${countryNavLinks.join(' · ')}</nav>` : ''}<section style="margin-top:20px"><h2>精选模板与结构解析</h2><ul>${featuredHtml}</ul></section></main></div><script src="/app.js" defer></script></body></html>`;
 fs.writeFileSync(path.join(ROOT, 'index.html'), homeHtml);
 
 const searchIndex = data.map(r => ({
@@ -228,7 +244,7 @@ fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(searchInde
 const buildDate = new Date().toISOString().slice(0, 10);
 const urls = [
   `${SITE}/`,
-  `${SITE}/guides/claude-code-compliance-guide/`,
+  ...guideUrls,
   ...categoryUrls,
   ...countryUrls,
   ...data.map(row => `${SITE}/resources/${encodeURIComponent(row.seoSlug)}/`)
