@@ -1020,7 +1020,6 @@ https://kychelp.github.io/resources/nigeria-passport-ps-photoshop-psd/
 https://kychelp.github.io/guides/claude-code-compliance-guide/
 https://kychelp.github.io/guides/document-dpi-and-font-specs/
 https://kychelp.github.io/guides/icao-9303-mrz-validator/
-https://kychelp.github.io/
 https://kychelp.github.io/categories/proof-of-address/
 https://kychelp.github.io/categories/template/
 https://kychelp.github.io/categories/software/
@@ -1046,3 +1045,4 @@ https://kychelp.github.io/countries/vietnam/
 https://kychelp.github.io/countries/japan/
 https://kychelp.github.io/countries/poland/
 https://kychelp.github.io/countries/singapore/
+https://kychelp.github.io/
