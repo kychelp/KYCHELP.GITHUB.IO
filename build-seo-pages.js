@@ -248,14 +248,17 @@ const searchIndex = data.map(r => ({
 fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(searchIndex));
 
 const buildDate = new Date().toISOString().slice(0, 10);
-const urls = [
-  `${SITE}/`,
-  ...guideUrls,
-  ...categoryUrls,
-  ...countryUrls,
-  ...data.map(row => `${SITE}/resources/${encodeURIComponent(row.seoSlug)}/`)
+const urlEntries = [
+  ...data.map(row => ({ loc: `${SITE}/resources/${encodeURIComponent(row.seoSlug)}/`, changefreq: 'monthly', priority: '0.6' })),
+  ...guideUrls.map(loc => ({ loc, changefreq: 'weekly', priority: '0.8' })),
+  { loc: `${SITE}/`, changefreq: 'daily', priority: '1.0' },
+  ...categoryUrls.map(loc => ({ loc, changefreq: 'weekly', priority: '0.4' })),
+  ...countryUrls.map(loc => ({ loc, changefreq: 'weekly', priority: '0.4' }))
 ];
-const pageXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${esc(url)}</loc><lastmod>${buildDate}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+const urls = urlEntries.map(u => u.loc);
+const urlsetBody = urlEntries.map(u => `  <url>\n    <loc>${esc(u.loc)}</loc>\n    <lastmod>${buildDate}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
+const directSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsetBody}\n</urlset>\n`;
+const pageXml = directSitemapXml;
 const imageRows = data.filter(row => row.image);
 const imageXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${imageRows.map(row => {
   const pageUrl = `${SITE}/resources/${encodeURIComponent(row.seoSlug)}/`;
@@ -263,10 +266,9 @@ const imageXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
   const caption = (row.summary || `${row.title}（${row.country} · ${row.format || row.documentType} 版式预览图）`).slice(0, 200);
   return `  <url><loc>${esc(pageUrl)}</loc><lastmod>${buildDate}</lastmod><image:image><image:loc>${esc(imageUrl)}</image:loc><image:title>${esc(row.title)}</image:title><image:caption>${esc(caption)}</image:caption></image:image></url>`;
 }).join('\n')}\n</urlset>\n`;
-const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE}/pages-sitemap.xml</loc><lastmod>${buildDate}</lastmod></sitemap>\n  <sitemap><loc>${SITE}/images-sitemap.xml</loc><lastmod>${buildDate}</lastmod></sitemap>\n</sitemapindex>\n`;
 fs.writeFileSync(path.join(ROOT, 'pages-sitemap.xml'), pageXml);
 fs.writeFileSync(path.join(ROOT, 'images-sitemap.xml'), imageXml);
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapIndex);
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), directSitemapXml);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(ROOT, 'data.json'), JSON.stringify(data));
-console.log(JSON.stringify({ generatedPages: generated, generatedCategories, generatedCountries, searchIndexKB: Math.round(fs.statSync(path.join(ROOT, 'search-index.json')).size / 1024), pageUrls: urls.length, imageUrls: imageRows.length, sitemapIndexEntries: 2, sitemaps: ['sitemap.xml', 'pages-sitemap.xml', 'images-sitemap.xml'], robots: 'robots.txt' }));
+console.log(JSON.stringify({ generatedPages: generated, generatedCategories, generatedCountries, searchIndexKB: Math.round(fs.statSync(path.join(ROOT, 'search-index.json')).size / 1024), pageUrls: urls.length, imageUrls: imageRows.length, sitemaps: ['sitemap.xml', 'pages-sitemap.xml', 'images-sitemap.xml'], robots: 'robots.txt' }));
