@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://kychelp.github.io/sitemap.xml
 Sitemap: https://kychelp.github.io/sitemap.txt
+Sitemap: https://kychelp.github.io/images-sitemap.xml
