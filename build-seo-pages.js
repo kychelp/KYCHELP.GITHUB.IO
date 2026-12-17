@@ -269,6 +269,7 @@ const imageXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
 fs.writeFileSync(path.join(ROOT, 'pages-sitemap.xml'), pageXml);
 fs.writeFileSync(path.join(ROOT, 'images-sitemap.xml'), imageXml);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), directSitemapXml);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, 'sitemap.txt'), urls.join('\n') + '\n');
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap.txt\n`);
 fs.writeFileSync(path.join(ROOT, 'data.json'), JSON.stringify(data));
-console.log(JSON.stringify({ generatedPages: generated, generatedCategories, generatedCountries, searchIndexKB: Math.round(fs.statSync(path.join(ROOT, 'search-index.json')).size / 1024), pageUrls: urls.length, imageUrls: imageRows.length, sitemaps: ['sitemap.xml', 'pages-sitemap.xml', 'images-sitemap.xml'], robots: 'robots.txt' }));
+console.log(JSON.stringify({ generatedPages: generated, generatedCategories, generatedCountries, searchIndexKB: Math.round(fs.statSync(path.join(ROOT, 'search-index.json')).size / 1024), pageUrls: urls.length, imageUrls: imageRows.length, sitemaps: ['sitemap.xml', 'sitemap.txt', 'pages-sitemap.xml', 'images-sitemap.xml'], robots: 'robots.txt' }));
