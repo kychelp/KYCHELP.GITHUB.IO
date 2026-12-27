@@ -3,5 +3,6 @@ Allow: /
 
 Sitemap: https://kychelp.github.io/sitemap-index.xml
 Sitemap: https://kychelp.github.io/sitemap.xml
+Sitemap: https://kychelp.github.io/atom.xml
 Sitemap: https://kychelp.github.io/sitemap.txt
 Sitemap: https://kychelp.github.io/images-sitemap.xml
