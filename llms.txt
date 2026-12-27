@@ -1,0 +1,43 @@
+# KYCHelp｜文档版式与 UI 原型视觉研究目录
+
+> 静态文档版式结构、字段拆解与技术规范参考库（仅限 UI 原型、OCR 研究与合规教育展示；严禁用于真实 KYC/KYB 核验或账号注册）。
+
+## 技术工具与专题规范
+- [ICAO 9303 护照与证件 MRZ 校验器](https://kychelp.github.io/guides/icao-9303-mrz-validator/): TD3/TD1 机读区 7-3-1 模 10 校验算法与在线测试
+- [ISO 7810 证件与 A4 300/600 DPI 像素规范](https://kychelp.github.io/guides/document-dpi-and-font-specs/): CR80、护照与账单物理尺寸及 OCR-B 字体标准
+- [Claude Code 合规使用与 Persona 核验机制](https://kychelp.github.io/guides/claude-code-compliance-guide/): 平台风控逻辑与正规核验说明
+- [项目用途与限制](https://kychelp.github.io/about/)
+- [图片版权与许可说明](https://kychelp.github.io/license/)
+
+## 分类目录（8 大类）
+- [水电账单与地址证明（366）](https://kychelp.github.io/categories/proof-of-address/)
+- [企业注册、授权书与证书模板（210）](https://kychelp.github.io/categories/template/)
+- [文档工具与软件（4）](https://kychelp.github.io/categories/software/)
+- [银行账单与信用卡（64）](https://kychelp.github.io/categories/financial-document/)
+- [驾照模板（180）](https://kychelp.github.io/categories/driver-license/)
+- [护照模板（115）](https://kychelp.github.io/categories/passport/)
+- [ID 卡与身份证模板（79）](https://kychelp.github.io/categories/identity-document/)
+- [收入及存款证明（1）](https://kychelp.github.io/categories/income-document/)
+
+## 国家/地区图集（主要地区）
+- [美国（305）](https://kychelp.github.io/countries/united-states/)
+- [中国（142）](https://kychelp.github.io/countries/china/)
+- [英国（66）](https://kychelp.github.io/countries/united-kingdom/)
+- [加拿大（30）](https://kychelp.github.io/countries/canada/)
+- [印度（25）](https://kychelp.github.io/countries/india/)
+- [澳大利亚（24）](https://kychelp.github.io/countries/australia/)
+- [德国（20）](https://kychelp.github.io/countries/germany/)
+- [法国（19）](https://kychelp.github.io/countries/france/)
+- [俄罗斯（16）](https://kychelp.github.io/countries/russia/)
+- [印度尼西亚（13）](https://kychelp.github.io/countries/indonesia/)
+- [意大利（13）](https://kychelp.github.io/countries/italy/)
+- [菲律宾（13）](https://kychelp.github.io/countries/philippines/)
+- [马来西亚（11）](https://kychelp.github.io/countries/malaysia/)
+- [越南（11）](https://kychelp.github.io/countries/vietnam/)
+- [日本（10）](https://kychelp.github.io/countries/japan/)
+- [波兰（10）](https://kychelp.github.io/countries/poland/)
+- [新加坡（10）](https://kychelp.github.io/countries/singapore/)
+
+## 站点地图
+- https://kychelp.github.io/sitemap.xml
+- https://kychelp.github.io/images-sitemap.xml
