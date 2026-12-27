@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>项目用途与限制｜KYCHelp 文档版式视觉研究目录</title>
+  <meta name="description" content="了解 KYCHelp 静态文档版式视觉目录的内容、检索功能、非生产设计研究用途及明确使用限制。目录预览不是有效凭证，严禁用于 KYC/KYB、身份核验或账号注册。">
+  <link rel="canonical" href="https://kychelp.github.io/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="KYCHelp｜文档版式与 UI 原型视觉研究目录">
+  <meta property="og:url" content="https://kychelp.github.io/about/">
+  <meta property="og:title" content="项目用途与限制｜KYCHelp 文档版式视觉研究目录">
+  <meta property="og:description" content="了解 KYCHelp 静态文档版式视觉目录的内容、检索功能、非生产设计研究用途及明确使用限制。目录预览不是有效凭证，严禁用于 KYC/KYB、身份核验或账号注册。">
+  
+  <meta name="twitter:card" content="summary">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
+  <link rel="stylesheet" href="/styles.css?v=20261227d">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"KYCHelp 项目用途与限制","url":"https://kychelp.github.io/about/","description":"KYCHelp 静态文档版式视觉研究目录的内容与使用范围说明。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"KYCHelp｜文档版式与 UI 原型视觉研究目录","url":"https://kychelp.github.io/"}}</script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="wrap nav">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
+          <a href="/">首页</a>
+          <a href="/#/resources">资源库</a>
+          <a href="/#/directory">分类目录</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
+        <div class="actions">
+          <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
+    </header>
+    <main class="page wrap">
+  <div class="crumb"><a href="/">首页</a> / <span>项目说明</span></div>
+  <article class="seo-article">
+    <h1>KYCHelp 文档版式视觉研究目录</h1>
+    <p>KYCHelp 是一个以静态页面呈现的全球文档版式与界面信息架构研究目录。内容按国家和文档类别组织，展示公开条目的标题、格式标签、结构字段拆解及预览图，供 UI/UX 原型设计、OCR 字段提取测试与合规培训参考。</p>
+    <h2>目录内容与功能</h2>
+    <ul>
+      <li>按 8 大核心文档分类与主要国家/地区枢纽快速浏览版式结构与字段布局。</li>
+      <li>支持站内实时检索（快捷键 <code>/</code>），按国家、银行/机构名或文件格式精准筛选。</li>
+      <li>内置 ICAO 9303 MRZ 机读码校验工具、ISO 7810 DPI 像素规范与各国官方机构正规获取指引。</li>
+      <li>本网站不提供在线身份认证、真实性鉴定、审批或账户注册服务。</li>
+    </ul>
+    <h2>使用范围与限制</h2>
+    <p>本目录、预览图及相关说明不是由证件签发机关、金融机构或服务平台签发的原始凭证，也不证明个人或企业的身份、地址、收入、账户或经营状态。内容仅用于一般视觉研究、OCR 沙盒测试、教学讲解和明显标注为虚构内容的非生产 UI 原型。</p>
+    <p><strong>严禁将目录内容或其修改版本用于真实 KYC/KYB 实名认证、身份或地址核验、账号注册、支付开通、平台审核或账户恢复；严禁提交给交易所、金融机构、电商平台、AI/云服务或任何要求真实身份/企业核验的机构。</strong></p>
+    <p>需要办理真实业务时，请直接通过各条目文末标注的官方权威机构渠道提交真实、准确且有效的材料。</p>
+    <h2>站内索引与合规声明</h2>
+    <p>本站全部目录页、分类枢纽页、国家枢纽页与版式解析详情页均明确标注非生产研究属性与官方正规办理指引，原始高清源文件归属外部官方目录并通过统一中转说明页访问。</p>
+    <p><a class="btn primary" href="/">返回 KYCHelp 首页</a></p>
+  </article>
+</main>
+
+    <footer class="footer">
+      <div class="wrap footgrid">
+        <div>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
+        </div>
+        <div>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
+          <a href="/categories/identity-document/">ID 卡与身份证</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
+        </div>
+        <div>
+          <h3>技术专题与规范</h3>
+          <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
+          <a href="/about/">目录用途与限制</a>
+        </div>
+        <div>
+          <h3>外部归属与索引</h3>
+          <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
+          <a href="/license/">图片许可说明</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
+        </div>
+      </div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
+    </footer>
+  </div>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
+  
+</body>
+</html>
