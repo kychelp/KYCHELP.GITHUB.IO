@@ -547,25 +547,31 @@ img { max-width: 100%; }
 .detail-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .detail-cta .btn { padding: 11px 22px; font-size: 14.5px; }
 
-/* Article & Accordion FAQ */
+/* Article & Accordion FAQ (Apple Centered Editorial Column) */
 .seo-article {
   background: var(--surface);
   border-radius: 22px;
-  padding: 32px 36px;
+  padding: 40px 36px;
   margin-top: 24px;
   box-shadow: var(--shadow-card);
+}
+.seo-article > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .seo-article h2 {
   font-size: 21px;
   letter-spacing: -0.022em;
   font-weight: 700;
-  margin: 32px 0 14px;
+  margin-top: 32px;
+  margin-bottom: 14px;
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
 .seo-article h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
-.seo-article p, .seo-article li { color: var(--ink-2); max-width: 72ch; font-size: 15px; }
-.seo-article ul { padding-left: 20px; }
+.seo-article p, .seo-article li { color: var(--ink-2); font-size: 15px; line-height: 1.75; }
+.seo-article ul { padding-left: 22px; }
 .seo-article li { margin-bottom: 8px; }
 
 .field-table {
@@ -642,6 +648,14 @@ img { max-width: 100%; }
 
 .related-section { margin-top: 36px; }
 .related-section h2 { font-size: 22px; letter-spacing: -0.025em; margin: 0 0 18px; }
+.related-section .masonry {
+  column-count: initial;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.related-section .pin { margin-bottom: 0; }
 
 .filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 22px; }
 .filters input {
@@ -755,6 +769,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 1120px) {
   .masonry { column-count: 3; }
+  .related-section .masonry { grid-template-columns: repeat(3, 1fr); }
   .nav-search { max-width: 220px; }
 }
 @media (max-width: 860px) {
@@ -770,6 +785,7 @@ img { max-width: 100%; }
   .wrap { width: calc(100% - 24px); }
   .apple-hero { padding: 22px 0 16px; }
   .masonry { column-count: 2; column-gap: 12px; }
+  .related-section .masonry { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .pin { margin-bottom: 12px; border-radius: 14px; }
   .pin-media { padding: 6px 6px 0; }
   .pin-caption { padding: 9px 10px 11px; }
