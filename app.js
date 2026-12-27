@@ -1,26 +1,95 @@
+'use strict';
+
 let data = [];
-const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const byId = id => data.find(x => x.seoSlug === id || x.id === id);
-const slug = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-|-$/g,'');
+const slug = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-').replace(/^-|-$/g, '');
 const image = r => r && (r.image ? '/assets/images/' + encodeURIComponent(r.image) : (r.remoteImage || ''));
 const description = r => r.summary || `${r.title}｜${r.country} · ${r.documentType} 版式结构与字段参考条目。`;
-function nav(active='') {
-  return `<div class="topbar"><div class="wrap"><span>文档版式与 UI 原型视觉研究目录</span><span>静态预览 · 非认证用途</span></div></div><header class="header"><div class="wrap nav"><a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a><nav class="menu"><a class="${active==='home'?'active':''}" href="/">首页</a><a href="/#/resources">资源库</a><a href="/#/directory">分类目录</a><a href="/guides/icao-9303-mrz-validator/">MRZ 技术说明</a><a href="/guides/document-dpi-and-font-specs/">DPI 规范</a><a href="/about/">项目说明</a></nav><div class="actions"><a class="btn primary" href="/go/?type=home" rel="nofollow">外部目录说明</a></div></div></header>`;
+
+function fmtBadge(fmt) {
+  const f = String(fmt || '').toUpperCase();
+  if (f.includes('PSD')) return '<span class="fmt-badge fmt-psd">PSD</span>';
+  if (f.includes('PDF')) return '<span class="fmt-badge fmt-pdf">PDF</span>';
+  if (f.includes('AI') || f.includes('EPS')) return '<span class="fmt-badge fmt-ai">AI</span>';
+  if (f.includes('WORD') || f.includes('DOC')) return '<span class="fmt-badge fmt-word">WORD</span>';
+  return `<span class="fmt-badge">${esc(f.slice(0, 6) || 'DOC')}</span>`;
 }
+
+function nav(active = '') {
+  return `<header class="header"><div class="wrap nav"><a class="logo" href="/"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo"><span>KYCHelp</span></a><nav class="menu" aria-label="主导航"><a class="${active === 'home' ? 'active' : ''}" href="/">首页</a><a class="${active === 'resources' ? 'active' : ''}" href="/#/resources">资源库</a><a class="${active === 'directory' ? 'active' : ''}" href="/#/directory">分类目录</a><a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a><a href="/guides/document-dpi-and-font-specs/">DPI 规范</a><a href="/about/">项目说明</a></nav><form class="nav-search" role="search" onsubmit="event.preventDefault();goSearch();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式"></form><div class="actions"><a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a><button class="menu-toggle" type="button" aria-label="展开导航菜单" onclick="document.getElementById('mobileDrawer').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div><div id="mobileDrawer" class="mobile-drawer"><div class="mobile-drawer-links"><a href="/">首页图库</a><a href="/#/resources">全部资源库</a><a href="/#/directory">国家与分类</a><a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a><a href="/guides/document-dpi-and-font-specs/">DPI 规范</a><a href="/about/">项目说明</a></div></div></header>`;
+}
+
 function foot() {
-  return `<footer class="footer"><div class="wrap footgrid"><div><div class="logo" style="color:#fff">KYCHelp</div><p>静态文档版式视觉目录，用于一般视觉研究与非生产 UI 原型参考，不提供真实凭证或身份核验服务。</p></div><div><h3>目录分类</h3><a href="/categories/driver-license/">版式目录 A</a><a href="/categories/passport/">版式目录 B</a><a href="/categories/identity-document/">版式目录 C</a><a href="/categories/financial-document/">版式目录 D</a></div><div><h3>项目资料</h3><a href="/guides/icao-9303-mrz-validator/">技术说明 1</a><a href="/guides/document-dpi-and-font-specs/">技术说明 2</a><a href="/about/">项目用途与限制</a></div><div><h3>外部链接与索引</h3><a href="https://www.filzra.com/" rel="noopener nofollow">外部来源说明</a><a href="/license/">图片许可说明</a><a href="/go/?type=home" rel="nofollow">跳转说明</a><a href="/sitemap.xml">站点地图 (XML)</a><a href="/images-sitemap.xml">图片地图 (XML)</a><a href="/sitemap.txt">站点地图 (TXT)</a></div></div><div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 仅供一般视觉研究与非生产原型参考 · 严禁用于 KYC/KYB、身份核验或账号注册</small></div></footer>`;
+  return `<footer class="footer"><div class="wrap footgrid"><div><a class="logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo"><span>KYCHelp</span></a><p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p></div><div><h3>核心文档分类</h3><a href="/categories/proof-of-address/">水电账单与地址证明</a><a href="/categories/driver-license/">驾照模板</a><a href="/categories/passport/">护照模板</a><a href="/categories/identity-document/">ID 卡与身份证</a><a href="/categories/financial-document/">银行账单与信用卡</a></div><div><h3>技术专题与规范</h3><a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a><a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a><a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a><a href="/about/">目录用途与限制</a></div><div><h3>外部归属与索引</h3><a href="https://www.filzra.com/" rel="noopener">官方源文件目录</a><a href="/license/">图片许可说明</a><a href="/sitemap-index.xml">站点地图索引 (XML)</a><a href="/sitemap.xml">全站地图 (XML)</a><a href="/atom.xml">Atom 订阅源</a></div></div><div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div></footer>`;
 }
-function card(r){return `<a class="pin" href="/resources/${encodeURIComponent(r.seoSlug||r.id)}/" title="${esc(r.title)}"><div class="pin-media">${image(r)?`<img loading="lazy" decoding="async" width="320" height="220" src="${image(r)}" alt="${esc(r.title)} - ${esc(r.country)} ${esc(r.format||r.documentType)} 版式预览图">`:''}<div class="pin-overlay"><h3>${esc(r.title)}</h3><span>${esc(r.country)} · ${esc(r.format||r.documentType)}</span></div></div></a>`;}
-function home(){
-  const imgs=data.filter(x=>x.image);
-  return nav('home')+`<main><section class="gallery-bar"><div class="wrap"><div class="gallery-top"><h1>文档版式图库 <span class="gallery-count">${data.length.toLocaleString()} 张 · ${new Set(data.map(x=>x.country)).size} 国家</span></h1><div class="gallery-search"><input id="homeSearch" placeholder="搜索文档、国家或格式（如 Passport / PDF / Chase）"><button class="btn primary" onclick="goSearch()">搜索</button></div></div><p class="muted">本目录仅供一般视觉研究与非生产 UI 原型参考；预览不是有效凭证，严禁用于 KYC/KYB、身份核验或账号注册。<a href="/about/">项目用途说明</a></p><div class="quick"><a class="chip" href="/#/resources">全部 (${data.length})</a><a class="chip" href="/categories/driver-license/">驾照</a><a class="chip" href="/categories/passport/">护照</a><a class="chip" href="/categories/identity-document/">ID卡</a><a class="chip" href="/categories/financial-document/">银行账单</a><a class="chip" href="/categories/proof-of-address/">水电账单</a><a class="chip" href="/categories/template/">企业与证书</a></div></div></section><section class="section wrap" style="padding-top:18px"><div class="masonry">${imgs.slice(0,48).map(card).join('')}</div><div style="text-align:center;margin-top:22px"><a class="btn primary" href="/#/resources">浏览全部 ${data.length} 张图谱 →</a></div></section><section class="section wrap"><div class="section-head"><div><h2>技术说明与视觉参考</h2><div class="muted">公开规范阅读与非生产界面原型参考</div></div></div><div class="guide-grid"><a class="guide-card" href="/guides/icao-9303-mrz-validator/"><div><div class="tag">TECHNICAL SPEC</div><h3>ICAO 9303 护照 MRZ 校验算法与在线工具</h3><p class="muted">TD3/TD1 机读区 7-3-1 模 10 校验规则与零依赖 JS 实现。</p></div><span class="meta">阅读专题 →</span></a><a class="guide-card" href="/guides/document-dpi-and-font-specs/"><div><div class="tag">LAYOUT REFERENCE</div><h3>ISO 7810 证件与 A4 300/600 DPI 像素规范</h3><p class="muted">CR80 卡片、护照页与对账单物理尺寸及 OCR-B 字体标准。</p></div><span class="meta">阅读专题 →</span></a></div></section></main>`+foot();
+
+function card(r) {
+  return `<a class="pin" href="/resources/${encodeURIComponent(r.seoSlug || r.id)}/" title="${esc(r.title)}"><div class="pin-media">${image(r) ? `<img loading="lazy" decoding="async" width="320" height="220" src="${image(r)}" alt="${esc(r.title)} - ${esc(r.country)} ${esc(r.format || r.documentType)} 版式预览图">` : ''}${fmtBadge(r.format)}</div><div class="pin-caption"><h3>${esc(r.title)}</h3><div class="pin-meta"><span>${esc(r.country)}</span><span>${esc(r.documentType)}</span></div></div></a>`;
 }
-function resources(filter=''){const q=filter.toLowerCase();const list=data.filter(r=>(r.title+' '+r.country+' '+r.documentType+' '+(r.format||'')).toLowerCase().includes(q));return nav()+`<main class="page wrap"><div class="crumb"><a href="/">首页</a> / 图库瀑布流</div><h1>图库瀑布流</h1><p class="muted">共 ${list.length} 个条目，点击图片查看版式解析。</p><div class="filters"><input id="resourceSearch" value="${esc(filter)}" placeholder="搜索标题、国家、文件类型或格式" oninput="filterResources(this.value)"></div><div id="resourceGrid" class="masonry">${list.slice(0,120).map(card).join('')}</div></main>`+foot();}
-function detail(r){const metaTag=r.format?`${esc(r.country)} · ${esc(r.documentType)} · ${esc(r.format)}`:`${esc(r.country)} · ${esc(r.documentType)}`;return nav()+`<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <a href="/#/resources">资源库</a> / ${esc(r.title)}</div><div class="detail"><div class="detail-img">${image(r)?`<img src="${image(r)}" alt="${esc(r.title)}">`:''}</div><div><div class="tag">${metaTag}</div><h1>${esc(r.title)}</h1><p class="muted">${esc(description(r))}</p><div class="notice">本站内容仅作版式与信息架构研究，严禁用于真实身份或地址核验。</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn primary" href="/go/?type=resource&id=${encodeURIComponent(r.id)}" rel="nofollow">下载源文件</a><a class="btn gold" href="/go/?type=resource&id=${encodeURIComponent(r.id)}" rel="nofollow">查看源文件入口</a><a class="btn" href="/#/resources">返回资源库</a></div></div></div></main>`+foot();}
-function directory(){const countries=[...new Set(data.map(x=>x.country))].sort();const types=[...new Set(data.map(x=>x.documentType))].sort();return nav()+`<main class="page wrap"><div class="crumb"><a href="/">首页</a> / 分类目录</div><h1>分类目录</h1><p class="muted">按国家/地区和文件类型浏览。</p><h2>国家/地区</h2><div class="list">${countries.map(c=>`<a href="/#/country/${encodeURIComponent(c)}"><strong>${esc(c)}</strong><span>${data.filter(x=>x.country===c).length} 个条目</span></a>`).join('')}</div><h2 style="margin-top:35px">文件类型</h2><div class="list">${types.map(t=>`<a href="/#/type/${encodeURIComponent(t)}"><strong>${esc(t)}</strong><span>${data.filter(x=>x.documentType===t).length} 个条目</span></a>`).join('')}</div></main>`+foot();}
-function simple(title,body){return nav()+`<main class="page wrap"><div class="crumb"><a href="/">首页</a> / ${title}</div><h1>${title}</h1><div class="detail" style="display:block"><p>${body}</p><p><a class="btn primary" href="/go/?type=home" rel="nofollow">前往外部源文件目录 →</a></p></div></main>`+foot();}
-function render(){const pathParts=location.pathname.split('/');const pathResource=pathParts[1]==='resources'?pathParts[2]:'';if(!location.hash&&!pathResource)return;const routeHash=location.hash||(pathResource?'#/resource/'+pathResource:'');const p=routeHash.replace(/^#\/?/,'').split('/');const route=p[0]||'';let html;if(!route)html=home();else if(route==='resources'){let q=p.slice(1).join('/');try{q=decodeURIComponent(q);}catch(_){}html=resources(q);}else if(route==='directory')html=directory();else if(route==='resource'){const r=byId(decodeURIComponent(p[1]||''));html=r?detail(r):simple('条目不存在','请返回资源库重新选择。');}else if(route==='category'||route==='country'||route==='type'){const val=decodeURIComponent(p.slice(1).join('/'));const list=route==='country'?data.filter(r=>r.country===val):route==='type'?data.filter(r=>r.documentType===val):data.filter(r=>slug(r.documentType).includes(slug(val))||slug(r.title).includes(slug(val)));html=nav()+`<main class="page wrap"><div class="crumb"><a href="/">首页</a> / 分类</div><h1>${esc(val)}</h1><p class="muted">共 ${list.length} 个条目</p><div class="masonry">${list.slice(0,120).map(card).join('')}</div></main>`+foot();}else html=simple('目录说明','如需查看外部源文件目录或扩展工具，请通过中转提示页前往。');document.getElementById('app').innerHTML=html;window.scrollTo(0,0);}
-function goSearch(){const el=document.getElementById('homeSearch');location.href='/#/resources/'+encodeURIComponent((el?el.value:'').trim());}
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='homeSearch'){e.preventDefault();goSearch();}});
-function filterResources(q){document.getElementById('resourceGrid').innerHTML=data.filter(r=>(r.title+' '+r.country+' '+r.documentType+' '+(r.format||'')).toLowerCase().includes(q.toLowerCase())).slice(0,120).map(card).join('');}
-fetch('/search-index.json').then(r=>r.json()).then(x=>{data=x;render();});window.addEventListener('hashchange',render);
+
+function resources(filter = '') {
+  const q = filter.toLowerCase();
+  const list = data.filter(r => (r.title + ' ' + r.country + ' ' + r.documentType + ' ' + (r.format || '')).toLowerCase().includes(q));
+  return nav('resources') + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <span>图库瀑布流</span></div><div class="hub-head"><h1>全站文档版式图库 <span class="gallery-count">${list.length} 套</span></h1><p>按实时关键词筛选全球证件、水电账单与银行对账单版式，点击卡片进入完整字段拆解。</p></div><div class="filters"><input id="resourceSearch" value="${esc(filter)}" placeholder="输入国家、银行或格式实时过滤（如 日本 / Chase / PSD）" oninput="filterResources(this.value)"></div><div id="resourceGrid" class="masonry">${list.slice(0, 120).map(card).join('')}</div></main>` + foot();
+}
+
+function directory() {
+  const countries = [...new Set(data.map(x => x.country))].sort();
+  const types = [...new Set(data.map(x => x.documentType))].sort();
+  return nav('directory') + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <span>分类目录</span></div><div class="hub-head"><h1>全球国家与文档分类目录</h1><p>共收录 ${countries.length} 个国家/地区、${types.length} 大文档类别，点击任意条目直达对应图集。</p></div><h2 style="margin:24px 0 12px;font-size:19px">按文档类型浏览</h2><div class="list">${types.map(t => `<a href="/#/type/${encodeURIComponent(t)}"><strong>${esc(t)}</strong><span>${data.filter(x => x.documentType === t).length} 套</span></a>`).join('')}</div><h2 style="margin:28px 0 12px;font-size:19px">按国家 / 地区浏览</h2><div class="list">${countries.map(c => `<a href="/#/country/${encodeURIComponent(c)}"><strong>${esc(c)}</strong><span>${data.filter(x => x.country === c).length} 套</span></a>`).join('')}</div></main>` + foot();
+}
+
+function detail(r) {
+  return nav() + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <a href="/#/resources">资源库</a> / <span>${esc(r.title)}</span></div><div class="detail"><figure class="detail-img">${image(r) ? `<img src="${image(r)}" alt="${esc(r.title)}" onclick="openLightbox(this.src,this.alt)">` : ''}</figure><div class="detail-info"><h1>${esc(r.title)}</h1><p class="detail-desc">${esc(description(r))}</p><div class="specs-grid"><div class="spec-cell"><span>国家 / 地区</span><strong>${esc(r.country)}</strong></div><div class="spec-cell"><span>文档类别</span><strong>${esc(r.documentType)}</strong></div><div class="spec-cell"><span>模板格式</span><strong>${esc(r.format || '通用版式')}</strong></div><div class="spec-cell"><span>用途边界</span><strong>非生产版式研究</strong></div></div><div class="notice">本站内容仅作版式与信息架构研究，严禁用于真实身份或地址核验。</div><div class="detail-cta"><a class="btn primary" href="/go/?type=resource&id=${encodeURIComponent(r.id)}" rel="nofollow">获取高清源文件</a><a class="btn" href="/#/resources">返回资源库</a></div></div></div></main>` + foot();
+}
+
+function simple(title, body) {
+  return nav() + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <span>${esc(title)}</span></div><div class="seo-article"><h1>${esc(title)}</h1><p>${esc(body)}</p><p><a class="btn primary" href="/go/?type=home" rel="nofollow">前往外部源文件目录</a></p></div></main>` + foot();
+}
+
+function render() {
+  const pathParts = location.pathname.split('/');
+  const pathResource = pathParts[1] === 'resources' ? pathParts[2] : '';
+  if (!location.hash && !pathResource) return;
+  const routeHash = location.hash || (pathResource ? '#/resource/' + pathResource : '');
+  const p = routeHash.replace(/^#\/?/, '').split('/');
+  const route = p[0] || '';
+  let html;
+  if (!route) { location.href = '/'; return; }
+  else if (route === 'resources') {
+    let q = p.slice(1).join('/');
+    try { q = decodeURIComponent(q); } catch (_) {}
+    html = resources(q);
+  } else if (route === 'directory') html = directory();
+  else if (route === 'resource') {
+    const r = byId(decodeURIComponent(p[1] || ''));
+    html = r ? detail(r) : simple('条目不存在', '请返回资源库重新选择。');
+  } else if (route === 'category' || route === 'country' || route === 'type') {
+    let val = p.slice(1).join('/');
+    try { val = decodeURIComponent(val); } catch (_) {}
+    const list = route === 'country'
+      ? data.filter(r => r.country === val)
+      : route === 'type'
+        ? data.filter(r => r.documentType === val)
+        : data.filter(r => slug(r.documentType).includes(slug(val)) || slug(r.title).includes(slug(val)));
+    html = nav('directory') + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <a href="/#/directory">分类目录</a> / <span>${esc(val)}</span></div><div class="hub-head"><h1>${esc(val)} <span class="gallery-count">${list.length} 套</span></h1><p>点击任意预览图进入完整字段拆解与官方规范校准页。</p></div><div class="masonry">${list.slice(0, 120).map(card).join('')}</div></main>` + foot();
+  } else html = simple('目录说明', '如需查看外部源文件目录或扩展工具，请通过中转提示页前往。');
+  document.getElementById('app').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+window.goSearch = function () {
+  const el = document.getElementById('homeSearch');
+  const q = (el ? el.value : '').trim();
+  location.href = '/#/resources/' + (q ? encodeURIComponent(q) : '');
+};
+window.filterResources = function (q) {
+  const ql = String(q || '').toLowerCase();
+  const list = data.filter(r => (r.title + ' ' + r.country + ' ' + r.documentType + ' ' + (r.format || '')).toLowerCase().includes(ql));
+  const grid = document.getElementById('resourceGrid');
+  if (grid) grid.innerHTML = list.slice(0, 120).map(card).join('');
+};
+
+fetch('/search-index.json').then(r => r.json()).then(x => { data = x; render(); });
+window.addEventListener('hashchange', render);

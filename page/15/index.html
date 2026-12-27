@@ -26,23 +26,20 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261227">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KYCHelp｜文档版式与 UI 原型视觉研究目录","url":"https://kychelp.github.io/","description":"KYCHelp 是静态文档版式视觉研究目录，按类别整理公开预览，用于一般视觉设计、信息架构与非生产 UI 原型参考；不提供身份凭证，不用于 KYC/KYB、身份核验或账号注册。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"KYCHelp","url":"https://kychelp.github.io/","logo":{"@type":"ImageObject","url":"https://kychelp.github.io/logo.png","width":192,"height":192}}}</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="wrap">
-        <span>全球文档版式与合规结构研究库</span>
-        <span>静态学术与 UI 原型参考目录</span>
-      </div>
-    </div>
     <header class="header">
       <div class="wrap nav">
-        <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a>
-        <nav class="menu">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/#/resources">资源库</a>
           <a href="/#/directory">分类目录</a>
@@ -50,620 +47,829 @@
           <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
           <a href="/about/">项目说明</a>
         </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
         <div class="actions">
           <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
     </header>
-    <main>
+    
+<main>
   <section class="gallery-bar">
     <div class="wrap">
       <div class="gallery-top">
-        <h1>文档版式图库 <span class="gallery-count">1,019 张 · 63 国家</span></h1>
-        <div class="gallery-search">
-          <input id="homeSearch" placeholder="搜索文档、国家或格式（如 Passport / PDF / Chase）">
-          <button class="btn primary" onclick="goSearch()">搜索</button>
-        </div>
+        <h1>文档版式图库 <span class="gallery-count">1,019 套 · 63 国家</span></h1>
+        <span class="disclaimer-pill">非生产视觉与 OCR 版式研究参考 · <a href="/about/">用途说明</a></span>
       </div>
-      <p class="muted">本目录仅为静态视觉研究与非生产 UI 原型参考；预览不是有效凭证，严禁用于 KYC/KYB、身份核验或账号注册。<a href="/about/">查看项目用途说明</a></p>
-      <div class="quick">
-        <a class="chip" href="/#/resources">全部 (1019)</a>
+      <div class="chip-scroll" aria-label="分类筛选">
+        <a class="chip active" href="/#/resources">全部 <em>1019</em></a>
         
-          <a class="chip" href="/categories/proof-of-address/">水电账单与地址证明（366）</a>
+          <a class="chip" href="/categories/proof-of-address/">水电账单与地址证明 <em>366</em></a>
         
-          <a class="chip" href="/categories/driver-license/">驾照模板（180）</a>
+          <a class="chip" href="/categories/driver-license/">驾照模板 <em>180</em></a>
         
-          <a class="chip" href="/categories/passport/">护照模板（115）</a>
+          <a class="chip" href="/categories/passport/">护照模板 <em>115</em></a>
         
-          <a class="chip" href="/categories/identity-document/">ID卡与身份证模板（79）</a>
+          <a class="chip" href="/categories/identity-document/">ID卡与身份证模板 <em>79</em></a>
         
-          <a class="chip" href="/categories/financial-document/">银行账单与信用卡（64）</a>
+          <a class="chip" href="/categories/financial-document/">银行账单与信用卡 <em>64</em></a>
         
-          <a class="chip" href="/categories/template/">企业注册与证书模板（210）</a>
+          <a class="chip" href="/categories/template/">企业注册与证书模板 <em>210</em></a>
         
-          <a class="chip" href="/categories/income-document/">收入及存款证明（1）</a>
+          <a class="chip" href="/categories/income-document/">收入及存款证明 <em>1</em></a>
         
-          <a class="chip" href="/categories/software/">文档工具与软件（4）</a>
+          <a class="chip" href="/categories/software/">文档工具与软件 <em>4</em></a>
         
       </div>
     </div>
   </section>
 
-  <section class="section wrap" style="padding-top:18px">
+  <section class="section wrap">
     <div class="masonry">
       
-        <a class="pin" href="/resources/gas-natural-utility-bills-kyc-ps-psd/" title="西班牙|南美 Gas Natural Utility Bills水电费账单/KYC地址证明PS/PSD模板">
+        <a class="pin" href="/resources/gas-natural-utility-bills-kyc-ps-psd/" title="西班牙|南美水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/gas-natural-utility-bills-kyc-ps-psd.webp" alt="西班牙|南美 Gas Natural Utility Bills水电费账单/KYC地址证明PS/PSD模板 - Spain PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/gas-natural-utility-bills-kyc-ps-psd.webp" alt="西班牙|南美水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 西班牙 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>西班牙|南美 Gas Natural Utility Bills水电费账单/KYC地址证明PS/PSD模板</h3>
-              <span>Spain · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>西班牙|南美水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>西班牙</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/hsbc-bank-statement-kyc-psd-v1/" title="汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V1">
+        <a class="pin" href="/resources/hsbc-bank-statement-kyc-psd-v1/" title="HSBC汇丰银行账单PSD模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hsbc-bank-statement-kyc-psd-v1.webp" alt="汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V1 - Global / Multi-Region PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hsbc-bank-statement-kyc-psd-v1.webp" alt="HSBC汇丰银行账单PSD模板｜地址证明与住址证明在线生成器样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V1</h3>
-              <span>Global / Multi-Region · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>HSBC汇丰银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/hsbc-bank-statement-kyc-psd-v2/" title="汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V2">
+        <a class="pin" href="/resources/hsbc-bank-statement-kyc-psd-v2/" title="HSBC汇丰银行账单PSD模V2｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hsbc-bank-statement-kyc-psd-v2.webp" alt="汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V2 - Global / Multi-Region PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hsbc-bank-statement-kyc-psd-v2.webp" alt="HSBC汇丰银行账单PSD模V2｜地址证明与住址证明在线生成器样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>汇丰HSBC Bank Statement银行账单/KYC地址证明psd模板 V2</h3>
-              <span>Global / Multi-Region · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>HSBC汇丰银行账单PSD模V2｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/italy-bper-statement-kyc-pdf/" title="Italy BPER Statement意大利银行账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/italy-bper-statement-kyc-pdf/" title="意大利银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-bper-statement-kyc-pdf.webp" alt="Italy BPER Statement意大利银行账单/KYC地址证明pdf模板 - Italy PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-bper-statement-kyc-pdf.webp" alt="意大利银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本 - 意大利 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Italy BPER Statement意大利银行账单/KYC地址证明pdf模板</h3>
-              <span>Italy · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>意大利银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>意大利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/italy-computerworld-sales-invoice-kyc-pdf/" title="欧盟|Italy Computerworld Sales Invoice意大利购物账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/italy-computerworld-sales-invoice-kyc-pdf/" title="欧盟意大利购物账单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-computerworld-sales-invoice-kyc-pdf.webp" alt="欧盟|Italy Computerworld Sales Invoice意大利购物账单/KYC地址证明pdf模板 - Italy PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-computerworld-sales-invoice-kyc-pdf.webp" alt="欧盟意大利购物账单PDF模板｜地址证明与住址证明在线生成器样本 - 意大利 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Italy Computerworld Sales Invoice意大利购物账单/KYC地址证明pdf模板</h3>
-              <span>Italy · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟意大利购物账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>意大利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/italy-enel-electricity-utility-bills-kyc-psd/" title="欧盟|意大利Italy Enel Electricity Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/italy-enel-electricity-utility-bills-kyc-psd/" title="欧盟|意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-electricity-utility-bills-kyc-psd.webp" alt="欧盟|意大利Italy Enel Electricity Utility Bills水电费账单/KYC地址证明psd模板 - Italy PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-electricity-utility-bills-kyc-psd.webp" alt="欧盟|意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 意大利 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|意大利Italy Enel Electricity Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>Italy · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟|意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>意大利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/italy-enel-energia-utility-bills-ps-psd-v2/" title="欧盟|Italy Enel Energia Utility Bills意大利水电费账单PS/PSD模板（V2）">
+        <a class="pin" href="/resources/italy-enel-energia-utility-bills-ps-psd-v2/" title="欧盟意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-energia-utility-bills-ps-psd-v2.webp" alt="欧盟|Italy Enel Energia Utility Bills意大利水电费账单PS/PSD模板（V2） - Italy PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-energia-utility-bills-ps-psd-v2.webp" alt="欧盟意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 意大利 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Italy Enel Energia Utility Bills意大利水电费账单PS/PSD模板（V2）</h3>
-              <span>Italy · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟意大利水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>意大利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/italy-enel-utility-bills-psd-ps/" title="欧盟|Italy Enel Utility Bills意大利电力公司水电费账单PSD/PS模板">
+        <a class="pin" href="/resources/italy-enel-utility-bills-psd-ps/" title="欧盟意大利电力公司水电费账单PSD模板｜地址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-utility-bills-psd-ps.webp" alt="欧盟|Italy Enel Utility Bills意大利电力公司水电费账单PSD/PS模板 - Italy PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-enel-utility-bills-psd-ps.webp" alt="欧盟意大利电力公司水电费账单PSD模板｜地址证明在线生成器样本 - 意大利 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Italy Enel Utility Bills意大利电力公司水电费账单PSD/PS模板</h3>
-              <span>Italy · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟意大利电力公司水电费账单PSD模板｜地址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>意大利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/new-zealand-contact-company-utility-bills-kyc-psd/" title="新西兰New Zealand Contact Company Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/new-zealand-contact-company-utility-bills-kyc-psd/" title="新西兰水电费账单PSD模板｜住址证明与水电费账单在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-zealand-contact-company-utility-bills-kyc-psd.webp" alt="新西兰New Zealand Contact Company Utility Bills水电费账单/KYC地址证明psd模板 - New Zealand PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-zealand-contact-company-utility-bills-kyc-psd.webp" alt="新西兰水电费账单PSD模板｜住址证明与水电费账单在线生成器样本 - 新西兰 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>新西兰New Zealand Contact Company Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>New Zealand · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>新西兰水电费账单PSD模板｜住址证明与水电费账单在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>新西兰</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/santander-bank-statement-kyc-ps-psd/" title="Santander Bank Statement英文版桑坦德银行账单/KYC地址证明PS/PSD模板">
+        <a class="pin" href="/resources/santander-bank-statement-kyc-ps-psd/" title="西班牙桑坦德银行账单PSD模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/santander-bank-statement-kyc-ps-psd.webp" alt="Santander Bank Statement英文版桑坦德银行账单/KYC地址证明PS/PSD模板 - Spain PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/santander-bank-statement-kyc-ps-psd.webp" alt="西班牙桑坦德银行账单PSD模板｜地址证明在线生成器高保真样本 - 西班牙 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Santander Bank Statement英文版桑坦德银行账单/KYC地址证明PS/PSD模板</h3>
-              <span>Spain · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>西班牙桑坦德银行账单PSD模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>西班牙</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/spain-orange-espa-a-telecom-utility-bills-pdf/" title="欧盟|Spain Orange España Telecom Utility Bills西班牙话费账单/地址证明pdf模板">
+        <a class="pin" href="/resources/spain-orange-espa-a-telecom-utility-bills-pdf/" title="欧盟|SpainOrangeEspañ西班牙话｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spain-orange-espa-a-telecom-utility-bills-pdf.webp" alt="欧盟|Spain Orange España Telecom Utility Bills西班牙话费账单/地址证明pdf模板 - Spain PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spain-orange-espa-a-telecom-utility-bills-pdf.webp" alt="欧盟|SpainOrangeEspañ西班牙话｜地址证明与水电费账单生成器 - 西班牙 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Spain Orange España Telecom Utility Bills西班牙话费账单/地址证明pdf模板</h3>
-              <span>Spain · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟|SpainOrangeEspañ西班牙话｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>西班牙</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/spanish-endesa-utility-bills-kyc-ps-psd/" title="欧盟|Spanish Endesa Utility Bills西班牙水电费账单/KYC地址证明PS/PSD模板">
+        <a class="pin" href="/resources/spanish-endesa-utility-bills-kyc-ps-psd/" title="欧盟西班牙水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spanish-endesa-utility-bills-kyc-ps-psd.webp" alt="欧盟|Spanish Endesa Utility Bills西班牙水电费账单/KYC地址证明PS/PSD模板 - Spain PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spanish-endesa-utility-bills-kyc-ps-psd.webp" alt="欧盟西班牙水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 西班牙 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Spanish Endesa Utility Bills西班牙水电费账单/KYC地址证明PS/PSD模板</h3>
-              <span>Spain · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟西班牙水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>西班牙</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/switzerland-raiffeisen-kyc-psd/" title="欧盟|Switzerland瑞士Raiffeisen银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/switzerland-raiffeisen-kyc-psd/" title="欧盟|Switzerland瑞士Raiffeis｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/switzerland-raiffeisen-kyc-psd.webp" alt="欧盟|Switzerland瑞士Raiffeisen银行账单/KYC地址证明psd模板 - Switzerland PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/switzerland-raiffeisen-kyc-psd.webp" alt="欧盟|Switzerland瑞士Raiffeis｜地址证明在线生成器高保真样本 - 瑞士 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Switzerland瑞士Raiffeisen银行账单/KYC地址证明psd模板</h3>
-              <span>Switzerland · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟|Switzerland瑞士Raiffeis｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>瑞士</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/switzerland-upc-cablecom-internet-bills-ps-psd/" title="欧盟|Switzerland UPC Cablecom Internet Bills瑞士电视/宽带/话费账单ps/psd模板">
+        <a class="pin" href="/resources/switzerland-upc-cablecom-internet-bills-ps-psd/" title="欧盟瑞士电视宽带话费账单PSD模板｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/switzerland-upc-cablecom-internet-bills-ps-psd.webp" alt="欧盟|Switzerland UPC Cablecom Internet Bills瑞士电视/宽带/话费账单ps/psd模板 - Switzerland PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/switzerland-upc-cablecom-internet-bills-ps-psd.webp" alt="欧盟瑞士电视宽带话费账单PSD模板｜地址证明与水电费账单生成器 - 瑞士 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Switzerland UPC Cablecom Internet Bills瑞士电视/宽带/话费账单ps/psd模板</h3>
-              <span>Switzerland · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟瑞士电视宽带话费账单PSD模板｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>瑞士</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/transferwise-wise-receipt-statement-kyc-pdf/" title="Transferwise/Wise Receipt Statement银行账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/transferwise-wise-receipt-statement-kyc-pdf/" title="银行账单PDF模板V2｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/transferwise-wise-receipt-statement-kyc-pdf.webp" alt="Transferwise/Wise Receipt Statement银行账单/KYC地址证明pdf模板 - Global / Multi-Region PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/transferwise-wise-receipt-statement-kyc-pdf.webp" alt="银行账单PDF模板V2｜住址证明与账单KYC在线生成器高保真样本 - 全球/多地区 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Transferwise/Wise Receipt Statement银行账单/KYC地址证明pdf模板</h3>
-              <span>Global / Multi-Region · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>银行账单PDF模板V2｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/ing-bank-statement-kyc-word/" title="欧洲|ING Bank Statement银行账单/KYC地址证明word模板">
+        <a class="pin" href="/resources/ing-bank-statement-kyc-word/" title="荷兰银行账单Word模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/ing-bank-statement-kyc-word.webp" alt="欧洲|ING Bank Statement银行账单/KYC地址证明word模板 - Netherlands Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/ing-bank-statement-kyc-word.webp" alt="荷兰银行账单Word模板｜住址证明与账单KYC在线生成器高保真样本 - 荷兰 Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧洲|ING Bank Statement银行账单/KYC地址证明word模板</h3>
-              <span>Netherlands · Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-word">WORD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>荷兰银行账单Word模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>荷兰</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bayer-monsanto-caribe-paystub-template-pdf/" title="Bayer Monsanto Caribe Paystub template拜尔公司收入证明/工资账单PDF模板">
+        <a class="pin" href="/resources/bayer-monsanto-caribe-paystub-template-pdf/" title="德国拜尔公司工资单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bayer-monsanto-caribe-paystub-template-pdf.webp" alt="Bayer Monsanto Caribe Paystub template拜尔公司收入证明/工资账单PDF模板 - Germany PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bayer-monsanto-caribe-paystub-template-pdf.webp" alt="德国拜尔公司工资单PDF模板｜地址证明与住址证明在线生成器样本 - 德国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Bayer Monsanto Caribe Paystub template拜尔公司收入证明/工资账单PDF模板</h3>
-              <span>Germany · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>德国拜尔公司工资单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>德国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/india-mumbai-vodafone-utility-bills-kyc-word/" title="印度India Mumbai Vodafone Utility Bills移动水电费账单/KYC地址证明word模板">
+        <a class="pin" href="/resources/india-mumbai-vodafone-utility-bills-kyc-word/" title="Vodafone印度移动水电费账单Word模板｜地址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/india-mumbai-vodafone-utility-bills-kyc-word.webp" alt="印度India Mumbai Vodafone Utility Bills移动水电费账单/KYC地址证明word模板 - India Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/india-mumbai-vodafone-utility-bills-kyc-word.webp" alt="Vodafone印度移动水电费账单Word模板｜地址证明在线生成器样本 - 印度 Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>印度India Mumbai Vodafone Utility Bills移动水电费账单/KYC地址证明word模板</h3>
-              <span>India · Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-word">WORD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Vodafone印度移动水电费账单Word模板｜地址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>印度</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/transferwise-wise-eur-balance-statement-kyc-word/" title="Transferwise/Wise EUR Balance Statement银行账单/KYC地址证明word模板">
+        <a class="pin" href="/resources/transferwise-wise-eur-balance-statement-kyc-word/" title="银行账单Word模板V3｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/transferwise-wise-eur-balance-statement-kyc-word.webp" alt="Transferwise/Wise EUR Balance Statement银行账单/KYC地址证明word模板 - Global / Multi-Region Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/transferwise-wise-eur-balance-statement-kyc-word.webp" alt="银行账单Word模板V3｜住址证明与账单KYC在线生成器高保真样本 - 全球/多地区 Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Transferwise/Wise EUR Balance Statement银行账单/KYC地址证明word模板</h3>
-              <span>Global / Multi-Region · Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-word">WORD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>银行账单Word模板V3｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/france-la-banque-postale-credit-card-statement-pdf/" title="France LA Banque Postale Credit Card Statement法国银行信用卡账单pdf模板">
+        <a class="pin" href="/resources/france-la-banque-postale-credit-card-statement-pdf/" title="法国银行信用卡账单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/france-la-banque-postale-credit-card-statement-pdf.webp" alt="France LA Banque Postale Credit Card Statement法国银行信用卡账单pdf模板 - France PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/france-la-banque-postale-credit-card-statement-pdf.webp" alt="法国银行信用卡账单PDF模板｜地址证明与住址证明在线生成器样本 - 法国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>France LA Banque Postale Credit Card Statement法国银行信用卡账单pdf模板</h3>
-              <span>France · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>法国银行信用卡账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>法国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/ireland-meteor-mobile-invoice-psd-ps/" title="欧盟|Ireland Meteor Mobile Invoice爱尔兰网费/话费账单PSD/PS模板">
+        <a class="pin" href="/resources/ireland-meteor-mobile-invoice-psd-ps/" title="欧盟爱尔兰网费话费账单PSD模板｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/ireland-meteor-mobile-invoice-psd-ps.webp" alt="欧盟|Ireland Meteor Mobile Invoice爱尔兰网费/话费账单PSD/PS模板 - Ireland PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/ireland-meteor-mobile-invoice-psd-ps.webp" alt="欧盟爱尔兰网费话费账单PSD模板｜地址证明与水电费账单生成器 - 爱尔兰 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Ireland Meteor Mobile Invoice爱尔兰网费/话费账单PSD/PS模板</h3>
-              <span>Ireland · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟爱尔兰网费话费账单PSD模板｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>爱尔兰</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/china-cmb-credit-card-statement-pdf/" title="中国|China CMB Credit Card Statement招商银行信用卡账单pdf模板">
+        <a class="pin" href="/resources/china-cmb-credit-card-statement-pdf/" title="中国招商银行信用卡账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-cmb-credit-card-statement-pdf.webp" alt="中国|China CMB Credit Card Statement招商银行信用卡账单pdf模板 - China PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-cmb-credit-card-statement-pdf.webp" alt="中国招商银行信用卡账单PDF模板｜地址证明在线生成器高保真样本 - 中国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>中国|China CMB Credit Card Statement招商银行信用卡账单pdf模板</h3>
-              <span>China · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>中国招商银行信用卡账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>中国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/china-travel-tour-invoice-pdf/" title="China Travel Tour Invoice中国非凡国旅消费账单/旅行社账单pdf模板">
+        <a class="pin" href="/resources/china-travel-tour-invoice-pdf/" title="中国非凡国旅消费账单旅行社账单PDF模板｜地址证明在线生成">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-travel-tour-invoice-pdf.webp" alt="China Travel Tour Invoice中国非凡国旅消费账单/旅行社账单pdf模板 - China PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-travel-tour-invoice-pdf.webp" alt="中国非凡国旅消费账单旅行社账单PDF模板｜地址证明在线生成 - 中国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>China Travel Tour Invoice中国非凡国旅消费账单/旅行社账单pdf模板</h3>
-              <span>China · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>中国非凡国旅消费账单旅行社账单PDF模板｜地址证明在线生成</h3>
+            <div class="pin-meta">
+              <span>中国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/malaysia-agro-bank-statement-pdf/" title="Malaysia AGRO Bank Statement马来西亚农业银行账单pdf模板">
+        <a class="pin" href="/resources/malaysia-agro-bank-statement-pdf/" title="马来西亚农业银行账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-agro-bank-statement-pdf.webp" alt="Malaysia AGRO Bank Statement马来西亚农业银行账单pdf模板 - Malaysia PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-agro-bank-statement-pdf.webp" alt="马来西亚农业银行账单PDF模板｜地址证明在线生成器高保真样本 - 马来西亚 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Malaysia AGRO Bank Statement马来西亚农业银行账单pdf模板</h3>
-              <span>Malaysia · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>马来西亚农业银行账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>马来西亚</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/malaysia-cimb-bank-statement-pdf/" title="东南亚|Malaysia CIMB Bank Statement马来西亚银行账单pdf模板">
+        <a class="pin" href="/resources/malaysia-cimb-bank-statement-pdf/" title="马来西亚银行账单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-cimb-bank-statement-pdf.webp" alt="东南亚|Malaysia CIMB Bank Statement马来西亚银行账单pdf模板 - Malaysia PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-cimb-bank-statement-pdf.webp" alt="马来西亚银行账单PDF模板｜地址证明与住址证明在线生成器样本 - 马来西亚 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>东南亚|Malaysia CIMB Bank Statement马来西亚银行账单pdf模板</h3>
-              <span>Malaysia · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>马来西亚银行账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>马来西亚</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/malaysia-telekom-mobile-invoice-psd-ps/" title="东南亚|Malaysia Telekom Mobile Invoice马来西亚话费账单psd/ps模板">
+        <a class="pin" href="/resources/malaysia-telekom-mobile-invoice-psd-ps/" title="马来西亚话费账单PSD模板｜住址证明与水电费账单在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-telekom-mobile-invoice-psd-ps.webp" alt="东南亚|Malaysia Telekom Mobile Invoice马来西亚话费账单psd/ps模板 - Malaysia PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-telekom-mobile-invoice-psd-ps.webp" alt="马来西亚话费账单PSD模板｜住址证明与水电费账单在线生成器样本 - 马来西亚 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>东南亚|Malaysia Telekom Mobile Invoice马来西亚话费账单psd/ps模板</h3>
-              <span>Malaysia · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>马来西亚话费账单PSD模板｜住址证明与水电费账单在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>马来西亚</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/south-korea-boa-bank-statement-pdf-english/" title="South Korea BOA Bank Statement韩国银行账单pdf模板(English)">
+        <a class="pin" href="/resources/south-korea-boa-bank-statement-pdf-english/" title="BOA韩国银行账单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-boa-bank-statement-pdf-english.webp" alt="South Korea BOA Bank Statement韩国银行账单pdf模板(English) - South Korea PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-boa-bank-statement-pdf-english.webp" alt="BOA韩国银行账单PDF模板｜地址证明与住址证明在线生成器样本 - 韩国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>South Korea BOA Bank Statement韩国银行账单pdf模板(English)</h3>
-              <span>South Korea · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>BOA韩国银行账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>韩国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/south-korea-lgu-shopping-bill-receipt-pdf/" title="South Korea LGU+ Shopping Bill/Receipt韩国购物账单pdf模板">
+        <a class="pin" href="/resources/south-korea-lgu-shopping-bill-receipt-pdf/" title="韩国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-lgu-shopping-bill-receipt-pdf.webp" alt="South Korea LGU+ Shopping Bill/Receipt韩国购物账单pdf模板 - South Korea PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-lgu-shopping-bill-receipt-pdf.webp" alt="韩国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本 - 韩国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>South Korea LGU+ Shopping Bill/Receipt韩国购物账单pdf模板</h3>
-              <span>South Korea · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>韩国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>韩国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/south-korea-woori-bank-statement-pdf/" title="South Korea Woori Bank Statement韩国友利银行还款账单pdf模板">
+        <a class="pin" href="/resources/south-korea-woori-bank-statement-pdf/" title="韩国友利银行还款账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-woori-bank-statement-pdf.webp" alt="South Korea Woori Bank Statement韩国友利银行还款账单pdf模板 - South Korea PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-korea-woori-bank-statement-pdf.webp" alt="韩国友利银行还款账单PDF模板｜地址证明在线生成器高保真样本 - 韩国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>South Korea Woori Bank Statement韩国友利银行还款账单pdf模板</h3>
-              <span>South Korea · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>韩国友利银行还款账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>韩国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/apple-kyc-pdf-word/" title="Apple官网苹果手机购物账单/KYC地址证明pdf/word模板">
+        <a class="pin" href="/resources/apple-kyc-pdf-word/" title="官网苹果手机购物账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/apple-kyc-pdf-word.webp" alt="Apple官网苹果手机购物账单/KYC地址证明pdf/word模板 - Global / Multi-Region PDF / Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/apple-kyc-pdf-word.webp" alt="官网苹果手机购物账单PDF模板｜地址证明在线生成器高保真样本 - 全球/多地区 PDF / Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Apple官网苹果手机购物账单/KYC地址证明pdf/word模板</h3>
-              <span>Global / Multi-Region · PDF / Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>官网苹果手机购物账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/argentina-edenor-utility-bills-kyc-psd/" title="南美|Argentina阿根廷Edenor Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/argentina-edenor-utility-bills-kyc-psd/" title="|Argentina阿根廷水电费账单PSD模板｜地址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/argentina-edenor-utility-bills-kyc-psd.webp" alt="南美|Argentina阿根廷Edenor Utility Bills水电费账单/KYC地址证明psd模板 - Argentina PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/argentina-edenor-utility-bills-kyc-psd.webp" alt="|Argentina阿根廷水电费账单PSD模板｜地址证明在线生成器样本 - 阿根廷 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南美|Argentina阿根廷Edenor Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>Argentina · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>|Argentina阿根廷水电费账单PSD模板｜地址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>阿根廷</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/argentina-supervielle-bank-statement-kyc-pdf/" title="阿根廷Argentina Supervielle Bank Statement银行账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/argentina-supervielle-bank-statement-kyc-pdf/" title="阿根廷银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/argentina-supervielle-bank-statement-kyc-pdf.webp" alt="阿根廷Argentina Supervielle Bank Statement银行账单/KYC地址证明pdf模板 - Argentina PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/argentina-supervielle-bank-statement-kyc-pdf.webp" alt="阿根廷银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本 - 阿根廷 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>阿根廷Argentina Supervielle Bank Statement银行账单/KYC地址证明pdf模板</h3>
-              <span>Argentina · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>阿根廷银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>阿根廷</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/armenia-bank-statement-kyc-psd/" title="亚美尼亚Armenia Bank Statement银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/armenia-bank-statement-kyc-psd/" title="亚美尼亚银行账单PSD模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/armenia-bank-statement-kyc-psd.webp" alt="亚美尼亚Armenia Bank Statement银行账单/KYC地址证明psd模板 - Armenia PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/armenia-bank-statement-kyc-psd.webp" alt="亚美尼亚银行账单PSD模板｜地址证明与住址证明在线生成器样本 - 亚美尼亚 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>亚美尼亚Armenia Bank Statement银行账单/KYC地址证明psd模板</h3>
-              <span>Armenia · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>亚美尼亚银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>亚美尼亚</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/armenia-utility-bills-kyc-psd/" title="Armenia亚美尼亚Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/armenia-utility-bills-kyc-psd/" title="亚美尼亚水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/armenia-utility-bills-kyc-psd.webp" alt="Armenia亚美尼亚Utility Bills水电费账单/KYC地址证明psd模板 - Armenia PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/armenia-utility-bills-kyc-psd.webp" alt="亚美尼亚水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 亚美尼亚 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Armenia亚美尼亚Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>Armenia · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>亚美尼亚水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>亚美尼亚</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/austria-verbund-energy-utility-bill-pdf/" title="Austria Verbund Energy Utility Bill奥地利水电费账单pdf模板">
+        <a class="pin" href="/resources/austria-verbund-energy-utility-bill-pdf/" title="奥地利水电费账单PDF模板｜住址证明与水电费账单在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/austria-verbund-energy-utility-bill-pdf.webp" alt="Austria Verbund Energy Utility Bill奥地利水电费账单pdf模板 - Austria PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/austria-verbund-energy-utility-bill-pdf.webp" alt="奥地利水电费账单PDF模板｜住址证明与水电费账单在线生成器样本 - 奥地利 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Austria Verbund Energy Utility Bill奥地利水电费账单pdf模板</h3>
-              <span>Austria · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>奥地利水电费账单PDF模板｜住址证明与水电费账单在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>奥地利</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/azerbaijan-nar-mobile-invoice-kyc-psd/" title="西亚|高加索|阿塞拜疆Azerbaijan NAR Mobile Invoice话费水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/azerbaijan-nar-mobile-invoice-kyc-psd/" title="Azerbaijan西亚|高加索|阿塞拜疆｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-nar-mobile-invoice-kyc-psd.webp" alt="西亚|高加索|阿塞拜疆Azerbaijan NAR Mobile Invoice话费水电费账单/KYC地址证明psd模板 - Azerbaijan PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-nar-mobile-invoice-kyc-psd.webp" alt="Azerbaijan西亚|高加索|阿塞拜疆｜地址证明与水电费账单生成器 - Azerbaijan PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>西亚|高加索|阿塞拜疆Azerbaijan NAR Mobile Invoice话费水电费账单/KYC地址证明psd模板</h3>
-              <span>Azerbaijan · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Azerbaijan西亚|高加索|阿塞拜疆｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>Azerbaijan</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/azerbaijan-socar-utility-bills-kyc-psd/" title="西亚|高加索|阿塞拜疆Azerbaijan Socar Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/azerbaijan-socar-utility-bills-kyc-psd/" title="Azerbaijan西亚|高加索|阿塞拜V2｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-socar-utility-bills-kyc-psd.webp" alt="西亚|高加索|阿塞拜疆Azerbaijan Socar Utility Bills水电费账单/KYC地址证明psd模板 - Azerbaijan PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-socar-utility-bills-kyc-psd.webp" alt="Azerbaijan西亚|高加索|阿塞拜V2｜地址证明与水电费账单生成器 - Azerbaijan PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>西亚|高加索|阿塞拜疆Azerbaijan Socar Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>Azerbaijan · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Azerbaijan西亚|高加索|阿塞拜V2｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>Azerbaijan</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bangladesh-brac-bank-statement-kyc-pdf-word/" title="孟加拉Bangladesh BRAC Bank Statement银行账单/KYC地址证明pdf/word模板">
+        <a class="pin" href="/resources/bangladesh-brac-bank-statement-kyc-pdf-word/" title="孟加拉国孟加拉银行账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-brac-bank-statement-kyc-pdf-word.webp" alt="孟加拉Bangladesh BRAC Bank Statement银行账单/KYC地址证明pdf/word模板 - Bangladesh PDF / Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-brac-bank-statement-kyc-pdf-word.webp" alt="孟加拉国孟加拉银行账单PDF模板｜地址证明在线生成器高保真样本 - 孟加拉国 PDF / Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>孟加拉Bangladesh BRAC Bank Statement银行账单/KYC地址证明pdf/word模板</h3>
-              <span>Bangladesh · PDF / Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>孟加拉国孟加拉银行账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>孟加拉国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bangladesh-elite-power-utility-bills-kyc-pdf/" title="南亚|孟加拉Bangladesh Elite Power Utility Bills水电费账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/bangladesh-elite-power-utility-bills-kyc-pdf/" title="孟加拉国南亚|孟加拉水电费账单PDF模板｜地址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-elite-power-utility-bills-kyc-pdf.webp" alt="南亚|孟加拉Bangladesh Elite Power Utility Bills水电费账单/KYC地址证明pdf模板 - Bangladesh PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-elite-power-utility-bills-kyc-pdf.webp" alt="孟加拉国南亚|孟加拉水电费账单PDF模板｜地址证明在线生成器样本 - 孟加拉国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南亚|孟加拉Bangladesh Elite Power Utility Bills水电费账单/KYC地址证明pdf模板</h3>
-              <span>Bangladesh · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>孟加拉国南亚|孟加拉水电费账单PDF模板｜地址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>孟加拉国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bangladesh-nrb-bank-visa-credit-card-kyc-pdf/" title="南亚|孟加拉Bangladesh NRB Bank Visa Credit Card 银行信用卡账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/bangladesh-nrb-bank-visa-credit-card-kyc-pdf/" title="孟加拉国南亚|孟加拉银行信用卡账单PDF模板｜地址证明在线生成">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-nrb-bank-visa-credit-card-kyc-pdf.webp" alt="南亚|孟加拉Bangladesh NRB Bank Visa Credit Card 银行信用卡账单/KYC地址证明pdf模板 - Bangladesh PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-nrb-bank-visa-credit-card-kyc-pdf.webp" alt="孟加拉国南亚|孟加拉银行信用卡账单PDF模板｜地址证明在线生成 - 孟加拉国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南亚|孟加拉Bangladesh NRB Bank Visa Credit Card 银行信用卡账单/KYC地址证明pdf模板</h3>
-              <span>Bangladesh · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>孟加拉国南亚|孟加拉银行信用卡账单PDF模板｜地址证明在线生成</h3>
+            <div class="pin-meta">
+              <span>孟加拉国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bangladesh-trust-bank-statement-kyc-word-pdf/" title="南亚|孟加拉 Bangladesh Trust Bank Statement银行账单/KYC地址证明word/pdf模板">
+        <a class="pin" href="/resources/bangladesh-trust-bank-statement-kyc-word-pdf/" title="孟加拉国南亚|孟加拉银行账单PDF模板｜地址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-trust-bank-statement-kyc-word-pdf.webp" alt="南亚|孟加拉 Bangladesh Trust Bank Statement银行账单/KYC地址证明word/pdf模板 - Bangladesh PDF / Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-trust-bank-statement-kyc-word-pdf.webp" alt="孟加拉国南亚|孟加拉银行账单PDF模板｜地址证明在线生成器样本 - 孟加拉国 PDF / Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南亚|孟加拉 Bangladesh Trust Bank Statement银行账单/KYC地址证明word/pdf模板</h3>
-              <span>Bangladesh · PDF / Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>孟加拉国南亚|孟加拉银行账单PDF模板｜地址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>孟加拉国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bbav-bank-statement-kyc-psd/" title="BBAV Bank Statement银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/bbav-bank-statement-kyc-psd/" title="银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bbav-bank-statement-kyc-psd.webp" alt="BBAV Bank Statement银行账单/KYC地址证明psd模板 - Global / Multi-Region PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bbav-bank-statement-kyc-psd.webp" alt="银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>BBAV Bank Statement银行账单/KYC地址证明psd模板</h3>
-              <span>Global / Multi-Region · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/belgium-electrable-utility-bills-kyc-pdf/" title="欧盟|Belgium Electrable Utility Bills比利时水电费账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/belgium-electrable-utility-bills-kyc-pdf/" title="欧盟比利时水电费账单PDF模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/belgium-electrable-utility-bills-kyc-pdf.webp" alt="欧盟|Belgium Electrable Utility Bills比利时水电费账单/KYC地址证明pdf模板 - Belgium PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/belgium-electrable-utility-bills-kyc-pdf.webp" alt="欧盟比利时水电费账单PDF模板｜地址证明与水电费账单在线生成器 - 比利时 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Belgium Electrable Utility Bills比利时水电费账单/KYC地址证明pdf模板</h3>
-              <span>Belgium · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟比利时水电费账单PDF模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>比利时</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/brazil-enel-utility-bills-kyc-pdf/" title="南美|Brazil Enel Utility Bills巴西水电费账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/brazil-enel-utility-bills-kyc-pdf/" title="巴西水电费账单PDF模板｜住址证明与水电费账单在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/brazil-enel-utility-bills-kyc-pdf.webp" alt="南美|Brazil Enel Utility Bills巴西水电费账单/KYC地址证明pdf模板 - Brazil PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/brazil-enel-utility-bills-kyc-pdf.webp" alt="巴西水电费账单PDF模板｜住址证明与水电费账单在线生成器样本 - 巴西 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南美|Brazil Enel Utility Bills巴西水电费账单/KYC地址证明pdf模板</h3>
-              <span>Brazil · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>巴西水电费账单PDF模板｜住址证明与水电费账单在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>巴西</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/chile-endesa-utility-bills-kyc-psd/" title="南美|西语|智利Chile Endesa Utility Bills水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/chile-endesa-utility-bills-kyc-psd/" title="Chile|西语|智利水电费账单PSD模板｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/chile-endesa-utility-bills-kyc-psd.webp" alt="南美|西语|智利Chile Endesa Utility Bills水电费账单/KYC地址证明psd模板 - Chile PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/chile-endesa-utility-bills-kyc-psd.webp" alt="Chile|西语|智利水电费账单PSD模板｜地址证明与水电费账单生成器 - Chile PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>南美|西语|智利Chile Endesa Utility Bills水电费账单/KYC地址证明psd模板</h3>
-              <span>Chile · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Chile|西语|智利水电费账单PSD模板｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>Chile</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/comertbank-mda-statement-kyc-psd/" title="东欧|Comertbank MDA Statement银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/comertbank-mda-statement-kyc-psd/" title="东欧银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/comertbank-mda-statement-kyc-psd.webp" alt="东欧|Comertbank MDA Statement银行账单/KYC地址证明psd模板 - Global / Multi-Region PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/comertbank-mda-statement-kyc-psd.webp" alt="东欧银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>东欧|Comertbank MDA Statement银行账单/KYC地址证明psd模板</h3>
-              <span>Global / Multi-Region · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>东欧银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/denmark-aura-energy-utility-bills-kyc-psd-ps/" title="欧盟|Denmark AURA Energy Utility Bills丹麦水电费账单/KYC地址证明PSD/PS模板">
+        <a class="pin" href="/resources/denmark-aura-energy-utility-bills-kyc-psd-ps/" title="欧盟丹麦水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/denmark-aura-energy-utility-bills-kyc-psd-ps.webp" alt="欧盟|Denmark AURA Energy Utility Bills丹麦水电费账单/KYC地址证明PSD/PS模板 - Denmark PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/denmark-aura-energy-utility-bills-kyc-psd-ps.webp" alt="欧盟丹麦水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 丹麦 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧盟|Denmark AURA Energy Utility Bills丹麦水电费账单/KYC地址证明PSD/PS模板</h3>
-              <span>Denmark · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>欧盟丹麦水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>丹麦</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/estonia-eesti-energia-utility-bills-psd/" title="东欧|Estonia Eesti Energia Utility Bills爱沙尼亚水电费账单psd模板">
+        <a class="pin" href="/resources/estonia-eesti-energia-utility-bills-psd/" title="东欧爱沙尼亚水电费账单PSD模板｜地址证明与水电费账单生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/estonia-eesti-energia-utility-bills-psd.webp" alt="东欧|Estonia Eesti Energia Utility Bills爱沙尼亚水电费账单psd模板 - Global / Multi-Region PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/estonia-eesti-energia-utility-bills-psd.webp" alt="东欧爱沙尼亚水电费账单PSD模板｜地址证明与水电费账单生成器 - 全球/多地区 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>东欧|Estonia Eesti Energia Utility Bills爱沙尼亚水电费账单psd模板</h3>
-              <span>Global / Multi-Region · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>东欧爱沙尼亚水电费账单PSD模板｜地址证明与水电费账单生成器</h3>
+            <div class="pin-meta">
+              <span>全球/多地区</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
@@ -671,55 +877,91 @@
     </div>
 
     
-    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px">
-      <a class="btn" href="/page/14/">← 上一页</a>
-      <span class="muted" style="font-size:13px;padding:0 8px">第 15 / 22 页</span>
-      <a class="btn primary" href="/page/16/">下一页 →</a>
-    </div>
+    <nav class="pager" aria-label="图库分页">
+      <a href="/page/14/">上一页</a>
+      
+        
+          <a href="/">1</a>
+        
+      
+        
+          <span class="pg-dots">…</span>
+        
+      
+        
+          <a href="/page/13/">13</a>
+        
+      
+        
+          <a href="/page/14/">14</a>
+        
+      
+        
+          <span class="pg-curr" aria-current="page">15</span>
+        
+      
+        
+          <a href="/page/16/">16</a>
+        
+      
+        
+          <a href="/page/17/">17</a>
+        
+      
+        
+          <span class="pg-dots">…</span>
+        
+      
+        
+          <a href="/page/22/">22</a>
+        
+      
+      <a href="/page/16/">下一页</a>
+    </nav>
     
   </section>
 
   
-  <section class="section wrap" style="padding-top:10px">
+  <section class="section wrap">
     <div class="section-head">
-      <div><h2>按国家 / 地区浏览</h2><div class="muted">覆盖北美、欧洲、亚太等主要司法管辖区</div></div>
-      <a class="btn" href="/#/directory">全部分类目录 →</a>
+      <div><h2>按国家与地区浏览</h2><div class="muted">覆盖北美、欧洲、亚太主要司法管辖区</div></div>
+      <a class="btn" href="/#/directory">全部地区目录</a>
     </div>
-    <div class="quick">
+    <div class="chip-scroll">
       
-        <a class="chip" href="/countries/united-states/">美国（305）</a>
+        <a class="chip" href="/countries/united-states/">美国 <em>305</em></a>
       
-        <a class="chip" href="/countries/china/">中国（142）</a>
+        <a class="chip" href="/countries/china/">中国 <em>142</em></a>
       
-        <a class="chip" href="/countries/united-kingdom/">英国（66）</a>
+        <a class="chip" href="/countries/united-kingdom/">英国 <em>66</em></a>
       
-        <a class="chip" href="/countries/canada/">加拿大（30）</a>
+        <a class="chip" href="/countries/canada/">加拿大 <em>30</em></a>
       
-        <a class="chip" href="/countries/india/">印度（25）</a>
+        <a class="chip" href="/countries/india/">印度 <em>25</em></a>
       
-        <a class="chip" href="/countries/australia/">澳大利亚（24）</a>
+        <a class="chip" href="/countries/australia/">澳大利亚 <em>24</em></a>
       
-        <a class="chip" href="/countries/germany/">德国（20）</a>
+        <a class="chip" href="/countries/germany/">德国 <em>20</em></a>
       
-        <a class="chip" href="/countries/france/">法国（19）</a>
+        <a class="chip" href="/countries/france/">法国 <em>19</em></a>
       
-        <a class="chip" href="/countries/russia/">俄罗斯（16）</a>
+        <a class="chip" href="/countries/russia/">俄罗斯 <em>16</em></a>
       
-        <a class="chip" href="/countries/italy/">意大利（13）</a>
+        <a class="chip" href="/countries/italy/">意大利 <em>13</em></a>
       
-        <a class="chip" href="/countries/philippines/">菲律宾（13）</a>
+        <a class="chip" href="/countries/philippines/">菲律宾 <em>13</em></a>
       
-        <a class="chip" href="/countries/indonesia/">印度尼西亚（13）</a>
+        <a class="chip" href="/countries/indonesia/">印度尼西亚 <em>13</em></a>
       
-        <a class="chip" href="/countries/malaysia/">马来西亚（11）</a>
+        <a class="chip" href="/countries/malaysia/">马来西亚 <em>11</em></a>
       
-        <a class="chip" href="/countries/vietnam/">越南（11）</a>
+        <a class="chip" href="/countries/vietnam/">越南 <em>11</em></a>
       
-        <a class="chip" href="/countries/singapore/">新加坡（10）</a>
+        <a class="chip" href="/countries/singapore/">新加坡 <em>10</em></a>
       
-        <a class="chip" href="/countries/japan/">日本（10）</a>
+        <a class="chip" href="/countries/japan/">日本 <em>10</em></a>
       
-        <a class="chip" href="/countries/poland/">波兰（10）</a>
+        <a class="chip" href="/countries/poland/">波兰 <em>10</em></a>
       
     </div>
   </section>
@@ -727,16 +969,29 @@
 
   <section class="section wrap">
     <div class="section-head">
-      <div><h2>技术说明与视觉参考</h2><div class="muted">公开规范阅读与非生产界面原型参考</div></div>
+      <div><h2>技术专题与版式规范</h2><div class="muted">ICAO 机读码校验、DPI 印刷像素规范与平台合规解读</div></div>
     </div>
     <div class="guide-grid">
       <a class="guide-card" href="/guides/icao-9303-mrz-validator/">
-        <div><div class="tag">TECHNICAL SPEC</div><h3>ICAO 9303 护照 MRZ 校验算法与在线工具</h3><p class="muted">TD3/TD1 机读区 7-3-1 模 10 校验规则与零依赖 JS 实现。</p></div>
-        <span class="meta">阅读专题 →</span>
+        <div>
+          <h3>ICAO 9303 护照 MRZ 校验算法与在线工具</h3>
+          <p>拆解 TD3 / TD1 机读区 7-3-1 模 10 校验规则，附零依赖前端校验器。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
       </a>
       <a class="guide-card" href="/guides/document-dpi-and-font-specs/">
-        <div><div class="tag">LAYOUT REFERENCE</div><h3>ISO 7810 证件与 A4 300/600 DPI 像素规范</h3><p class="muted">CR80 卡片、护照页与对账单物理尺寸及 OCR-B 字体标准。</p></div>
-        <span class="meta">阅读专题 →</span>
+        <div>
+          <h3>ISO 7810 证件与 A4 300/600 DPI 像素规范</h3>
+          <p>CR80 卡片、护照信息页与银行水电账单的物理尺寸及 OCR-B 字体标准。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
+      </a>
+      <a class="guide-card" href="/guides/claude-code-compliance-guide/">
+        <div>
+          <h3>Claude Code 合规使用与 Persona 核验机制</h3>
+          <p>详解平台风控信号层级、常见触发原因与正规实名核验流程说明。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
       </a>
     </div>
   </section>
@@ -745,34 +1000,71 @@
     <footer class="footer">
       <div class="wrap footgrid">
         <div>
-          <div class="logo" style="color:#fff">KYCHelp</div>
-          <p>全球文档版式与合规结构研究库，汇总多国证件、账单与企业资质的字段布局与原型参考。</p>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
         </div>
         <div>
-          <h3>文档分类</h3>
-          <a href="/categories/driver-license/">驾照版式</a>
-          <a href="/categories/passport/">护照信息页</a>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
           <a href="/categories/identity-document/">ID 卡与身份证</a>
-          <a href="/categories/financial-document/">银行对账单</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题</h3>
+          <h3>技术专题与规范</h3>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">DPI 与字体规范</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
           <a href="/about/">目录用途与限制</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
           <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
           <a href="/license/">图片许可说明</a>
-          <a href="/sitemap.xml">站点地图 (XML)</a>
-          <a href="/images-sitemap.xml">图片地图 (XML)</a>
-          <a href="/sitemap.txt">站点地图 (TXT)</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
         </div>
       </div>
-      <div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 静态版式与信息架构研究目录 · 严禁用于真实身份或地址核验</small></div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
     </footer>
   </div>
-  <script src="/app.js?v=20261217c" defer></script>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
+  <script src="/app.js?v=20261227" defer></script>
 </body>
 </html>

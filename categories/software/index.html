@@ -22,23 +22,20 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261227">
   
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"PDF与PSD文档排版工具目录｜300DPI印前字体校验参考","description":"整理Adobe Acrobat、Foxit PDF、Illustrator及常用证件签名体等4项文档排版工具索引，辅助产品与研发团队校验300/600 DPI印前规格与字体渲染一致性。","url":"https://kychelp.github.io/categories/software/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"文档工具与软件","item":"https://kychelp.github.io/categories/software/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"文档工具与软件主要包含哪些国家和文件格式？","acceptedAnswer":{"@type":"Answer","text":"本分类汇总 4 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。"}},{"@type":"Question","name":"这些地址证明或证件样本可以用于真实 KYC 核验吗？","acceptedAnswer":{"@type":"Answer","text":"严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。"}},{"@type":"Question","name":"如何通过正规官方渠道获取有效地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="wrap">
-        <span>全球文档版式与合规结构研究库</span>
-        <span>静态学术与 UI 原型参考目录</span>
-      </div>
-    </div>
     <header class="header">
       <div class="wrap nav">
-        <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a>
-        <nav class="menu">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/#/resources">资源库</a>
           <a href="/#/directory">分类目录</a>
@@ -46,35 +43,39 @@
           <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
           <a href="/about/">项目说明</a>
         </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
         <div class="actions">
           <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
     </header>
-    <main class="page wrap">
-  <div class="crumb"><a href="/">首页</a> / PDF与PSD文档排版工具目录｜300DPI印前字体校验参考</div>
-  <h1>PDF与PSD文档排版工具目录｜300DPI印前字体校验参考</h1>
-  <p class="muted">整理Adobe Acrobat、Foxit PDF、Illustrator及常用证件签名体等4项文档排版工具索引，辅助产品与研发团队校验300/600 DPI印前规格与字体渲染一致性。 共收录 <strong>4</strong> 个条目，点击任意图片查看版式结构与字段拆解。</p>
+    
+<main class="page wrap">
+  <div class="crumb"><a href="/">首页</a> / <span>PDF与PSD文档排版工具目录｜300DPI印前字体校验参考</span></div>
 
-  
-  <section class="seo-article" style="margin-top:16px;margin-bottom:24px;padding:22px 24px">
-    <p style="margin-top:0">本枢纽页汇总全球 4 套「文档工具与软件」高保真版式样本，系统拆解各国单据的物理尺寸（ISO 7810 / A4）、核心字段位置、日期/账号编码规范及 OCR 识别难点，适用于前端 UI 原型设计与 eKYC 沙盒压测（非官方核发正式单据）。</p>
-    
-    <table class="field-table" style="margin:12px 0 0">
-      <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
-      <tbody>
-        
-        <tr><td><strong>收录规模与格式</strong></td><td>共 4 套样本，覆盖 PSD、PDF、Word 与 AI 矢量格式，按 300/600 DPI 清晰度参考归档。</td></tr>
-        
-        <tr><td><strong>核心校验维度</strong></td><td>证件号校验位、出生/失效日期格式、人像防伪区及 ICAO 9303 MRZ / PDF417 条码结构。</td></tr>
-        
-        <tr><td><strong>白帽合规边界</strong></td><td>全部条目仅供合成测试、OCR 文字提取与内部合规培训参考，真实业务请通过发证机关或持牌机构官方渠道办理。</td></tr>
-        
-      </tbody>
-    </table>
-    
-  </section>
-  
+  <div class="hub-head">
+    <h1>PDF与PSD文档排版工具目录｜300DPI印前字体校验参考 <span class="gallery-count">4 套</span></h1>
+    <p>整理Adobe Acrobat、Foxit PDF、Illustrator及常用证件签名体等4项文档排版工具索引，辅助产品与研发团队校验300/600 DPI印前规格与字体渲染一致性。</p>
+  </div>
 
   <div class="masonry">
     
@@ -83,9 +84,13 @@
         
         <img loading="lazy" decoding="async" width="1000" height="1334" src="/assets/images/china-computer-software-certificate-ps-psd.webp" alt="中国计算机软件著作权登记证书PSD模板｜文档排版与DPI校验工具 - 中国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中国计算机软件著作权登记证书PSD模板｜文档排版与DPI校验工具</h3>
-          <span>中国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中国计算机软件著作权登记证书PSD模板｜文档排版与DPI校验工具</h3>
+        <div class="pin-meta">
+          <span>中国</span>
+          <span>文档工具</span>
         </div>
       </div>
     </a>
@@ -95,9 +100,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-qualification-certificate-of-computer-and-softwaretechnology.webp" alt="中国计算机软件证书模板｜PDF与PSD文档排版及300DPI印前校验工具 - 中国 Software / Tool 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中国计算机软件证书模板｜PDF与PSD文档排版及300DPI印前校验工具</h3>
-          <span>中国 · Software / Tool</span>
+        <span class="fmt-badge ">SOFTWA</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中国计算机软件证书模板｜PDF与PSD文档排版及300DPI印前校验工具</h3>
+        <div class="pin-meta">
+          <span>中国</span>
+          <span>文档工具</span>
         </div>
       </div>
     </a>
@@ -105,9 +114,13 @@
     <a class="pin" href="/resources/adobe-acrobat-foxit-pdf-download/" title="Adobe Acrobat 与 Foxit PDF 文档阅读器｜文档排版与DPI校验工具">
       <div class="pin-media">
         
-        <div class="pin-overlay">
-          <h3>Adobe Acrobat 与 Foxit PDF 文档阅读器｜文档排版与DPI校验工具</h3>
-          <span>全球/多地区 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>Adobe Acrobat 与 Foxit PDF 文档阅读器｜文档排版与DPI校验工具</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>文档工具</span>
         </div>
       </div>
     </a>
@@ -115,9 +128,13 @@
     <a class="pin" href="/resources/adobe-illustrator-ai-2023/" title="Adobe Illustrator (AI) 2023｜文档排版与300DPI印前校验工具">
       <div class="pin-media">
         
-        <div class="pin-overlay">
-          <h3>Adobe Illustrator (AI) 2023｜文档排版与300DPI印前校验工具</h3>
-          <span>全球/多地区 · AI (Illustrator)</span>
+        <span class="fmt-badge fmt-ai">AI</span>
+      </div>
+      <div class="pin-caption">
+        <h3>Adobe Illustrator (AI) 2023｜文档排版与300DPI印前校验工具</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>文档工具</span>
         </div>
       </div>
     </a>
@@ -125,26 +142,47 @@
   </div>
 
   
-  <section class="seo-article" style="margin-top:26px">
-    <h2>常见问题（FAQ）</h2>
-    <div>
+  <section class="seo-article">
+    
+      <h2>官方规范与字段结构校准</h2>
+      <p>本枢纽页汇总全球 4 套「文档工具与软件」高保真版式样本，系统拆解各国单据的物理尺寸（ISO 7810 / A4）、核心字段位置、日期/账号编码规范及 OCR 识别难点，适用于前端 UI 原型设计与 eKYC 沙盒压测（非官方核发正式单据）。</p>
       
-      <div class="faq-item">
-        <strong>文档工具与软件主要包含哪些国家和文件格式？</strong>
-        <p class="muted" style="margin:0">本分类汇总 4 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。</p>
+      <table class="field-table">
+        <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
+        <tbody>
+          
+          <tr><td><strong>收录规模与格式</strong></td><td>共 4 套样本，覆盖 PSD、PDF、Word 与 AI 矢量格式，按 300/600 DPI 清晰度参考归档。</td></tr>
+          
+          <tr><td><strong>核心校验维度</strong></td><td>证件号校验位、出生/失效日期格式、人像防伪区及 ICAO 9303 MRZ / PDF417 条码结构。</td></tr>
+          
+          <tr><td><strong>白帽合规边界</strong></td><td>全部条目仅供合成测试、OCR 文字提取与内部合规培训参考，真实业务请通过发证机关或持牌机构官方渠道办理。</td></tr>
+          
+        </tbody>
+      </table>
+      
+    
+
+    
+      <h2>常见问题（FAQ）</h2>
+      <div class="faq-list">
+        
+        <details class="faq-acc" open>
+          <summary>文档工具与软件主要包含哪些国家和文件格式？</summary>
+          <p>本分类汇总 4 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>这些地址证明或证件样本可以用于真实 KYC 核验吗？</summary>
+          <p>严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何通过正规官方渠道获取有效地址证明或证件？</summary>
+          <p>请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。</p>
+        </details>
+        
       </div>
-      
-      <div class="faq-item">
-        <strong>这些地址证明或证件样本可以用于真实 KYC 核验吗？</strong>
-        <p class="muted" style="margin:0">严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。</p>
-      </div>
-      
-      <div class="faq-item">
-        <strong>如何通过正规官方渠道获取有效地址证明或证件？</strong>
-        <p class="muted" style="margin:0">请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。</p>
-      </div>
-      
-    </div>
+    
   </section>
   
 </main>
@@ -152,34 +190,71 @@
     <footer class="footer">
       <div class="wrap footgrid">
         <div>
-          <div class="logo" style="color:#fff">KYCHelp</div>
-          <p>全球文档版式与合规结构研究库，汇总多国证件、账单与企业资质的字段布局与原型参考。</p>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
         </div>
         <div>
-          <h3>文档分类</h3>
-          <a href="/categories/driver-license/">驾照版式</a>
-          <a href="/categories/passport/">护照信息页</a>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
           <a href="/categories/identity-document/">ID 卡与身份证</a>
-          <a href="/categories/financial-document/">银行对账单</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题</h3>
+          <h3>技术专题与规范</h3>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">DPI 与字体规范</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
           <a href="/about/">目录用途与限制</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
           <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
           <a href="/license/">图片许可说明</a>
-          <a href="/sitemap.xml">站点地图 (XML)</a>
-          <a href="/images-sitemap.xml">图片地图 (XML)</a>
-          <a href="/sitemap.txt">站点地图 (TXT)</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
         </div>
       </div>
-      <div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 静态版式与信息架构研究目录 · 严禁用于真实身份或地址核验</small></div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
     </footer>
   </div>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
   
 </body>
 </html>

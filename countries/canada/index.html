@@ -22,23 +22,20 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261227">
   
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"加拿大驾照护照与银行账单模板｜地址证明在线生成器","description":"收录加拿大地区共30套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/canada/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"加拿大","item":"https://kychelp.github.io/countries/canada/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"加拿大目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 30 套 加拿大 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取加拿大真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="wrap">
-        <span>全球文档版式与合规结构研究库</span>
-        <span>静态学术与 UI 原型参考目录</span>
-      </div>
-    </div>
     <header class="header">
       <div class="wrap nav">
-        <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a>
-        <nav class="menu">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/#/resources">资源库</a>
           <a href="/#/directory">分类目录</a>
@@ -46,35 +43,39 @@
           <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
           <a href="/about/">项目说明</a>
         </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
         <div class="actions">
           <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
     </header>
-    <main class="page wrap">
-  <div class="crumb"><a href="/">首页</a> / 加拿大驾照护照与银行账单模板｜地址证明在线生成器</div>
-  <h1>加拿大驾照护照与银行账单模板｜地址证明在线生成器</h1>
-  <p class="muted">收录加拿大地区共30套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。 共收录 <strong>30</strong> 个条目，点击任意图片查看版式结构与字段拆解。</p>
+    
+<main class="page wrap">
+  <div class="crumb"><a href="/">首页</a> / <span>加拿大驾照护照与银行账单模板｜地址证明在线生成器</span></div>
 
-  
-  <section class="seo-article" style="margin-top:16px;margin-bottom:24px;padding:22px 24px">
-    <p style="margin-top:0">本国家枢纽页整理了 加拿大 地区共 30 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
-    
-    <table class="field-table" style="margin:12px 0 0">
-      <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
-      <tbody>
-        
-        <tr><td><strong>官方基准机构</strong></td><td>加拿大政府官网（canada.ca）（https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html）</td></tr>
-        
-        <tr><td><strong>地区单据特征</strong></td><td>加拿大电子护照与各省驾照均采用英法双语字段标签，日期常用双语月份缩写</td></tr>
-        
-        <tr><td><strong>正规获取指引</strong></td><td>加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</td></tr>
-        
-      </tbody>
-    </table>
-    
-  </section>
-  
+  <div class="hub-head">
+    <h1>加拿大驾照护照与银行账单模板｜地址证明在线生成器 <span class="gallery-count">30 套</span></h1>
+    <p>收录加拿大地区共30套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。</p>
+  </div>
 
   <div class="masonry">
     
@@ -83,9 +84,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-id-psd-photoshop-ps.webp" alt="|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -95,9 +100,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-british-columbia-psd-photoshop-ps.webp" alt="|Canada加拿大哥伦比亚省驾照PSD模板｜KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大哥伦比亚省驾照PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大哥伦比亚省驾照PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -107,9 +116,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-passport-psd-photoshop-ps.webp" alt="加拿大护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>护照</span>
         </div>
       </div>
     </a>
@@ -119,9 +132,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-dl-british-columbia-psd-ps-photoshop.webp" alt="加拿大哥伦比亚省驾照PSD模板PSPhotoshop｜KYC在线生成样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大哥伦比亚省驾照PSD模板PSPhotoshop｜KYC在线生成样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大哥伦比亚省驾照PSD模板PSPhotoshop｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -131,9 +148,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-passport-psd-photoshop-ps-2013.webp" alt="加拿大护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>护照</span>
         </div>
       </div>
     </a>
@@ -143,9 +164,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-ontario-dl-psd-photoshop-ps.webp" alt="|Canada加拿大安大略省驾照PSD模板｜KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大安大略省驾照PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大安大略省驾照PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -155,9 +180,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-ontario-hydro-one-utility-bills-pdf.webp" alt="加拿大安大略水电费账单PDF模板｜地址证明与水电费账单生成器 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大安大略水电费账单PDF模板｜地址证明与水电费账单生成器</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大安大略水电费账单PDF模板｜地址证明与水电费账单生成器</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -167,9 +196,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-ontario-utility-bills-psd.webp" alt="加拿大安大略省水电费账单PSD模板｜地址证明与水电费账单生成器 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大安大略省水电费账单PSD模板｜地址证明与水电费账单生成器</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大安大略省水电费账单PSD模板｜地址证明与水电费账单生成器</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -179,9 +212,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-bmo-bank-mastercard-ps-psd.webp" alt="加拿大蒙特利尔银行万事达卡PSD模板｜KYC卡面版式在线生成样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大蒙特利尔银行万事达卡PSD模板｜KYC卡面版式在线生成样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大蒙特利尔银行万事达卡PSD模板｜KYC卡面版式在线生成样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>银行与金融单据</span>
         </div>
       </div>
     </a>
@@ -191,9 +228,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-rbc-bank-statement-kyc-word.webp" alt="加拿大银行账单Word模板V2｜地址证明与住址证明在线生成器样本 - 加拿大 Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大银行账单Word模板V2｜地址证明与住址证明在线生成器样本</h3>
-          <span>加拿大 · Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-word">WORD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大银行账单Word模板V2｜地址证明与住址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -203,9 +244,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-montreal-statement-kyc-psd.webp" alt="加拿大银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大银行账单PSD模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -215,9 +260,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-bell-mobile-bills-kyc-psd.webp" alt="|加拿大水电费账单PSD模板｜住址证明与水电费账单在线生成器样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|加拿大水电费账单PSD模板｜住址证明与水电费账单在线生成器样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|加拿大水电费账单PSD模板｜住址证明与水电费账单在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -227,9 +276,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-elk-energy-utility-bills-kyc-psd.webp" alt="|加拿大水电费账单PSDV2｜住址证明与水电费账单在线生成器样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|加拿大水电费账单PSDV2｜住址证明与水电费账单在线生成器样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|加拿大水电费账单PSDV2｜住址证明与水电费账单在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -239,9 +292,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-rogers-telecom-utility-bills-word-pdf.webp" alt="加拿大话费水电费账单PDF模板｜地址证明与水电费账单在线生成器 - 加拿大 PDF / Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大话费水电费账单PDF模板｜地址证明与水电费账单在线生成器</h3>
-          <span>加拿大 · PDF / Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大话费水电费账单PDF模板｜地址证明与水电费账单在线生成器</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -251,9 +308,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-shaw-mobile-invoice-word-pdf.webp" alt="加拿大话费水电费账单PDFV2｜地址证明与水电费账单在线生成器 - 加拿大 PDF / Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大话费水电费账单PDFV2｜地址证明与水电费账单在线生成器</h3>
-          <span>加拿大 · PDF / Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大话费水电费账单PDFV2｜地址证明与水电费账单在线生成器</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -263,9 +324,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-trust-bank-statement-kyc-pdf.webp" alt="加拿大银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大银行账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -275,9 +340,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cibc-bank-gold-visa-card-statement-kyc-pdf.webp" alt="加拿大帝国商业银行银行信用卡账单PDF模板｜地址证明在线生成 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大帝国商业银行银行信用卡账单PDF模板｜地址证明在线生成</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大帝国商业银行银行信用卡账单PDF模板｜地址证明在线生成</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -287,9 +356,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-dl-alberta-psd.webp" alt="加拿大Alberta艾伯塔省驾照PSD模板｜KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大Alberta艾伯塔省驾照PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大Alberta艾伯塔省驾照PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -299,9 +372,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-northwestterritories-psd-photoshop-ps.webp" alt="|Canada加拿大NorthwestTerritories｜KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大NorthwestTerritories｜KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大NorthwestTerritories｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -311,9 +388,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-quebec-dl-ps-psd-2022.webp" alt="加拿大魁北克驾照PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大魁北克驾照PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大魁北克驾照PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -323,9 +404,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-quebec-psd-photoshop-ps.webp" alt="|Canada加拿大Quebec魁北克省驾照PSD模板｜KYC在线生成样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大Quebec魁北克省驾照PSD模板｜KYC在线生成样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大Quebec魁北克省驾照PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>驾驶证</span>
         </div>
       </div>
     </a>
@@ -335,9 +420,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-cycle-energy-utility-bills-kyc-word.webp" alt="|加拿大水电费账单Word模板｜地址证明与水电费账单在线生成器 - 加拿大 Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|加拿大水电费账单Word模板｜地址证明与水电费账单在线生成器</h3>
-          <span>加拿大 · Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-word">WORD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|加拿大水电费账单Word模板｜地址证明与水电费账单在线生成器</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -347,9 +436,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-scotiabank-bank-statement-kyc-word.webp" alt="加拿大银行账单Word模板V3｜地址证明与住址证明在线生成器样本 - 加拿大 Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大银行账单Word模板V3｜地址证明与住址证明在线生成器样本</h3>
-          <span>加拿大 · Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-word">WORD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大银行账单Word模板V3｜地址证明与住址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -359,9 +452,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-standard-building-supplies-sales-invoice-pdf-word.webp" alt="加拿大建材公司销售账单PDF&amp;Word模板｜地址证明在线生成器样本 - 加拿大 PDF / Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大建材公司销售账单PDF&amp;Word模板｜地址证明在线生成器样本</h3>
-          <span>加拿大 · PDF / Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大建材公司销售账单PDF&amp;Word模板｜地址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -371,9 +468,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-tangerine-bank-statement-pdf-word.webp" alt="加拿大橘子银行账单PDF模板｜地址证明与住址证明在线生成器样本 - 加拿大 PDF / Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大橘子银行账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
-          <span>加拿大 · PDF / Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大橘子银行账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -383,9 +484,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/royal-bank-of-canada-business-account-statement-pdf.webp" alt="加拿大皇家银行企业账单PDF模板｜地址证明在线生成器高保真样本 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大皇家银行企业账单PDF模板｜地址证明在线生成器高保真样本</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大皇家银行企业账单PDF模板｜地址证明在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -395,9 +500,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/royal-bank-of-canada-statement-ps-psd.webp" alt="加拿大皇家银行账单PSD模板｜地址证明与住址证明在线生成器样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大皇家银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大皇家银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -407,9 +516,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bmo-bank-statement-kyc-word.webp" alt="加拿大银行账单Word模板｜地址证明与住址证明在线生成器样本 - 加拿大 Word (DOC/DOCX) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大银行账单Word模板｜地址证明与住址证明在线生成器样本</h3>
-          <span>加拿大 · Word (DOC/DOCX)</span>
+        <span class="fmt-badge fmt-word">WORD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大银行账单Word模板｜地址证明与住址证明在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>地址证明</span>
         </div>
       </div>
     </a>
@@ -419,9 +532,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-ontario-business-licences-pdf.webp" alt="加拿大安省商业许可证PDF模板｜企业资质在线生成器样本 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大安省商业许可证PDF模板｜企业资质在线生成器样本</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大安省商业许可证PDF模板｜企业资质在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>商业与证书模板</span>
         </div>
       </div>
     </a>
@@ -431,9 +548,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-bc-company-certificate-pdf.webp" alt="加拿大哥伦比亚省公司营业执照PDF模板｜企业资质在线生成器样本 - 加拿大 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>加拿大哥伦比亚省公司营业执照PDF模板｜企业资质在线生成器样本</h3>
-          <span>加拿大 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>加拿大哥伦比亚省公司营业执照PDF模板｜企业资质在线生成器样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>商业与证书模板</span>
         </div>
       </div>
     </a>
@@ -441,21 +562,42 @@
   </div>
 
   
-  <section class="seo-article" style="margin-top:26px">
-    <h2>常见问题（FAQ）</h2>
-    <div>
+  <section class="seo-article">
+    
+      <h2>官方规范与字段结构校准</h2>
+      <p>本国家枢纽页整理了 加拿大 地区共 30 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
       
-      <div class="faq-item">
-        <strong>加拿大目录目前收录了哪些类型的文档样本？</strong>
-        <p class="muted" style="margin:0">共收录 30 套 加拿大 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+      <table class="field-table">
+        <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
+        <tbody>
+          
+          <tr><td><strong>官方基准机构</strong></td><td>加拿大政府官网（canada.ca）（https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html）</td></tr>
+          
+          <tr><td><strong>地区单据特征</strong></td><td>加拿大电子护照与各省驾照均采用英法双语字段标签，日期常用双语月份缩写</td></tr>
+          
+          <tr><td><strong>正规获取指引</strong></td><td>加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</td></tr>
+          
+        </tbody>
+      </table>
+      
+    
+
+    
+      <h2>常见问题（FAQ）</h2>
+      <div class="faq-list">
+        
+        <details class="faq-acc" open>
+          <summary>加拿大目录目前收录了哪些类型的文档样本？</summary>
+          <p>共收录 30 套 加拿大 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何合规获取加拿大真实有效的地址证明或证件？</summary>
+          <p>加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</p>
+        </details>
+        
       </div>
-      
-      <div class="faq-item">
-        <strong>如何合规获取加拿大真实有效的地址证明或证件？</strong>
-        <p class="muted" style="margin:0">加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</p>
-      </div>
-      
-    </div>
+    
   </section>
   
 </main>
@@ -463,34 +605,71 @@
     <footer class="footer">
       <div class="wrap footgrid">
         <div>
-          <div class="logo" style="color:#fff">KYCHelp</div>
-          <p>全球文档版式与合规结构研究库，汇总多国证件、账单与企业资质的字段布局与原型参考。</p>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
         </div>
         <div>
-          <h3>文档分类</h3>
-          <a href="/categories/driver-license/">驾照版式</a>
-          <a href="/categories/passport/">护照信息页</a>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
           <a href="/categories/identity-document/">ID 卡与身份证</a>
-          <a href="/categories/financial-document/">银行对账单</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题</h3>
+          <h3>技术专题与规范</h3>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">DPI 与字体规范</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
           <a href="/about/">目录用途与限制</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
           <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
           <a href="/license/">图片许可说明</a>
-          <a href="/sitemap.xml">站点地图 (XML)</a>
-          <a href="/images-sitemap.xml">图片地图 (XML)</a>
-          <a href="/sitemap.txt">站点地图 (TXT)</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
         </div>
       </div>
-      <div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 静态版式与信息架构研究目录 · 严禁用于真实身份或地址核验</small></div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
     </footer>
   </div>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
   
 </body>
 </html>

@@ -22,23 +22,20 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261227">
   
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"各国身份证ID卡PSD模板在线生成｜正反面高清样本","description":"覆盖香港HKID、台湾身份证、新加坡ID卡及欧美居留卡等79套PS/PSD模板，解析双语姓名、校验位与防伪底纹布局，仅限在线生成预览与eKYC沙盒研究（非官方证件）。","url":"https://kychelp.github.io/categories/identity-document/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"ID卡与身份证模板","item":"https://kychelp.github.io/categories/identity-document/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ID卡与身份证模板主要包含哪些国家和文件格式？","acceptedAnswer":{"@type":"Answer","text":"本分类汇总 79 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。"}},{"@type":"Question","name":"这些地址证明或证件样本可以用于真实 KYC 核验吗？","acceptedAnswer":{"@type":"Answer","text":"严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。"}},{"@type":"Question","name":"如何通过正规官方渠道获取有效地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="wrap">
-        <span>全球文档版式与合规结构研究库</span>
-        <span>静态学术与 UI 原型参考目录</span>
-      </div>
-    </div>
     <header class="header">
       <div class="wrap nav">
-        <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a>
-        <nav class="menu">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/#/resources">资源库</a>
           <a href="/#/directory">分类目录</a>
@@ -46,35 +43,39 @@
           <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
           <a href="/about/">项目说明</a>
         </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
         <div class="actions">
           <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
     </header>
-    <main class="page wrap">
-  <div class="crumb"><a href="/">首页</a> / 各国身份证ID卡PSD模板在线生成｜正反面高清样本</div>
-  <h1>各国身份证ID卡PSD模板在线生成｜正反面高清样本</h1>
-  <p class="muted">覆盖香港HKID、台湾身份证、新加坡ID卡及欧美居留卡等79套PS/PSD模板，解析双语姓名、校验位与防伪底纹布局，仅限在线生成预览与eKYC沙盒研究（非官方证件）。 共收录 <strong>79</strong> 个条目，点击任意图片查看版式结构与字段拆解。</p>
+    
+<main class="page wrap">
+  <div class="crumb"><a href="/">首页</a> / <span>各国身份证ID卡PSD模板在线生成｜正反面高清样本</span></div>
 
-  
-  <section class="seo-article" style="margin-top:16px;margin-bottom:24px;padding:22px 24px">
-    <p style="margin-top:0">本枢纽页汇总全球 79 套「ID卡与身份证模板」高保真版式样本，系统拆解各国单据的物理尺寸（ISO 7810 / A4）、核心字段位置、日期/账号编码规范及 OCR 识别难点，适用于前端 UI 原型设计与 eKYC 沙盒压测（非官方核发正式单据）。</p>
-    
-    <table class="field-table" style="margin:12px 0 0">
-      <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
-      <tbody>
-        
-        <tr><td><strong>收录规模与格式</strong></td><td>共 79 套样本，覆盖 PSD、PDF、Word 与 AI 矢量格式，按 300/600 DPI 清晰度参考归档。</td></tr>
-        
-        <tr><td><strong>核心校验维度</strong></td><td>证件号校验位、出生/失效日期格式、人像防伪区及 ICAO 9303 MRZ / PDF417 条码结构。</td></tr>
-        
-        <tr><td><strong>白帽合规边界</strong></td><td>全部条目仅供合成测试、OCR 文字提取与内部合规培训参考，真实业务请通过发证机关或持牌机构官方渠道办理。</td></tr>
-        
-      </tbody>
-    </table>
-    
-  </section>
-  
+  <div class="hub-head">
+    <h1>各国身份证ID卡PSD模板在线生成｜正反面高清样本 <span class="gallery-count">79 套</span></h1>
+    <p>覆盖香港HKID、台湾身份证、新加坡ID卡及欧美居留卡等79套PS/PSD模板，解析双语姓名、校验位与防伪底纹布局，仅限在线生成预览与eKYC沙盒研究（非官方证件）。</p>
+  </div>
 
   <div class="masonry">
     
@@ -83,9 +84,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-texas-id-card-ps-psd.webp" alt="德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>美国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -95,9 +100,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-automobile-insurance-id-card-id-pdf.webp" alt="美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本 - 美国 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>美国 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -107,9 +116,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-greencard-photoshop-ps-psd.webp" alt="美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>美国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -119,9 +132,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-hongkong-id-ps-photoshop-psd.webp" alt="香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 中国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>中国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>中国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -131,9 +148,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-id-nid-card-id-photoshop-ps-psd.webp" alt="英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 英国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>英国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>英国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -143,9 +164,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-id-psd-photoshop-ps.webp" alt="|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>加拿大 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>加拿大</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -155,9 +180,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/taiwan-id-card-template-ps-psd.webp" alt="台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 中国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>中国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>中国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -167,9 +196,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cyprus-id-card-ps-psd-v1.webp" alt="美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>美国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -179,9 +212,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-id-psd-photoshop-ps.webp" alt="|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>美国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -191,9 +228,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-pgac-insurance-id-card-id-pdf.webp" alt="美国永久通用车辆保险ID卡PDF模板｜KYC在线生成器高保真样本 - 美国 PDF 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>美国永久通用车辆保险ID卡PDF模板｜KYC在线生成器高保真样本</h3>
-          <span>美国 · PDF</span>
+        <span class="fmt-badge fmt-pdf">PDF</span>
+      </div>
+      <div class="pin-caption">
+        <h3>美国永久通用车辆保险ID卡PDF模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -203,9 +244,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/singapore-id-photoshop-ps-psd-v2.webp" alt="新加坡身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 新加坡 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>新加坡身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>新加坡 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>新加坡身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>新加坡</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -215,9 +260,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/georgia-id-psd-photoshop-ps.webp" alt="美国东欧|高加索格鲁吉亚ID卡身份卡｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>美国东欧|高加索格鲁吉亚ID卡身份卡｜KYC在线生成器高保真样本</h3>
-          <span>美国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>美国东欧|高加索格鲁吉亚ID卡身份卡｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>美国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -227,9 +276,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/germany-id-card-template-ps-psd-v4.webp" alt="欧盟德国身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 德国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟德国身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>德国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟德国身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>德国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -239,9 +292,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="837" src="/assets/images/france-id-psd-photoshop-ps-2022-new.webp" alt="欧盟|France法国身份证ID卡PSD模板PhotoshopPS｜KYC在线生成样本 - 法国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|France法国身份证ID卡PSD模板PhotoshopPS｜KYC在线生成样本</h3>
-          <span>法国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|France法国身份证ID卡PSD模板PhotoshopPS｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>法国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -251,9 +308,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/france-id-psd-photoshop-ps-v1.webp" alt="|France法国ID卡身份证卡PSD模板｜KYC在线生成器高保真样本 - 法国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|France法国ID卡身份证卡PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>法国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|France法国ID卡身份证卡PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>法国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -263,9 +324,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/netherlands-id-photoshop-ps-psd-v2.webp" alt="欧盟荷兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 荷兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟荷兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>荷兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟荷兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>荷兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -275,9 +340,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="684" src="/assets/images/china-id-card-psd-photoshop-ps.webp" alt="中国国内身份证卡PSD模板PhotoshopPS｜KYC在线生成器高保真样本 - 中国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中国国内身份证卡PSD模板PhotoshopPS｜KYC在线生成器高保真样本</h3>
-          <span>中国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中国国内身份证卡PSD模板PhotoshopPS｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>中国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -287,9 +356,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/korea-residence-permit-ps-psd.webp" alt="韩国登陆证居留证居住证身份证PSD模板｜KYC在线生成器高保真样本 - 韩国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>韩国登陆证居留证居住证身份证PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>韩国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>韩国登陆证居留证居住证身份证PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>韩国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -299,9 +372,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/malaysia-id-psd-photoshop-ps.webp" alt="马来西亚身份证PSD模板PhotoshopPS｜KYC在线生成器高保真样本 - 马来西亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>马来西亚身份证PSD模板PhotoshopPS｜KYC在线生成器高保真样本</h3>
-          <span>马来西亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>马来西亚身份证PSD模板PhotoshopPS｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>马来西亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -311,9 +388,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-id-psd-photoshop-ps.webp" alt="欧盟意大利身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 意大利 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟意大利身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>意大利 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟意大利身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>意大利</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -323,9 +404,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/germany-id-ps-photoshop-psd-v3.webp" alt="欧盟|Germany德国身份证PSD模板｜正反面KYC在线生成器高保真样本 - 德国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Germany德国身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>德国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Germany德国身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>德国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -335,9 +420,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/id-psd-photoshop-ps-v1.webp" alt="欧盟|德国ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本 - 德国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|德国ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>德国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|德国ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>德国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -347,9 +436,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/id-psd-photoshop-ps-v2.webp" alt="欧盟|德国ID卡身份认证卡PSD模板V2｜KYC在线生成器高保真样本 - 德国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|德国ID卡身份认证卡PSD模板V2｜KYC在线生成器高保真样本</h3>
-          <span>德国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|德国ID卡身份认证卡PSD模板V2｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>德国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -359,9 +452,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/ireland-id-photoshop-ps-psd.webp" alt="欧盟爱尔兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 爱尔兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟爱尔兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>爱尔兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟爱尔兰身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>爱尔兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -371,9 +468,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/netherlands-id-psd-photoshop-ps.webp" alt="欧盟|Netherlands荷兰身份证PSD模板｜KYC在线生成器高保真样本 - 荷兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Netherlands荷兰身份证PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>荷兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Netherlands荷兰身份证PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>荷兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -383,9 +484,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/armenian-id-card-template-ps-psd.webp" alt="亚美尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 亚美尼亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>亚美尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>亚美尼亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>亚美尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>亚美尼亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -395,9 +500,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/austria-id-card-template-ps-psd-v1.webp" alt="欧盟奥地利身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本 - 奥地利 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟奥地利身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本</h3>
-          <span>奥地利 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟奥地利身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>奥地利</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -407,9 +516,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/austria-id-card-template-ps-psd-v2.webp" alt="欧盟奥地利身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 奥地利 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟奥地利身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>奥地利 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟奥地利身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>奥地利</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -419,9 +532,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-id-psd-photoshop-ps-v1.webp" alt="西亚|高加索|Azerbaijan阿塞拜疆ID｜KYC在线生成器高保真样本 - Azerbaijan PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>西亚|高加索|Azerbaijan阿塞拜疆ID｜KYC在线生成器高保真样本</h3>
-          <span>Azerbaijan · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>西亚|高加索|Azerbaijan阿塞拜疆ID｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>Azerbaijan</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -431,9 +548,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/azerbaijan-id-psd-photoshop-ps-v2.webp" alt="西亚|高加索|Azerbaijan阿塞拜疆IV2｜KYC在线生成器高保真样本 - Azerbaijan PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>西亚|高加索|Azerbaijan阿塞拜疆IV2｜KYC在线生成器高保真样本</h3>
-          <span>Azerbaijan · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>西亚|高加索|Azerbaijan阿塞拜疆IV2｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>Azerbaijan</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -443,9 +564,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bahrain-id-psd-photoshop-ps.webp" alt="中东|Bahrain巴林身份证PSD模板｜正反面KYC在线生成器高保真样本 - Bahrain PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中东|Bahrain巴林身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>Bahrain · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中东|Bahrain巴林身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>Bahrain</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -455,9 +580,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bangladesh-id-psd-photoshop-ps.webp" alt="孟加拉国南亚|Bangladesh孟加拉智能｜KYC在线生成器高保真样本 - 孟加拉国 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>孟加拉国南亚|Bangladesh孟加拉智能｜KYC在线生成器高保真样本</h3>
-          <span>孟加拉国 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>孟加拉国南亚|Bangladesh孟加拉智能｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>孟加拉国</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -467,9 +596,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/belarush-id-psd-photoshop-ps.webp" alt="Belarus|东欧白俄罗斯ID卡身份证PSD｜KYC在线生成器高保真样本 - Belarus PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>Belarus|东欧白俄罗斯ID卡身份证PSD｜KYC在线生成器高保真样本</h3>
-          <span>Belarus · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>Belarus|东欧白俄罗斯ID卡身份证PSD｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>Belarus</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -479,9 +612,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/brazil-id-psd-photoshop-ps-v1.webp" alt="洲|拉美巴西ID卡身份证PSD模板PhotoshopPS｜KYC在线生成样本 - 巴西 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>洲|拉美巴西ID卡身份证PSD模板PhotoshopPS｜KYC在线生成样本</h3>
-          <span>巴西 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>洲|拉美巴西ID卡身份证PSD模板PhotoshopPS｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>巴西</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -491,9 +628,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/brazil-id-psd-photoshop-ps-v2.webp" alt="洲|拉美巴西ID卡身份证PSD模板｜正反面KYC在线生成器高保真样本 - 巴西 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>洲|拉美巴西ID卡身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>巴西 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>洲|拉美巴西ID卡身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>巴西</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -503,9 +644,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cambodia-id-card-template-psd-v2.webp" alt="柬埔寨身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>柬埔寨身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>柬埔寨身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -515,9 +660,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cambodia-id-psd-photoshop-ps.webp" alt="|Cambodia柬埔寨ID卡居住证身份证卡｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Cambodia柬埔寨ID卡居住证身份证卡｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Cambodia柬埔寨ID卡居住证身份证卡｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -527,9 +676,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/colombia-id-card-template-ps-psd-v1.webp" alt="哥伦比亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 哥伦比亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>哥伦比亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>哥伦比亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>哥伦比亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>哥伦比亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -539,9 +692,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/czechia-id-psd-photoshop-ps.webp" alt="东欧|Czechia捷克身份证PSD模板｜正反面KYC在线生成器高保真样本 - Czechia PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>东欧|Czechia捷克身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>Czechia · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>东欧|Czechia捷克身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>Czechia</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -551,9 +708,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/estonia-id-psd-photoshop-ps.webp" alt="东欧|波罗的海|Estonia爱沙尼亚ID卡｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>东欧|波罗的海|Estonia爱沙尼亚ID卡｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>东欧|波罗的海|Estonia爱沙尼亚ID卡｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -563,9 +724,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/greece-id-card-ps-psd.webp" alt="南欧希腊身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 希腊 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>南欧希腊身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>希腊 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>南欧希腊身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>希腊</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -575,9 +740,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="799" src="/assets/images/india-pan-id-psd-photoshop-ps.webp" alt="南亚|India印度PAN卡身份证卡ID卡PSD模板｜KYC在线生成样本 - 印度 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>南亚|India印度PAN卡身份证卡ID卡PSD模板｜KYC在线生成样本</h3>
-          <span>印度 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>南亚|India印度PAN卡身份证卡ID卡PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>印度</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -587,9 +756,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/indian-aadhaar-card-template-psd-print.webp" alt="南亚印度身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 印度 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>南亚印度身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>印度 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>南亚印度身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>印度</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -599,9 +772,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/italy-id-psd-photoshop-ps-2.webp" alt="欧盟|Italy意大利ID卡身份卡PSD模板｜KYC在线生成器高保真样本 - 意大利 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Italy意大利ID卡身份卡PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>意大利 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Italy意大利ID卡身份卡PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>意大利</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -611,9 +788,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/kenya-id-card-template-ps-psd.webp" alt="肯尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 肯尼亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>肯尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>肯尼亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>肯尼亚身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>肯尼亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -623,9 +804,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/kuwait-id-card-template-ps-psd.webp" alt="中东科威特身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中东科威特身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中东科威特身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -635,9 +820,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/kyrgyzstan-id-card-template-psd.webp" alt="中亚吉尔吉斯斯坦身份证卡PSD模板｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中亚吉尔吉斯斯坦身份证卡PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中亚吉尔吉斯斯坦身份证卡PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -647,9 +836,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/lithuania-id-psd-photoshop-ps.webp" alt="东欧|波罗的海|Lithuania立陶宛身份证PSD模板｜KYC在线生成样本 - Lithuania PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>东欧|波罗的海|Lithuania立陶宛身份证PSD模板｜KYC在线生成样本</h3>
-          <span>Lithuania · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>东欧|波罗的海|Lithuania立陶宛身份证PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>Lithuania</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -659,9 +852,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/mexico-elect-id-card-ps-photoshop-psd.webp" alt="墨西哥选民证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 墨西哥 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>墨西哥选民证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>墨西哥 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>墨西哥选民证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>墨西哥</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -671,9 +868,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/mexico-id-card-ps-psd-v2.webp" alt="墨西哥身份证卡选民证PSD模板｜正反面KYC在线生成器高保真样本 - 墨西哥 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>墨西哥身份证卡选民证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>墨西哥 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>墨西哥身份证卡选民证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>墨西哥</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -683,9 +884,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/norway-id-card-ps-psd.webp" alt="北欧挪威身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 挪威 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>北欧挪威身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>挪威 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>北欧挪威身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>挪威</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -695,9 +900,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/palau-id-template-id-photoshop-ps-psd-v1.webp" alt="帕劳身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>帕劳身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>帕劳身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -707,9 +916,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/philippines-umid-card-template-psd.webp" alt="菲律宾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 菲律宾 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>菲律宾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>菲律宾 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>菲律宾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>菲律宾</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -719,9 +932,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/poland-id-card-id-photoshop-ps-psd-v2.webp" alt="欧盟波兰ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 波兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟波兰ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>波兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟波兰ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>波兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -731,9 +948,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/poland-id-card-id-photoshop-ps-psd-v3.webp" alt="欧盟波兰ID身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本 - 波兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟波兰ID身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本</h3>
-          <span>波兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟波兰ID身份证卡PSD模板V2｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>波兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -743,9 +964,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/poland-id-card-template-ps-psd-v4.webp" alt="欧盟波兰身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 波兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟波兰身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>波兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟波兰身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>波兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -755,9 +980,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/romania-id-card-id-photoshop-ps-psd-v1.webp" alt="欧盟罗马尼亚ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 罗马尼亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟罗马尼亚ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>罗马尼亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟罗马尼亚ID身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>罗马尼亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -767,9 +996,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spain-id-photoshop-ps-psd-v1.webp" alt="欧盟西班牙身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 西班牙 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟西班牙身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>西班牙 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟西班牙身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>西班牙</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -779,9 +1012,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/spain-id-photoshop-ps-psd-v2.webp" alt="欧盟西班牙身份证PSDV2｜正反面高清KYC在线生成器OCR沙盒样本 - 西班牙 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟西班牙身份证PSDV2｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>西班牙 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟西班牙身份证PSDV2｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>西班牙</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -791,9 +1028,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/switzerland-id-psd-photoshop-ps.webp" alt="欧盟|Switzerland瑞士ID卡身份验证卡PSD模板｜KYC在线生成样本 - 瑞士 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Switzerland瑞士ID卡身份验证卡PSD模板｜KYC在线生成样本</h3>
-          <span>瑞士 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Switzerland瑞士ID卡身份验证卡PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>瑞士</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -803,9 +1044,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/unasur-argentina-id-card-template-psd.webp" alt="阿根廷身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 阿根廷 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>阿根廷身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>阿根廷 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>阿根廷身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>阿根廷</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -815,9 +1060,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/vietnam-id-card-cccd-template-ps-psd.webp" alt="CCCD越南身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 越南 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>CCCD越南身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>越南 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>CCCD越南身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>越南</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -827,9 +1076,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/vietnam-id-photoshop-ps-psd.webp" alt="|Vietnam越南身份证PSD模板｜正反面KYC在线生成器高保真样本 - 越南 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>|Vietnam越南身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>越南 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>|Vietnam越南身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>越南</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -839,9 +1092,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/finland-id-psd-photoshop-ps.webp" alt="北欧|Finland芬兰ID卡身份认证卡PSD模板｜KYC在线生成样本 - 芬兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>北欧|Finland芬兰ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
-          <span>芬兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>北欧|Finland芬兰ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>芬兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -851,9 +1108,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/indonesia-id-photoshop-ps-psd-v1.webp" alt="印度尼西亚印尼身份证PSD模板｜正反面KYC在线生成器高保真样本 - 印度尼西亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>印度尼西亚印尼身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>印度尼西亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>印度尼西亚印尼身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>印度尼西亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -863,9 +1124,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/indonesia-id-photoshop-ps-psd-v2.webp" alt="印度尼西亚印尼身份证PSD模V2｜正反面KYC在线生成器高保真样本 - 印度尼西亚 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>印度尼西亚印尼身份证PSD模V2｜正反面KYC在线生成器高保真样本</h3>
-          <span>印度尼西亚 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>印度尼西亚印尼身份证PSD模V2｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>印度尼西亚</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -875,9 +1140,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/kazakhstan-id-photoshop-ps-psd.webp" alt="中亚哈萨克斯坦身份证PSD模板｜正反面KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中亚哈萨克斯坦身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中亚哈萨克斯坦身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -887,9 +1156,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/kazakstan-id-card-psd-photoshop-ps-3.webp" alt="西亚哈萨克斯坦身份认证卡PSD模板3｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>西亚哈萨克斯坦身份认证卡PSD模板3｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>西亚哈萨克斯坦身份认证卡PSD模板3｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -899,9 +1172,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/latvia-id-psd-photoshop-ps.webp" alt="东欧|波罗的海|Latvia拉脱维亚ID卡｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>东欧|波罗的海|Latvia拉脱维亚ID卡｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>东欧|波罗的海|Latvia拉脱维亚ID卡｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -911,9 +1188,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/moldova-id-psd-photoshop-ps.webp" alt="东欧|Moldova摩尔多瓦ID卡身份认证卡PSD模板｜KYC在线生成样本 - Moldova PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>东欧|Moldova摩尔多瓦ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
-          <span>Moldova · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>东欧|Moldova摩尔多瓦ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>Moldova</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -923,9 +1204,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/palau-id-card-photoshop-ps-psd-template-v1.webp" alt="帕劳身份证PS/PSD模板(V1)｜正反面高清KYC在线生成器OCR沙盒样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>帕劳身份证PS/PSD模板(V1)｜正反面高清KYC在线生成器OCR沙盒样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>帕劳身份证PS/PSD模板(V1)｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -935,9 +1220,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/poland-id-psd-photoshop-ps.webp" alt="欧盟|Poland波兰ID卡身份认证卡PSD模板｜KYC在线生成样本 - 波兰 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Poland波兰ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
-          <span>波兰 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Poland波兰ID卡身份认证卡PSD模板｜KYC在线生成样本</h3>
+        <div class="pin-meta">
+          <span>波兰</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -947,9 +1236,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/portugal-id-psd-photoshop-ps.webp" alt="欧盟|Portugal葡萄牙身份证PSD模板｜KYC在线生成器高保真样本 - 葡萄牙 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|Portugal葡萄牙身份证PSD模板｜KYC在线生成器高保真样本</h3>
-          <span>葡萄牙 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|Portugal葡萄牙身份证PSD模板｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>葡萄牙</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -959,9 +1252,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/slovak-id-psd-photoshop-ps.webp" alt="欧盟|波罗的海|Slovak斯洛伐克身份｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|波罗的海|Slovak斯洛伐克身份｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|波罗的海|Slovak斯洛伐克身份｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -971,9 +1268,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/slovenia-id-psd-photoshop-ps.webp" alt="欧盟|东欧|Slovenia斯洛文尼亚身份｜KYC在线生成器高保真样本 - 全球/多地区 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|东欧|Slovenia斯洛文尼亚身份｜KYC在线生成器高保真样本</h3>
-          <span>全球/多地区 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|东欧|Slovenia斯洛文尼亚身份｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>全球/多地区</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -983,9 +1284,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/south-africa-id-psd-photoshop-ps.webp" alt="南非身份证PSD模板PhotoshopPS｜正反面KYC在线生成器高保真样本 - 南非 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>南非身份证PSD模板PhotoshopPS｜正反面KYC在线生成器高保真样本</h3>
-          <span>南非 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>南非身份证PSD模板PhotoshopPS｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>南非</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -995,9 +1300,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/sweden-id-psd-photoshop-ps.webp" alt="欧盟|北欧瑞典身份证PSD模板｜正反面KYC在线生成器高保真样本 - 瑞典 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|北欧瑞典身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>瑞典 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|北欧瑞典身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>瑞典</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -1007,9 +1316,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/turkey-id-psd-photoshop-ps.webp" alt="欧盟|中东|Turkey土耳其ID卡身份验｜KYC在线生成器高保真样本 - 土耳其 PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>欧盟|中东|Turkey土耳其ID卡身份验｜KYC在线生成器高保真样本</h3>
-          <span>土耳其 · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>欧盟|中东|Turkey土耳其ID卡身份验｜KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>土耳其</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -1019,9 +1332,13 @@
         
         <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uae-id-psd-photoshop-ps.webp" alt="中东|UAE阿联酋身份证PSD模板｜正反面KYC在线生成器高保真样本 - UAE PSD (Photoshop) 版式预览图">
         
-        <div class="pin-overlay">
-          <h3>中东|UAE阿联酋身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
-          <span>UAE · PSD (Photoshop)</span>
+        <span class="fmt-badge fmt-psd">PSD</span>
+      </div>
+      <div class="pin-caption">
+        <h3>中东|UAE阿联酋身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+        <div class="pin-meta">
+          <span>UAE</span>
+          <span>身份证件</span>
         </div>
       </div>
     </a>
@@ -1029,26 +1346,47 @@
   </div>
 
   
-  <section class="seo-article" style="margin-top:26px">
-    <h2>常见问题（FAQ）</h2>
-    <div>
+  <section class="seo-article">
+    
+      <h2>官方规范与字段结构校准</h2>
+      <p>本枢纽页汇总全球 79 套「ID卡与身份证模板」高保真版式样本，系统拆解各国单据的物理尺寸（ISO 7810 / A4）、核心字段位置、日期/账号编码规范及 OCR 识别难点，适用于前端 UI 原型设计与 eKYC 沙盒压测（非官方核发正式单据）。</p>
       
-      <div class="faq-item">
-        <strong>ID卡与身份证模板主要包含哪些国家和文件格式？</strong>
-        <p class="muted" style="margin:0">本分类汇总 79 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。</p>
+      <table class="field-table">
+        <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
+        <tbody>
+          
+          <tr><td><strong>收录规模与格式</strong></td><td>共 79 套样本，覆盖 PSD、PDF、Word 与 AI 矢量格式，按 300/600 DPI 清晰度参考归档。</td></tr>
+          
+          <tr><td><strong>核心校验维度</strong></td><td>证件号校验位、出生/失效日期格式、人像防伪区及 ICAO 9303 MRZ / PDF417 条码结构。</td></tr>
+          
+          <tr><td><strong>白帽合规边界</strong></td><td>全部条目仅供合成测试、OCR 文字提取与内部合规培训参考，真实业务请通过发证机关或持牌机构官方渠道办理。</td></tr>
+          
+        </tbody>
+      </table>
+      
+    
+
+    
+      <h2>常见问题（FAQ）</h2>
+      <div class="faq-list">
+        
+        <details class="faq-acc" open>
+          <summary>ID卡与身份证模板主要包含哪些国家和文件格式？</summary>
+          <p>本分类汇总 79 套涵盖美、英、中港澳台、加、澳、日及欧洲多国的 PSD、PDF 与 Word 模板样本。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>这些地址证明或证件样本可以用于真实 KYC 核验吗？</summary>
+          <p>严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何通过正规官方渠道获取有效地址证明或证件？</summary>
+          <p>请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。</p>
+        </details>
+        
       </div>
-      
-      <div class="faq-item">
-        <strong>这些地址证明或证件样本可以用于真实 KYC 核验吗？</strong>
-        <p class="muted" style="margin:0">严禁用于任何真实身份核验、银行开户或平台审核。本站内容仅限非生产环境的 UI 原型、OCR 识别与 eKYC 沙盒压测使用。</p>
-      </div>
-      
-      <div class="faq-item">
-        <strong>如何通过正规官方渠道获取有效地址证明或证件？</strong>
-        <p class="muted" style="margin:0">请直接登录对应国家官方部门（如香港水务署 wsd.gov.hk、英国 gov.uk、各州 DMV）或本人持牌银行网银下载正式电子账单。</p>
-      </div>
-      
-    </div>
+    
   </section>
   
 </main>
@@ -1056,34 +1394,71 @@
     <footer class="footer">
       <div class="wrap footgrid">
         <div>
-          <div class="logo" style="color:#fff">KYCHelp</div>
-          <p>全球文档版式与合规结构研究库，汇总多国证件、账单与企业资质的字段布局与原型参考。</p>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
         </div>
         <div>
-          <h3>文档分类</h3>
-          <a href="/categories/driver-license/">驾照版式</a>
-          <a href="/categories/passport/">护照信息页</a>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
           <a href="/categories/identity-document/">ID 卡与身份证</a>
-          <a href="/categories/financial-document/">银行对账单</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题</h3>
+          <h3>技术专题与规范</h3>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">DPI 与字体规范</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
           <a href="/about/">目录用途与限制</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
           <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
           <a href="/license/">图片许可说明</a>
-          <a href="/sitemap.xml">站点地图 (XML)</a>
-          <a href="/images-sitemap.xml">图片地图 (XML)</a>
-          <a href="/sitemap.txt">站点地图 (TXT)</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
         </div>
       </div>
-      <div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 静态版式与信息架构研究目录 · 严禁用于真实身份或地址核验</small></div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
     </footer>
   </div>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
   
 </body>
 </html>

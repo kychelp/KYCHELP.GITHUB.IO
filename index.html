@@ -26,23 +26,20 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
-  <link rel="stylesheet" href="/styles.css?v=20261217">
+  <link rel="stylesheet" href="/styles.css?v=20261227">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KYCHelp｜文档版式与 UI 原型视觉研究目录","url":"https://kychelp.github.io/","description":"KYCHelp 是静态文档版式视觉研究目录，按类别整理公开预览，用于一般视觉设计、信息架构与非生产 UI 原型参考；不提供身份凭证，不用于 KYC/KYB、身份核验或账号注册。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"KYCHelp","url":"https://kychelp.github.io/","logo":{"@type":"ImageObject","url":"https://kychelp.github.io/logo.png","width":192,"height":192}}}</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="wrap">
-        <span>全球文档版式与合规结构研究库</span>
-        <span>静态学术与 UI 原型参考目录</span>
-      </div>
-    </div>
     <header class="header">
       <div class="wrap nav">
-        <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo" style="border-radius:7px"><span>KYCHelp</span></a>
-        <nav class="menu">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="28" height="28" alt="KYCHelp Logo">
+          <span>KYCHelp</span>
+        </a>
+        <nav class="menu" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/#/resources">资源库</a>
           <a href="/#/directory">分类目录</a>
@@ -50,620 +47,829 @@
           <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
           <a href="/about/">项目说明</a>
         </nav>
+        <form class="nav-search" role="search" onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="homeSearch" type="search" placeholder="搜索国家、文档或格式（按 / 聚焦）" aria-label="搜索文档版式">
+        </form>
         <div class="actions">
           <a class="btn primary" href="/go/?type=home" rel="nofollow">源文件入口</a>
+          <button class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" onclick="var d=document.getElementById('mobileDrawer');var o=d.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">首页图库</a>
+          <a href="/#/resources">全部资源库</a>
+          <a href="/#/directory">国家与分类</a>
+          <a href="/guides/icao-9303-mrz-validator/">MRZ 校验</a>
+          <a href="/guides/document-dpi-and-font-specs/">DPI 规范</a>
+          <a href="/about/">项目说明</a>
+        </div>
+        <form onsubmit="event.preventDefault();var q=this.querySelector('input').value.trim();location.href='/#/resources/'+(q?encodeURIComponent(q):'');">
+          <input type="search" placeholder="搜索国家、文档或格式（如 Passport / PDF / Chase）" style="width:100%;border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;font-size:14px">
+        </form>
+      </div>
     </header>
-    <main>
+    
+<main>
   <section class="gallery-bar">
     <div class="wrap">
       <div class="gallery-top">
-        <h1>文档版式图库 <span class="gallery-count">1,019 张 · 63 国家</span></h1>
-        <div class="gallery-search">
-          <input id="homeSearch" placeholder="搜索文档、国家或格式（如 Passport / PDF / Chase）">
-          <button class="btn primary" onclick="goSearch()">搜索</button>
-        </div>
+        <h1>文档版式图库 <span class="gallery-count">1,019 套 · 63 国家</span></h1>
+        <span class="disclaimer-pill">非生产视觉与 OCR 版式研究参考 · <a href="/about/">用途说明</a></span>
       </div>
-      <p class="muted">本目录仅为静态视觉研究与非生产 UI 原型参考；预览不是有效凭证，严禁用于 KYC/KYB、身份核验或账号注册。<a href="/about/">查看项目用途说明</a></p>
-      <div class="quick">
-        <a class="chip" href="/#/resources">全部 (1019)</a>
+      <div class="chip-scroll" aria-label="分类筛选">
+        <a class="chip active" href="/#/resources">全部 <em>1019</em></a>
         
-          <a class="chip" href="/categories/proof-of-address/">水电账单与地址证明（366）</a>
+          <a class="chip" href="/categories/proof-of-address/">水电账单与地址证明 <em>366</em></a>
         
-          <a class="chip" href="/categories/driver-license/">驾照模板（180）</a>
+          <a class="chip" href="/categories/driver-license/">驾照模板 <em>180</em></a>
         
-          <a class="chip" href="/categories/passport/">护照模板（115）</a>
+          <a class="chip" href="/categories/passport/">护照模板 <em>115</em></a>
         
-          <a class="chip" href="/categories/identity-document/">ID卡与身份证模板（79）</a>
+          <a class="chip" href="/categories/identity-document/">ID卡与身份证模板 <em>79</em></a>
         
-          <a class="chip" href="/categories/financial-document/">银行账单与信用卡（64）</a>
+          <a class="chip" href="/categories/financial-document/">银行账单与信用卡 <em>64</em></a>
         
-          <a class="chip" href="/categories/template/">企业注册与证书模板（210）</a>
+          <a class="chip" href="/categories/template/">企业注册与证书模板 <em>210</em></a>
         
-          <a class="chip" href="/categories/income-document/">收入及存款证明（1）</a>
+          <a class="chip" href="/categories/income-document/">收入及存款证明 <em>1</em></a>
         
-          <a class="chip" href="/categories/software/">文档工具与软件（4）</a>
+          <a class="chip" href="/categories/software/">文档工具与软件 <em>4</em></a>
         
       </div>
     </div>
   </section>
 
-  <section class="section wrap" style="padding-top:18px">
+  <section class="section wrap">
     <div class="masonry">
       
-        <a class="pin" href="/resources/bank-of-america-statement-v2-kyc-pdf/" title="Bank Of America Statement V2美国银行账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/bank-of-america-statement-v2-kyc-pdf/" title="BOA美国银行账单PDF模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-statement-v2-kyc-pdf.webp" alt="Bank Of America Statement V2美国银行账单/KYC地址证明pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-statement-v2-kyc-pdf.webp" alt="BOA美国银行账单PDF模板｜地址证明与住址证明在线生成器样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Bank Of America Statement V2美国银行账单/KYC地址证明pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>BOA美国银行账单PDF模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/california-dl-psd-photoshop-ps/" title="美国|California DL加利福利亚州驾照/驾驶证PSD/Photoshop/PS模板(打印版)">
+        <a class="pin" href="/resources/california-dl-psd-photoshop-ps/" title="美国加利福尼亚州驾照PSD模V2｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/california-dl-psd-photoshop-ps.webp" alt="美国|California DL加利福利亚州驾照/驾驶证PSD/Photoshop/PS模板(打印版) - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/california-dl-psd-photoshop-ps.webp" alt="美国加利福尼亚州驾照PSD模V2｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国|California DL加利福利亚州驾照/驾驶证PSD/Photoshop/PS模板(打印版)</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加利福尼亚州驾照PSD模V2｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-new/" title="America|USA Passport Template美国新版护照PS/PSD模板(New)">
+        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-new/" title="美国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-new.webp" alt="America|USA Passport Template美国新版护照PS/PSD模板(New) - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-new.webp" alt="美国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>America|USA Passport Template美国新版护照PS/PSD模板(New)</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-texas-id-card-ps-psd/" title="USA Texas ID Card德克萨斯州美国身份证卡PS/PSD模板">
+        <a class="pin" href="/resources/usa-texas-id-card-ps-psd/" title="德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-texas-id-card-ps-psd.webp" alt="USA Texas ID Card德克萨斯州美国身份证卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-texas-id-card-ps-psd.webp" alt="德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA Texas ID Card德克萨斯州美国身份证卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>德克萨斯州美国身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bank-of-america-visa-debit-platinum-card-ps-psd/" title="Bank of America Visa Debit Platinum Card美国银行维萨白金卡PS/PSD模板">
+        <a class="pin" href="/resources/bank-of-america-visa-debit-platinum-card-ps-psd/" title="BOA美国银行维萨白金卡PSD模板｜KYC卡面版式在线生成样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-visa-debit-platinum-card-ps-psd.webp" alt="Bank of America Visa Debit Platinum Card美国银行维萨白金卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-visa-debit-platinum-card-ps-psd.webp" alt="BOA美国银行维萨白金卡PSD模板｜KYC卡面版式在线生成样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Bank of America Visa Debit Platinum Card美国银行维萨白金卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>BOA美国银行维萨白金卡PSD模板｜KYC卡面版式在线生成样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/bank-of-america-statement-v3-kyc-psd/" title="Bank Of America Statement V3美国银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/bank-of-america-statement-v3-kyc-psd/" title="BOA美国银行账单PSD模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-statement-v3-kyc-psd.webp" alt="Bank Of America Statement V3美国银行账单/KYC地址证明psd模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/bank-of-america-statement-v3-kyc-psd.webp" alt="BOA美国银行账单PSD模板｜地址证明与住址证明在线生成器样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Bank Of America Statement V3美国银行账单/KYC地址证明psd模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>BOA美国银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/new-york-dl-psd-photoshop-ps-v2/" title="美国|New York DL纽约州新版驾照/驾驶证PSD/Photoshop/PS模板(打印版)-V2">
+        <a class="pin" href="/resources/new-york-dl-psd-photoshop-ps-v2/" title="美国纽约州驾照PSD模板-｜正反面高清KYC在线生成器OCR沙盒样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-dl-psd-photoshop-ps-v2.webp" alt="美国|New York DL纽约州新版驾照/驾驶证PSD/Photoshop/PS模板(打印版)-V2 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-dl-psd-photoshop-ps-v2.webp" alt="美国纽约州驾照PSD模板-｜正反面高清KYC在线生成器OCR沙盒样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国|New York DL纽约州新版驾照/驾驶证PSD/Photoshop/PS模板(打印版)-V2</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国纽约州驾照PSD模板-｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-v1-1/" title="America|USA Passport Template美国护照PS/PSD模板（V1-1版）">
+        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-v1-1/" title="美国护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-v1-1.webp" alt="America|USA Passport Template美国护照PS/PSD模板（V1-1版） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-v1-1.webp" alt="美国护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>America|USA Passport Template美国护照PS/PSD模板（V1-1版）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-automobile-insurance-id-card-id-pdf/" title="USA California Automobile Insurance ID Card美国加州汽车保险ID卡pdf模板">
+        <a class="pin" href="/resources/usa-california-automobile-insurance-id-card-id-pdf/" title="美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-automobile-insurance-id-card-id-pdf.webp" alt="USA California Automobile Insurance ID Card美国加州汽车保险ID卡pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-automobile-insurance-id-card-id-pdf.webp" alt="美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA California Automobile Insurance ID Card美国加州汽车保险ID卡pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加州汽车保险ID卡PDF模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/chase-bank-visa-card-ps-psd/" title="Chase Bank Visa Card美国摩根旗下大通银行维萨信用卡PS/PSD模板">
+        <a class="pin" href="/resources/chase-bank-visa-card-ps-psd/" title="Chase美国摩根旗下大通银行维萨信用卡PSD模板｜卡面版式在线生成">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/chase-bank-visa-card-ps-psd.webp" alt="Chase Bank Visa Card美国摩根旗下大通银行维萨信用卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/chase-bank-visa-card-ps-psd.webp" alt="Chase美国摩根旗下大通银行维萨信用卡PSD模板｜卡面版式在线生成 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Chase Bank Visa Card美国摩根旗下大通银行维萨信用卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Chase美国摩根旗下大通银行维萨信用卡PSD模板｜卡面版式在线生成</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/citibank-bank-statement-kyc-psd/" title="美国花旗Citibank Bank Statement银行账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/citibank-bank-statement-kyc-psd/" title="美国花旗银行账单PSD模板｜地址证明与住址证明在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citibank-bank-statement-kyc-psd.webp" alt="美国花旗Citibank Bank Statement银行账单/KYC地址证明psd模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citibank-bank-statement-kyc-psd.webp" alt="美国花旗银行账单PSD模板｜地址证明与住址证明在线生成器样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国花旗Citibank Bank Statement银行账单/KYC地址证明psd模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国花旗银行账单PSD模板｜地址证明与住址证明在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/new-york-psd-photoshop-ps-old/" title="美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-Old老版">
+        <a class="pin" href="/resources/new-york-psd-photoshop-ps-old/" title="美国纽约州驾照PSD模板-Old｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-psd-photoshop-ps-old.webp" alt="美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-Old老版 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-psd-photoshop-ps-old.webp" alt="美国纽约州驾照PSD模板-Old｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-Old老版</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国纽约州驾照PSD模板-Old｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-v1-2/" title="America|USA Passport Template美国护照PS/PSD模板（V1-2版）">
+        <a class="pin" href="/resources/america-usa-passport-template-ps-psd-v1-2/" title="美国护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-v1-2.webp" alt="America|USA Passport Template美国护照PS/PSD模板（V1-2版） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/america-usa-passport-template-ps-psd-v1-2.webp" alt="美国护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>America|USA Passport Template美国护照PS/PSD模板（V1-2版）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-greencard-photoshop-ps-psd/" title="北美|USA GreenCard美国绿卡/永居卡/身份证卡photoshop/PS/PSD模板">
+        <a class="pin" href="/resources/usa-greencard-photoshop-ps-psd/" title="美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-greencard-photoshop-ps-psd.webp" alt="北美|USA GreenCard美国绿卡/永居卡/身份证卡photoshop/PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-greencard-photoshop-ps-psd.webp" alt="美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA GreenCard美国绿卡/永居卡/身份证卡photoshop/PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国绿卡永居卡身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/citi-bank-visa-card-ps-psd-mastercard-v2/" title="Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（包含Mastercard版V2）">
+        <a class="pin" href="/resources/citi-bank-visa-card-ps-psd-mastercard-v2/" title="美国Citi花旗银行维萨卡PSD模板（包｜KYC卡面版式在线生成样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citi-bank-visa-card-ps-psd-mastercard-v2.webp" alt="Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（包含Mastercard版V2） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citi-bank-visa-card-ps-psd-mastercard-v2.webp" alt="美国Citi花旗银行维萨卡PSD模板（包｜KYC卡面版式在线生成样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（包含Mastercard版V2）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国Citi花旗银行维萨卡PSD模板（包｜KYC卡面版式在线生成样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/td-bank-statement-kyc-pdf/" title="美国TD Bank Statement银行账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/td-bank-statement-kyc-pdf/" title="美国银行账单PDF模V4｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/td-bank-statement-kyc-pdf.webp" alt="美国TD Bank Statement银行账单/KYC地址证明pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/td-bank-statement-kyc-pdf.webp" alt="美国银行账单PDF模V4｜住址证明与账单KYC在线生成器高保真样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国TD Bank Statement银行账单/KYC地址证明pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国银行账单PDF模V4｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/new-york-psd-photoshop-ps-v1/" title="美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-新版V1">
+        <a class="pin" href="/resources/new-york-psd-photoshop-ps-v1/" title="美国纽约州驾照PSD模V2｜正反面高清KYC在线生成器OCR沙盒样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-psd-photoshop-ps-v1.webp" alt="美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-新版V1 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/new-york-psd-photoshop-ps-v1.webp" alt="美国纽约州驾照PSD模V2｜正反面高清KYC在线生成器OCR沙盒样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国|New York纽约州驾照/驾驶证PSD/Photoshop/PS模板(打印版)-新版V1</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国纽约州驾照PSD模V2｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-passport-card-psd-photoshop-ps-v1/" title="北美|USA Passport Card美国护照卡PSD/photoshop/PS模板 V1">
+        <a class="pin" href="/resources/usa-passport-card-psd-photoshop-ps-v1/" title="美国护照卡PSD模板｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-card-psd-photoshop-ps-v1.webp" alt="北美|USA Passport Card美国护照卡PSD/photoshop/PS模板 V1 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-card-psd-photoshop-ps-v1.webp" alt="美国护照卡PSD模板｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA Passport Card美国护照卡PSD/photoshop/PS模板 V1</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照卡PSD模板｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/china-hongkong-id-ps-photoshop-psd/" title="China | HongKong香港ID卡/身份证卡PS/Photoshop/PSD模板">
+        <a class="pin" href="/resources/china-hongkong-id-ps-photoshop-psd/" title="香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-hongkong-id-ps-photoshop-psd.webp" alt="China | HongKong香港ID卡/身份证卡PS/Photoshop/PSD模板 - China PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/china-hongkong-id-ps-photoshop-psd.webp" alt="香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 中国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>China | HongKong香港ID卡/身份证卡PS/Photoshop/PSD模板</h3>
-              <span>China · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>香港身份证PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+            <div class="pin-meta">
+              <span>中国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/citi-bank-visa-card-ps-psd-v1/" title="Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（打印版V1）">
+        <a class="pin" href="/resources/citi-bank-visa-card-ps-psd-v1/" title="美国Citi花旗银行维萨卡PSD模板｜KYC卡面版式在线生成样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citi-bank-visa-card-ps-psd-v1.webp" alt="Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（打印版V1） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/citi-bank-visa-card-ps-psd-v1.webp" alt="美国Citi花旗银行维萨卡PSD模板｜KYC卡面版式在线生成样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>Citi Bank Visa Card花旗银行维萨卡PS/PSD模板（打印版V1）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国Citi花旗银行维萨卡PSD模板｜KYC卡面版式在线生成样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-at-t-buy-iphone-invoice-kyc-word-pdf/" title="北美|USA AT&amp;T Buy Iphone Invoice美国购物账单/KYC地址证明word/pdf模板">
+        <a class="pin" href="/resources/usa-at-t-buy-iphone-invoice-kyc-word-pdf/" title="美国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-at-t-buy-iphone-invoice-kyc-word-pdf.webp" alt="北美|USA AT&amp;T Buy Iphone Invoice美国购物账单/KYC地址证明word/pdf模板 - United States PDF / Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-at-t-buy-iphone-invoice-kyc-word-pdf.webp" alt="美国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本 - 美国 PDF / Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA AT&amp;T Buy Iphone Invoice美国购物账单/KYC地址证明word/pdf模板</h3>
-              <span>United States · PDF / Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国购物账单PDF模板｜住址证明与账单KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/texas-dl-psd-photoshop-ps/" title="美国|Texas DL德克萨斯州驾照/驾驶证PSD/Photoshop/PS模板(打印版)">
+        <a class="pin" href="/resources/texas-dl-psd-photoshop-ps/" title="美国德克萨斯州驾照PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/texas-dl-psd-photoshop-ps.webp" alt="美国|Texas DL德克萨斯州驾照/驾驶证PSD/Photoshop/PS模板(打印版) - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/texas-dl-psd-photoshop-ps.webp" alt="美国德克萨斯州驾照PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国|Texas DL德克萨斯州驾照/驾驶证PSD/Photoshop/PS模板(打印版)</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国德克萨斯州驾照PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-passport-card-psd-photoshop-ps-v2/" title="北美|USA Passport Card美国护照卡PSD/Photoshop/PS模板 V2">
+        <a class="pin" href="/resources/usa-passport-card-psd-photoshop-ps-v2/" title="美国护照卡PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-card-psd-photoshop-ps-v2.webp" alt="北美|USA Passport Card美国护照卡PSD/Photoshop/PS模板 V2 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-card-psd-photoshop-ps-v2.webp" alt="美国护照卡PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA Passport Card美国护照卡PSD/Photoshop/PS模板 V2</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照卡PSD模板V2｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/uk-england-id-nid-card-id-photoshop-ps-psd/" title="欧洲|UK/England ID/NID Card英国ID/身份证卡photoshop/PS/PSD模板">
+        <a class="pin" href="/resources/uk-england-id-nid-card-id-photoshop-ps-psd/" title="英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-id-nid-card-id-photoshop-ps-psd.webp" alt="欧洲|UK/England ID/NID Card英国ID/身份证卡photoshop/PS/PSD模板 - United Kingdom PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-id-nid-card-id-photoshop-ps-psd.webp" alt="英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 英国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧洲|UK/England ID/NID Card英国ID/身份证卡photoshop/PS/PSD模板</h3>
-              <span>United Kingdom · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>英国ID身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+            <div class="pin-meta">
+              <span>英国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/td-bank-visa-mastercard-card-ps-psd/" title="TD Bank Visa/Mastercard Card美国道明银行维萨/万事达卡PS/PSD模板">
+        <a class="pin" href="/resources/td-bank-visa-mastercard-card-ps-psd/" title="美国道明银行维萨卡PSD模板｜卡面版式KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/td-bank-visa-mastercard-card-ps-psd.webp" alt="TD Bank Visa/Mastercard Card美国道明银行维萨/万事达卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/td-bank-visa-mastercard-card-ps-psd.webp" alt="美国道明银行维萨卡PSD模板｜卡面版式KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>TD Bank Visa/Mastercard Card美国道明银行维萨/万事达卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国道明银行维萨卡PSD模板｜卡面版式KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-at-t-utility-bills-kyc-psd/" title="美国USA AT&amp;T Utility Bills电信水电费账单/KYC地址证明psd模板">
+        <a class="pin" href="/resources/usa-at-t-utility-bills-kyc-psd/" title="美国电信水电费账单PSD模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-at-t-utility-bills-kyc-psd.webp" alt="美国USA AT&amp;T Utility Bills电信水电费账单/KYC地址证明psd模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-at-t-utility-bills-kyc-psd.webp" alt="美国电信水电费账单PSD模板｜地址证明与水电费账单在线生成器 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国USA AT&amp;T Utility Bills电信水电费账单/KYC地址证明psd模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国电信水电费账单PSD模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-dl-psd/" title="USA美国加利福利亚州California DL新版驾驶证/驾照高质量PSD模板">
+        <a class="pin" href="/resources/usa-california-dl-psd/" title="美国加利福尼亚州驾照高质量PSD模板｜KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-dl-psd.webp" alt="USA美国加利福利亚州California DL新版驾驶证/驾照高质量PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-dl-psd.webp" alt="美国加利福尼亚州驾照高质量PSD模板｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA美国加利福利亚州California DL新版驾驶证/驾照高质量PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加利福尼亚州驾照高质量PSD模板｜KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-passport-psd-photoshop-ps-v1/" title="北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V1）">
+        <a class="pin" href="/resources/usa-passport-psd-photoshop-ps-v1/" title="美国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-psd-photoshop-ps-v1.webp" alt="北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V1） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-psd-photoshop-ps-v1.webp" alt="美国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V1）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/canada-id-psd-photoshop-ps/" title="北美|Canada加拿大ID卡/身份证卡PSD/photoshop/PS模板">
+        <a class="pin" href="/resources/canada-id-psd-photoshop-ps/" title="|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-id-psd-photoshop-ps.webp" alt="北美|Canada加拿大ID卡/身份证卡PSD/photoshop/PS模板 - Canada PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/canada-id-psd-photoshop-ps.webp" alt="|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本 - 加拿大 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|Canada加拿大ID卡/身份证卡PSD/photoshop/PS模板</h3>
-              <span>Canada · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>|Canada加拿大身份证PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>加拿大</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-vehicle-validated-registration-card-pdf/" title="USA California Vehicle Validated Registration Card美国加州机动车辆验证登记卡pdf模板">
+        <a class="pin" href="/resources/usa-california-vehicle-validated-registration-card-pdf/" title="美国加州机动车辆验证登记卡PDF模板｜KYC卡面版式在线生成样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-vehicle-validated-registration-card-pdf.webp" alt="USA California Vehicle Validated Registration Card美国加州机动车辆验证登记卡pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-vehicle-validated-registration-card-pdf.webp" alt="美国加州机动车辆验证登记卡PDF模板｜KYC卡面版式在线生成样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA California Vehicle Validated Registration Card美国加州机动车辆验证登记卡pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加州机动车辆验证登记卡PDF模板｜KYC卡面版式在线生成样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-bank-of-america-statement-v4-kyc-word-pdf/" title="USA美国|加拿大 Bank Of America Statement V4银行账单/KYC地址证明word/pdf模板">
+        <a class="pin" href="/resources/usa-bank-of-america-statement-v4-kyc-word-pdf/" title="BOA美国|加拿大银行账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-bank-of-america-statement-v4-kyc-word-pdf.webp" alt="USA美国|加拿大 Bank Of America Statement V4银行账单/KYC地址证明word/pdf模板 - United States PDF / Word (DOC/DOCX) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-bank-of-america-statement-v4-kyc-word-pdf.webp" alt="BOA美国|加拿大银行账单PDF模板｜地址证明在线生成器高保真样本 - 美国 PDF / Word (DOC/DOCX) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA美国|加拿大 Bank Of America Statement V4银行账单/KYC地址证明word/pdf模板</h3>
-              <span>United States · PDF / Word (DOC/DOCX)</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>BOA美国|加拿大银行账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-dl-psd-v4/" title="USA California DL美国加利福利亚州新版驾驶证/驾照PSD模板（V4版）">
+        <a class="pin" href="/resources/usa-california-dl-psd-v4/" title="美国加利福尼亚州驾照PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-dl-psd-v4.webp" alt="USA California DL美国加利福利亚州新版驾驶证/驾照PSD模板（V4版） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-dl-psd-v4.webp" alt="美国加利福尼亚州驾照PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA California DL美国加利福利亚州新版驾驶证/驾照PSD模板（V4版）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加利福尼亚州驾照PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-passport-psd-photoshop-ps-v2/" title="北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V2）">
+        <a class="pin" href="/resources/usa-passport-psd-photoshop-ps-v2/" title="美国护照PSD模板V5｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-psd-photoshop-ps-v2.webp" alt="北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V2） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-passport-psd-photoshop-ps-v2.webp" alt="美国护照PSD模板V5｜含MRZ机读区KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA Passport美国护照PSD/photoshop/PS模板（护照本V2）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国护照PSD模板V5｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/taiwan-id-card-template-ps-psd/" title="中国 | Taiwan ID Card Template台湾身份证卡PS/PSD模板（高清版）">
+        <a class="pin" href="/resources/taiwan-id-card-template-ps-psd/" title="台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/taiwan-id-card-template-ps-psd.webp" alt="中国 | Taiwan ID Card Template台湾身份证卡PS/PSD模板（高清版） - China PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/taiwan-id-card-template-ps-psd.webp" alt="台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本 - 中国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>中国 | Taiwan ID Card Template台湾身份证卡PS/PSD模板（高清版）</h3>
-              <span>China · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>台湾身份证卡PSD模板｜正反面高清KYC在线生成器OCR沙盒样本</h3>
+            <div class="pin-meta">
+              <span>中国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/american-express-amex-black-credit-card-ps-psd/" title="American Express/AMEX Black Credit Card美国运通黑卡PS/PSD模板">
+        <a class="pin" href="/resources/american-express-amex-black-credit-card-ps-psd/" title="Amex美国运通黑卡PSD模板｜卡面版式KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-amex-black-credit-card-ps-psd.webp" alt="American Express/AMEX Black Credit Card美国运通黑卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-amex-black-credit-card-ps-psd.webp" alt="Amex美国运通黑卡PSD模板｜卡面版式KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>American Express/AMEX Black Credit Card美国运通黑卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Amex美国运通黑卡PSD模板｜卡面版式KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-great-oaks-water-utility-bills-pdf/" title="北美|USA California Great Oaks Water Utility Bills美国加州水电费账单pdf模板">
+        <a class="pin" href="/resources/usa-california-great-oaks-water-utility-bills-pdf/" title="美国加州水电费账单PDF模板｜地址证明与水电费账单在线生成器">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-great-oaks-water-utility-bills-pdf.webp" alt="北美|USA California Great Oaks Water Utility Bills美国加州水电费账单pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-great-oaks-water-utility-bills-pdf.webp" alt="美国加州水电费账单PDF模板｜地址证明与水电费账单在线生成器 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA California Great Oaks Water Utility Bills美国加州水电费账单pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国加州水电费账单PDF模板｜地址证明与水电费账单在线生成器</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-florida-dl-psd-photoshop-ps/" title="USA Florida DL美国佛罗里达州驾驶证/驾照高质量PSD/Photoshop/PS模板">
+        <a class="pin" href="/resources/usa-florida-dl-psd-photoshop-ps/" title="美国佛罗里达州驾照高质量PSD模板｜KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-florida-dl-psd-photoshop-ps.webp" alt="USA Florida DL美国佛罗里达州驾驶证/驾照高质量PSD/Photoshop/PS模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-florida-dl-psd-photoshop-ps.webp" alt="美国佛罗里达州驾照高质量PSD模板｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA Florida DL美国佛罗里达州驾驶证/驾照高质量PSD/Photoshop/PS模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国佛罗里达州驾照高质量PSD模板｜KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/hongkong-passport-psd-photoshop-ps/" title="HongKong Passport香港护照PSD/photoshop/ps模板">
+        <a class="pin" href="/resources/hongkong-passport-psd-photoshop-ps/" title="香港护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hongkong-passport-psd-photoshop-ps.webp" alt="HongKong Passport香港护照PSD/photoshop/ps模板 - China PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/hongkong-passport-psd-photoshop-ps.webp" alt="香港护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本 - 中国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>HongKong Passport香港护照PSD/photoshop/ps模板</h3>
-              <span>China · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>香港护照PSD模板｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>中国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/cyprus-id-card-ps-psd-v1/" title="欧洲| Cyprus ID Card塞浦路斯身份证卡PS/PSD模板（V1）">
+        <a class="pin" href="/resources/cyprus-id-card-ps-psd-v1/" title="美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cyprus-id-card-ps-psd-v1.webp" alt="欧洲| Cyprus ID Card塞浦路斯身份证卡PS/PSD模板（V1） - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/cyprus-id-card-ps-psd-v1.webp" alt="美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧洲| Cyprus ID Card塞浦路斯身份证卡PS/PSD模板（V1）</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国塞浦路斯身份证卡PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/american-express-amex-green-platinum-card-ps-psd/" title="American Express/AMEX Green Platinum Card美国运通绿铂金卡PS/PSD模板">
+        <a class="pin" href="/resources/american-express-amex-green-platinum-card-ps-psd/" title="Amex美国运通绿铂金卡PSD模板｜卡面版式KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-amex-green-platinum-card-ps-psd.webp" alt="American Express/AMEX Green Platinum Card美国运通绿铂金卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-amex-green-platinum-card-ps-psd.webp" alt="Amex美国运通绿铂金卡PSD模板｜卡面版式KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>American Express/AMEX Green Platinum Card美国运通绿铂金卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>Amex美国运通绿铂金卡PSD模板｜卡面版式KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-mercury-auto-insurance-bill-pdf/" title="USA California Mercury Auto Insurance Bill美国水星车辆保险账单pdf模板">
+        <a class="pin" href="/resources/usa-california-mercury-auto-insurance-bill-pdf/" title="美国水星车辆保险账单PDF模板｜地址证明在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-mercury-auto-insurance-bill-pdf.webp" alt="USA California Mercury Auto Insurance Bill美国水星车辆保险账单pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-mercury-auto-insurance-bill-pdf.webp" alt="美国水星车辆保险账单PDF模板｜地址证明在线生成器高保真样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA California Mercury Auto Insurance Bill美国水星车辆保险账单pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国水星车辆保险账单PDF模板｜地址证明在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-florida-dl-psd-v2/" title="美国| USA Florida DL佛罗里达/佛州驾照/驾驶证PSD模板(V2)">
+        <a class="pin" href="/resources/usa-florida-dl-psd-v2/" title="美国佛罗里达佛州驾照PSD模板｜正反面KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-florida-dl-psd-v2.webp" alt="美国| USA Florida DL佛罗里达/佛州驾照/驾驶证PSD模板(V2) - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-florida-dl-psd-v2.webp" alt="美国佛罗里达佛州驾照PSD模板｜正反面KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国| USA Florida DL佛罗里达/佛州驾照/驾驶证PSD模板(V2)</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国佛罗里达佛州驾照PSD模板｜正反面KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/uk-england-passport-ps-photoshop-psd-old2/" title="欧洲|UK/England Passport英国护照PS/Photoshop/PSD模板（Old2高清版）">
+        <a class="pin" href="/resources/uk-england-passport-ps-photoshop-psd-old2/" title="英国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-passport-ps-photoshop-psd-old2.webp" alt="欧洲|UK/England Passport英国护照PS/Photoshop/PSD模板（Old2高清版） - United Kingdom PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-passport-ps-photoshop-psd-old2.webp" alt="英国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本 - 英国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧洲|UK/England Passport英国护照PS/Photoshop/PSD模板（Old2高清版）</h3>
-              <span>United Kingdom · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>英国护照PSD模板V4｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>英国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-id-psd-photoshop-ps/" title="北美|USA美国纽约ID卡/身份认证卡PSD/photoshop/PS模板">
+        <a class="pin" href="/resources/usa-id-psd-photoshop-ps/" title="|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-id-psd-photoshop-ps.webp" alt="北美|USA美国纽约ID卡/身份认证卡PSD/photoshop/PS模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-id-psd-photoshop-ps.webp" alt="|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>北美|USA美国纽约ID卡/身份认证卡PSD/photoshop/PS模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>|USA美国纽约ID卡身份认证卡PSD模板｜KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>身份证件</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/american-express-delta-skymiles-card-ps-psd/" title="American Express Delta Skymiles Card美国运通达美航空信用卡PS/PSD模板">
+        <a class="pin" href="/resources/american-express-delta-skymiles-card-ps-psd/" title="美国运通达美航空信用卡PSD模板｜KYC卡面版式在线生成样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-delta-skymiles-card-ps-psd.webp" alt="American Express Delta Skymiles Card美国运通达美航空信用卡PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/american-express-delta-skymiles-card-ps-psd.webp" alt="美国运通达美航空信用卡PSD模板｜KYC卡面版式在线生成样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>American Express Delta Skymiles Card美国运通达美航空信用卡PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国运通达美航空信用卡PSD模板｜KYC卡面版式在线生成样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>银行与金融单据</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-california-socalgas-utility-bills-kyc-pdf/" title="美国USA California SoCalGas Utility Bills水电费账单/KYC地址证明pdf模板">
+        <a class="pin" href="/resources/usa-california-socalgas-utility-bills-kyc-pdf/" title="美国水电费账单PDF模V6｜住址证明与水电费账单在线生成器样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-socalgas-utility-bills-kyc-pdf.webp" alt="美国USA California SoCalGas Utility Bills水电费账单/KYC地址证明pdf模板 - United States PDF 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-california-socalgas-utility-bills-kyc-pdf.webp" alt="美国水电费账单PDF模V6｜住址证明与水电费账单在线生成器样本 - 美国 PDF 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>美国USA California SoCalGas Utility Bills水电费账单/KYC地址证明pdf模板</h3>
-              <span>United States · PDF</span>
+            <span class="fmt-badge fmt-pdf">PDF</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国水电费账单PDF模V6｜住址证明与水电费账单在线生成器样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>地址证明</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/usa-illinois-dl-ps-psd/" title="USA美国伊利诺伊州Illinois DL新版驾驶证/驾照高质量PS/PSD模板">
+        <a class="pin" href="/resources/usa-illinois-dl-ps-psd/" title="美国伊利诺伊州驾照高质量PSD模板｜KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-illinois-dl-ps-psd.webp" alt="USA美国伊利诺伊州Illinois DL新版驾驶证/驾照高质量PS/PSD模板 - United States PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/usa-illinois-dl-ps-psd.webp" alt="美国伊利诺伊州驾照高质量PSD模板｜KYC在线生成器高保真样本 - 美国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>USA美国伊利诺伊州Illinois DL新版驾驶证/驾照高质量PS/PSD模板</h3>
-              <span>United States · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>美国伊利诺伊州驾照高质量PSD模板｜KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>美国</span>
+              <span>驾驶证</span>
             </div>
           </div>
         </a>
       
-        <a class="pin" href="/resources/uk-england-passport-psd-2015/" title="欧洲|UK/England passport英国护照 PSD模板（2015版）">
+        <a class="pin" href="/resources/uk-england-passport-psd-2015/" title="英国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本">
           <div class="pin-media">
             
-            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-passport-psd-2015.webp" alt="欧洲|UK/England passport英国护照 PSD模板（2015版） - United Kingdom PSD (Photoshop) 版式预览图">
+            <img loading="lazy" decoding="async" width="600" height="800" src="/assets/images/uk-england-passport-psd-2015.webp" alt="英国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本 - 英国 PSD (Photoshop) 版式预览图">
             
-            <div class="pin-overlay">
-              <h3>欧洲|UK/England passport英国护照 PSD模板（2015版）</h3>
-              <span>United Kingdom · PSD (Photoshop)</span>
+            <span class="fmt-badge fmt-psd">PSD</span>
+          </div>
+          <div class="pin-caption">
+            <h3>英国护照PSD模板V3｜含MRZ机读区KYC在线生成器高保真样本</h3>
+            <div class="pin-meta">
+              <span>英国</span>
+              <span>护照</span>
             </div>
           </div>
         </a>
@@ -671,55 +877,75 @@
     </div>
 
     
-    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px">
+    <nav class="pager" aria-label="图库分页">
       
-      <span class="muted" style="font-size:13px;padding:0 8px">第 1 / 22 页</span>
-      <a class="btn primary" href="/page/2/">下一页 →</a>
-    </div>
+      
+        
+          <span class="pg-curr" aria-current="page">1</span>
+        
+      
+        
+          <a href="/page/2/">2</a>
+        
+      
+        
+          <a href="/page/3/">3</a>
+        
+      
+        
+          <span class="pg-dots">…</span>
+        
+      
+        
+          <a href="/page/22/">22</a>
+        
+      
+      <a href="/page/2/">下一页</a>
+    </nav>
     
   </section>
 
   
-  <section class="section wrap" style="padding-top:10px">
+  <section class="section wrap">
     <div class="section-head">
-      <div><h2>按国家 / 地区浏览</h2><div class="muted">覆盖北美、欧洲、亚太等主要司法管辖区</div></div>
-      <a class="btn" href="/#/directory">全部分类目录 →</a>
+      <div><h2>按国家与地区浏览</h2><div class="muted">覆盖北美、欧洲、亚太主要司法管辖区</div></div>
+      <a class="btn" href="/#/directory">全部地区目录</a>
     </div>
-    <div class="quick">
+    <div class="chip-scroll">
       
-        <a class="chip" href="/countries/united-states/">美国（305）</a>
+        <a class="chip" href="/countries/united-states/">美国 <em>305</em></a>
       
-        <a class="chip" href="/countries/china/">中国（142）</a>
+        <a class="chip" href="/countries/china/">中国 <em>142</em></a>
       
-        <a class="chip" href="/countries/united-kingdom/">英国（66）</a>
+        <a class="chip" href="/countries/united-kingdom/">英国 <em>66</em></a>
       
-        <a class="chip" href="/countries/canada/">加拿大（30）</a>
+        <a class="chip" href="/countries/canada/">加拿大 <em>30</em></a>
       
-        <a class="chip" href="/countries/india/">印度（25）</a>
+        <a class="chip" href="/countries/india/">印度 <em>25</em></a>
       
-        <a class="chip" href="/countries/australia/">澳大利亚（24）</a>
+        <a class="chip" href="/countries/australia/">澳大利亚 <em>24</em></a>
       
-        <a class="chip" href="/countries/germany/">德国（20）</a>
+        <a class="chip" href="/countries/germany/">德国 <em>20</em></a>
       
-        <a class="chip" href="/countries/france/">法国（19）</a>
+        <a class="chip" href="/countries/france/">法国 <em>19</em></a>
       
-        <a class="chip" href="/countries/russia/">俄罗斯（16）</a>
+        <a class="chip" href="/countries/russia/">俄罗斯 <em>16</em></a>
       
-        <a class="chip" href="/countries/italy/">意大利（13）</a>
+        <a class="chip" href="/countries/italy/">意大利 <em>13</em></a>
       
-        <a class="chip" href="/countries/philippines/">菲律宾（13）</a>
+        <a class="chip" href="/countries/philippines/">菲律宾 <em>13</em></a>
       
-        <a class="chip" href="/countries/indonesia/">印度尼西亚（13）</a>
+        <a class="chip" href="/countries/indonesia/">印度尼西亚 <em>13</em></a>
       
-        <a class="chip" href="/countries/malaysia/">马来西亚（11）</a>
+        <a class="chip" href="/countries/malaysia/">马来西亚 <em>11</em></a>
       
-        <a class="chip" href="/countries/vietnam/">越南（11）</a>
+        <a class="chip" href="/countries/vietnam/">越南 <em>11</em></a>
       
-        <a class="chip" href="/countries/singapore/">新加坡（10）</a>
+        <a class="chip" href="/countries/singapore/">新加坡 <em>10</em></a>
       
-        <a class="chip" href="/countries/japan/">日本（10）</a>
+        <a class="chip" href="/countries/japan/">日本 <em>10</em></a>
       
-        <a class="chip" href="/countries/poland/">波兰（10）</a>
+        <a class="chip" href="/countries/poland/">波兰 <em>10</em></a>
       
     </div>
   </section>
@@ -727,16 +953,29 @@
 
   <section class="section wrap">
     <div class="section-head">
-      <div><h2>技术说明与视觉参考</h2><div class="muted">公开规范阅读与非生产界面原型参考</div></div>
+      <div><h2>技术专题与版式规范</h2><div class="muted">ICAO 机读码校验、DPI 印刷像素规范与平台合规解读</div></div>
     </div>
     <div class="guide-grid">
       <a class="guide-card" href="/guides/icao-9303-mrz-validator/">
-        <div><div class="tag">TECHNICAL SPEC</div><h3>ICAO 9303 护照 MRZ 校验算法与在线工具</h3><p class="muted">TD3/TD1 机读区 7-3-1 模 10 校验规则与零依赖 JS 实现。</p></div>
-        <span class="meta">阅读专题 →</span>
+        <div>
+          <h3>ICAO 9303 护照 MRZ 校验算法与在线工具</h3>
+          <p>拆解 TD3 / TD1 机读区 7-3-1 模 10 校验规则，附零依赖前端校验器。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
       </a>
       <a class="guide-card" href="/guides/document-dpi-and-font-specs/">
-        <div><div class="tag">LAYOUT REFERENCE</div><h3>ISO 7810 证件与 A4 300/600 DPI 像素规范</h3><p class="muted">CR80 卡片、护照页与对账单物理尺寸及 OCR-B 字体标准。</p></div>
-        <span class="meta">阅读专题 →</span>
+        <div>
+          <h3>ISO 7810 证件与 A4 300/600 DPI 像素规范</h3>
+          <p>CR80 卡片、护照信息页与银行水电账单的物理尺寸及 OCR-B 字体标准。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
+      </a>
+      <a class="guide-card" href="/guides/claude-code-compliance-guide/">
+        <div>
+          <h3>Claude Code 合规使用与 Persona 核验机制</h3>
+          <p>详解平台风控信号层级、常见触发原因与正规实名核验流程说明。</p>
+        </div>
+        <span class="guide-link">阅读专题 →</span>
       </a>
     </div>
   </section>
@@ -745,34 +984,71 @@
     <footer class="footer">
       <div class="wrap footgrid">
         <div>
-          <div class="logo" style="color:#fff">KYCHelp</div>
-          <p>全球文档版式与合规结构研究库，汇总多国证件、账单与企业资质的字段布局与原型参考。</p>
+          <a class="logo" href="/">
+            <img src="/favicon.svg" width="26" height="26" alt="KYCHelp Logo">
+            <span>KYCHelp</span>
+          </a>
+          <p>全球文档版式与合规结构研究库，汇总多国证件、水电账单与银行对账单的字段布局、OCR 参考与非生产 UI 原型规范。</p>
         </div>
         <div>
-          <h3>文档分类</h3>
-          <a href="/categories/driver-license/">驾照版式</a>
-          <a href="/categories/passport/">护照信息页</a>
+          <h3>核心文档分类</h3>
+          <a href="/categories/proof-of-address/">水电账单与地址证明</a>
+          <a href="/categories/driver-license/">驾照模板</a>
+          <a href="/categories/passport/">护照模板</a>
           <a href="/categories/identity-document/">ID 卡与身份证</a>
-          <a href="/categories/financial-document/">银行对账单</a>
+          <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题</h3>
+          <h3>技术专题与规范</h3>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">DPI 与字体规范</a>
+          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
+          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
           <a href="/about/">目录用途与限制</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
           <a target="_blank" href="https://www.filzra.com/" rel="noopener">官方源文件目录</a>
           <a href="/license/">图片许可说明</a>
-          <a href="/sitemap.xml">站点地图 (XML)</a>
-          <a href="/images-sitemap.xml">图片地图 (XML)</a>
-          <a href="/sitemap.txt">站点地图 (TXT)</a>
+          <a href="/sitemap-index.xml">站点地图索引 (XML)</a>
+          <a href="/sitemap.xml">全站地图 (XML)</a>
+          <a href="/atom.xml">Atom 订阅源</a>
         </div>
       </div>
-      <div class="wrap"><small>© 2026 KYCHelp · Powered by Hexo · 静态版式与信息架构研究目录 · 严禁用于真实身份或地址核验</small></div>
+      <div class="wrap"><small>© 2026 KYCHelp · 静态版式与信息架构研究目录 · 预览非有效凭证，严禁用于真实身份或地址核验</small></div>
     </footer>
   </div>
-  <script src="/app.js?v=20261217c" defer></script>
+
+  <div id="imgLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清预览图放大" onclick="this.classList.remove('open')">
+    <button class="lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+    <img id="imgLightboxTarget" src="" alt="">
+  </div>
+
+  <button id="backTop" class="back-top" type="button" aria-label="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function(){
+      var bt = document.getElementById('backTop');
+      window.addEventListener('scroll', function(){
+        if (bt) bt.classList.toggle('show', window.scrollY > 560);
+      }, { passive: true });
+      document.addEventListener('keydown', function(e){
+        if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          var s = document.getElementById('homeSearch');
+          if (s) { e.preventDefault(); s.focus(); }
+        } else if (e.key === 'Escape') {
+          var lb = document.getElementById('imgLightbox');
+          if (lb) lb.classList.remove('open');
+        }
+      });
+      window.openLightbox = function(src, alt) {
+        var lb = document.getElementById('imgLightbox');
+        var img = document.getElementById('imgLightboxTarget');
+        if (lb && img) { img.src = src; img.alt = alt || ''; lb.classList.add('open'); }
+      };
+    })();
+  </script>
+  <script src="/app.js?v=20261227" defer></script>
 </body>
 </html>
