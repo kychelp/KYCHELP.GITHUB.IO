@@ -20,7 +20,7 @@
 - [文档工具与软件（4）](https://kychelp.github.io/categories/software/)
 
 ## 国家/地区图集（主要地区）
-- [美国（305）](https://kychelp.github.io/countries/united-states/)
+- [美国（302）](https://kychelp.github.io/countries/united-states/)
 - [中国（142）](https://kychelp.github.io/countries/china/)
 - [英国（66）](https://kychelp.github.io/countries/united-kingdom/)
 - [加拿大（30）](https://kychelp.github.io/countries/canada/)

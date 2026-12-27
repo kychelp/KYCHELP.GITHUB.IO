@@ -25,13 +25,17 @@ function foot() {
 }
 
 function card(r) {
-  return `<a class="pin" href="/resources/${encodeURIComponent(r.seoSlug || r.id)}/" title="${esc(r.title)}"><div class="pin-media">${image(r) ? `<img loading="lazy" decoding="async" width="320" height="220" src="${image(r)}" alt="${esc(r.title)} - ${esc(r.country)} ${esc(r.format || r.documentType)} 版式预览图">` : ''}${fmtBadge(r.format)}</div><div class="pin-caption"><h3>${esc(r.title)}</h3><div class="pin-meta"><span>${esc(r.country)}</span><span>${esc(r.documentType)}</span></div></div></a>`;
+  const title = r.displayTitle || r.title;
+  const cZh = r.countryZh || r.country;
+  const dZh = r.docTypeZh || r.documentType;
+  return `<a class="pin" href="/resources/${encodeURIComponent(r.seoSlug || r.id)}/" title="${esc(title)}"><div class="pin-media">${image(r) ? `<img loading="lazy" decoding="async" width="320" height="220" src="${image(r)}" alt="${esc(title)} - ${esc(cZh)} ${esc(r.format || dZh)} 版式预览图">` : ''}${fmtBadge(r.format)}</div><div class="pin-caption"><h3>${esc(title)}</h3><div class="pin-meta"><span>${esc(cZh)}</span><span>${esc(dZh)}</span></div></div></a>`;
 }
 
 function resources(filter = '') {
   const q = filter.toLowerCase();
-  const list = data.filter(r => (r.title + ' ' + r.country + ' ' + r.documentType + ' ' + (r.format || '')).toLowerCase().includes(q));
-  return nav('resources') + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <span>图库瀑布流</span></div><div class="hub-head"><h1>全站文档版式图库 <span class="gallery-count">${list.length} 套</span></h1><p>按实时关键词筛选全球证件、水电账单与银行对账单版式，点击卡片进入完整字段拆解。</p></div><div class="filters"><input id="resourceSearch" value="${esc(filter)}" placeholder="输入国家、银行或格式实时过滤（如 日本 / Chase / PSD）" oninput="filterResources(this.value)"></div><div id="resourceGrid" class="masonry">${list.slice(0, 120).map(card).join('')}</div></main>` + foot();
+  const list = data.filter(r => ((r.displayTitle || '') + ' ' + r.title + ' ' + r.country + ' ' + (r.countryZh || '') + ' ' + r.documentType + ' ' + (r.docTypeZh || '') + ' ' + (r.format || '')).toLowerCase().includes(q));
+  const clearBtn = filter ? `<button class="btn" type="button" onclick="location.href='/#/resources'">清空筛选 ×</button>` : '';
+  return nav('resources') + `<main class="page wrap"><div class="crumb"><a href="/">首页</a> / <span>图库瀑布流</span></div><div class="hub-head"><h1>全站文档版式图库 <span class="gallery-count">${list.length} 套</span></h1><p>按实时关键词筛选全球证件、水电账单与银行对账单版式，点击卡片进入完整字段拆解。</p></div><div class="filters"><input id="resourceSearch" value="${esc(filter)}" placeholder="输入国家、银行或格式实时过滤（如 日本 / Chase / PSD）" oninput="filterResources(this.value)">${clearBtn}</div><div id="resourceGrid" class="masonry">${list.slice(0, 120).map(card).join('')}</div></main>` + foot();
 }
 
 function directory() {
@@ -86,7 +90,7 @@ window.goSearch = function () {
 };
 window.filterResources = function (q) {
   const ql = String(q || '').toLowerCase();
-  const list = data.filter(r => (r.title + ' ' + r.country + ' ' + r.documentType + ' ' + (r.format || '')).toLowerCase().includes(ql));
+  const list = data.filter(r => ((r.displayTitle || '') + ' ' + r.title + ' ' + r.country + ' ' + (r.countryZh || '') + ' ' + r.documentType + ' ' + (r.docTypeZh || '') + ' ' + (r.format || '')).toLowerCase().includes(ql));
   const grid = document.getElementById('resourceGrid');
   if (grid) grid.innerHTML = list.slice(0, 120).map(card).join('');
 };
