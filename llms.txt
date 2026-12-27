@@ -11,12 +11,12 @@
 
 ## 分类目录（8 大类）
 - [水电账单与地址证明（366）](https://kychelp.github.io/categories/proof-of-address/)
-- [企业注册、授权书与证书模板（210）](https://kychelp.github.io/categories/template/)
+- [企业注册与证书模板（210）](https://kychelp.github.io/categories/template/)
 - [文档工具与软件（4）](https://kychelp.github.io/categories/software/)
 - [银行账单与信用卡（64）](https://kychelp.github.io/categories/financial-document/)
 - [驾照模板（180）](https://kychelp.github.io/categories/driver-license/)
 - [护照模板（115）](https://kychelp.github.io/categories/passport/)
-- [ID 卡与身份证模板（79）](https://kychelp.github.io/categories/identity-document/)
+- [ID卡与身份证模板（79）](https://kychelp.github.io/categories/identity-document/)
 - [收入及存款证明（1）](https://kychelp.github.io/categories/income-document/)
 
 ## 国家/地区图集（主要地区）
