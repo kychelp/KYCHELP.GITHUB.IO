@@ -2966,6 +2966,23 @@
     
       <h2>官方规范与字段结构校准</h2>
       <p>本枢纽页汇总全球 180 套「驾照模板」高保真版式样本，系统拆解各国单据的物理尺寸（ISO 7810 / A4）、核心字段位置、日期/账号编码规范及 OCR 识别难点，适用于前端 UI 原型设计与 eKYC 沙盒压测（非官方核发正式单据）。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.icao.int/publications/pages/publication.aspx?docnum=9303" target="_blank" rel="noopener">国际民航组织 ICAO Doc 9303 (icao.int)</a> — 国际护照与机读旅行证件全球技术标准</li>
+          
+          <li><a href="https://www.aamva.org/" target="_blank" rel="noopener">美国 AAMVA 标准组织 (aamva.org)</a> — 北美驾照与身份证 PDF417 条码规范</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
@@ -3003,6 +3020,20 @@
         
       </div>
     
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        <li><a href="/guides/kyc-rejection-checklist/" style="color:var(--brand);text-decoration:underline">KYC 与地址证明常见被拒原因排查清单</a></li>
+        
+        
+      </ul>
+    
   </section>
   
 </main>
@@ -3025,11 +3056,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

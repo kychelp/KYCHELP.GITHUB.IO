@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"中国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录中国地区共142套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/china/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"中国","item":"https://kychelp.github.io/countries/china/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"中国目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 142 套 中国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取中国真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"中国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录中国地区共142套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/china/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"中国","item":"https://kychelp.github.io/countries/china/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"香港银行开户通常认可哪些正规住址证明？","acceptedAnswer":{"@type":"Answer","text":"香港持牌银行与券商通常认可近 3 个月内发出的香港水务署水费单、中电/港灯电费单、煤气单、持牌银行月结单或政府部门（税务局/差饷物业估价署）正式信函。"}},{"@type":"Question","name":"香港水费单多久出一次？怎么免费下载电子版？","acceptedAnswer":{"@type":"Answer","text":"香港水务署住宅水费单通常每 4 个月签发一期。户主可免费注册「水務易 eWater」电子账单服务，直接下载带官方抬头与账户编号的原生 PDF 账单。"}},{"@type":"Question","name":"香港身份证（HKID）号码括号里的数字代表什么？","acceptedAnswer":{"@type":"Answer","text":"括号内的数字（0–9 或 A）是基于模 11 加权算法计算出的校验位（Check Digit），用于快速校验前面字母与 6 位数字是否录入错误。"}},{"@type":"Question","name":"如何正规办理香港护照、HKID 或驾照？","acceptedAnswer":{"@type":"Answer","text":"请直接通过香港入境事务处官网（immd.gov.hk）预约办理智能身份证或特区护照，驾驶执照业务请通过香港运输署（td.gov.hk）或「智方便」线上申办。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -2357,17 +2357,36 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 中国 地区共 142 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>大中华区（含中国内地、中国香港与中国台湾）文档体系具有鲜明的双语/繁体排版与校验位特征：香港智能身份证（HKID）包含 1–2 位字母 + 6 位数字 + 模 11 校验位及四位中文电码（CCC），香港特区护照遵循 ICAO 9303 TD3 规范（K/H 开头 9 位号）；香港住址证明广泛采用 90 天内的水务署水费单、中电/港灯电费单或持牌银行月结单。本枢纽页系统汇总多类版式与字段布局，用于 OCR 双语识别与合规原型研究。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.immd.gov.hk/" target="_blank" rel="noopener">香港入境事务处 (immd.gov.hk)</a> — 香港智能身份证 HKID 与特区护照官方门户</li>
+          
+          <li><a href="https://www.wsd.gov.hk/" target="_blank" rel="noopener">香港水务署 (wsd.gov.hk)</a> — 香港水费单（住址证明）与水务易 eWater 电子账单</li>
+          
+          <li><a href="https://www.td.gov.hk/" target="_blank" rel="noopener">香港运输署 (td.gov.hk)</a> — 香港正式驾驶执照申请与免试签发</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>国际民航组织 ICAO Doc 9303 与 ISO/IEC 7810 标准（icao.int）（https://www.icao.int/publications/pages/publication.aspx?docnum=9303）</td></tr>
+          <tr><td><strong>香港 HKID 与护照规范</strong></td><td>HKID 含中英文姓名、四位电码（CCC）与括号模 11 校验码；特区护照底部含两行 44 位 OCR-B 机读区（MRZ）。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>ID-1 卡片标准尺寸 85.60×53.98mm，TD3 护照页 125×88mm，推荐 300/600 DPI 印前与 OCR 采样</td></tr>
+          <tr><td><strong>香港住址证明周期</strong></td><td>香港水务署水费单每 4 个月发单一次（含 11 位账户号与 FPS 缴费码），银行月结单按月出具，金融开户一般要求 3 个月内有效。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。</td></tr>
+          <tr><td><strong>企业与多语种排版特征</strong></td><td>涵盖繁体中文、简体中文与英文混合排版，对 OCR 字体混排识别与表格对齐校验要求较高。</td></tr>
           
         </tbody>
       </table>
@@ -2379,16 +2398,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>中国目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 142 套 中国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>香港银行开户通常认可哪些正规住址证明？</summary>
+          <p>香港持牌银行与券商通常认可近 3 个月内发出的香港水务署水费单、中电/港灯电费单、煤气单、持牌银行月结单或政府部门（税务局/差饷物业估价署）正式信函。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取中国真实有效的地址证明或证件？</summary>
-          <p>办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。</p>
+          <summary>香港水费单多久出一次？怎么免费下载电子版？</summary>
+          <p>香港水务署住宅水费单通常每 4 个月签发一期。户主可免费注册「水務易 eWater」电子账单服务，直接下载带官方抬头与账户编号的原生 PDF 账单。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>香港身份证（HKID）号码括号里的数字代表什么？</summary>
+          <p>括号内的数字（0–9 或 A）是基于模 11 加权算法计算出的校验位（Check Digit），用于快速校验前面字母与 6 位数字是否录入错误。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何正规办理香港护照、HKID 或驾照？</summary>
+          <p>请直接通过香港入境事务处官网（immd.gov.hk）预约办理智能身份证或特区护照，驾驶执照业务请通过香港运输署（td.gov.hk）或「智方便」线上申办。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/hk-proof-of-address-guide/" style="color:var(--brand);text-decoration:underline">香港住址证明官方办理与 90 天电子账单自查清单</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/singapore/" style="color:var(--brand);text-decoration:underline">新加坡模板目录（10）</a></li>
+        
+        <li><a href="/countries/japan/" style="color:var(--brand);text-decoration:underline">日本模板目录（10）</a></li>
+        
+        <li><a href="/countries/united-kingdom/" style="color:var(--brand);text-decoration:underline">英国模板目录（66）</a></li>
+        
+        <li><a href="/countries/united-states/" style="color:var(--brand);text-decoration:underline">美国模板目录（302）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -2412,11 +2463,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

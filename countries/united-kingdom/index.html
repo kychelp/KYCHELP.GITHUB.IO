@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"英国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录英国地区共66套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/united-kingdom/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"英国","item":"https://kychelp.github.io/countries/united-kingdom/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"英国目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 66 套 英国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取英国真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"英国驾照与官方身份材料请直接通过 GOV.UK 官方网站申请或更新住址。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"英国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录英国地区共66套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/united-kingdom/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"英国","item":"https://kychelp.github.io/countries/united-kingdom/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"英国 Council Tax 账单和普通水电账单在地址证明有效期上有区别吗？","acceptedAnswer":{"@type":"Answer","text":"普通水电煤及银行账单通常要求近 3 个月（90 天）内签发；而市政税账单（Council Tax Bill）一般按财政年度签发，多数英国银行接受当年度（12 个月内）有效账单。"}},{"@type":"Question","name":"英国驾照地址变更了怎么正规更新？","acceptedAnswer":{"@type":"Answer","text":"直接登录 GOV.UK 的 DVLA 在线服务（gov.uk/change-address-driving-licence）免费申请更新，通常 1–2 周内会收到新住址的 Photocard 驾照。"}},{"@type":"Question","name":"英国银行对账单里 Sort Code 和 IBAN 各有多少位？","acceptedAnswer":{"@type":"Answer","text":"英国 Sort Code 为 6 位数字（常写作 20-00-00），本地账号为 8 位数字，英国 IBAN 为固定 22 位字符（以 GB 开头加 2 位模 97 校验码）。"}},{"@type":"Question","name":"数字银行（如 Monzo / Revolut）的电子 PDF 账单被认可吗？","acceptedAnswer":{"@type":"Answer","text":"绝大多数持牌数字银行导出的原生 PDF 月结单（含银行抬头、完整姓名、英国邮编地址与日期）已被主流平台认可，但截屏图通常会被拒绝。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -1139,17 +1139,36 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 英国 地区共 66 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>英国采用高度结构化的身份与地址核验体系：DVLA 签发的 Photocard 驾照遵循欧盟 1–9 号标准字段布局（第 5 栏为 16 位编码，第 8 栏直接印有住址，可同时作为身份与住址参考）；英国主流地址证明（Proof of Address）包括 3 个月内的水电燃气账单（British Gas、Thames Water）、银行月结单（Barclays、HSBC、Monzo）以及当年度市政税账单（Council Tax Bill）。本页整理英国主流文档版式，供 OCR 字段提取与合规沙盒测试使用。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.gov.uk/browse/driving/driving-licences" target="_blank" rel="noopener">英国驾驶和车辆牌照局 DVLA (gov.uk)</a> — 英国 Photocard 驾照申办与住址变更官方入口</li>
+          
+          <li><a href="https://www.gov.uk/apply-renew-passport" target="_blank" rel="noopener">英国护照署 HM Passport Office (gov.uk)</a> — 英国电子护照官方申请与续期门户</li>
+          
+          <li><a href="https://www.gov.uk/council-tax" target="_blank" rel="noopener">英国政府 Council Tax 门户 (gov.uk)</a> — 市政税账单（英国核心地址证明）官方说明</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>英国驾驶和车辆牌照局 DVLA（gov.uk）（https://www.gov.uk/browse/driving/driving-licences）</td></tr>
+          <tr><td><strong>DVLA 驾照 1–9 号字段</strong></td><td>正面按 1（姓）、2（名）、3（出生日期与地）、4a/4b（签发与失效期）、5（16 位驾照号）、8（住址）顺序固定排布。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>Photocard 正面采用 1–9 号欧盟标准编号字段，第 5 栏为 16 位驾照编码，第 8 栏印有住址</td></tr>
+          <tr><td><strong>英国银行账号规范</strong></td><td>英国本土银行账单固定标注 6 位 Sort Code（XX-XX-XX）与 8 位 Account Number，国际转账附 22 位 GB 开头 IBAN。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>英国驾照与官方身份材料请直接通过 GOV.UK 官方网站申请或更新住址。</td></tr>
+          <tr><td><strong>地址证明官方认可范围</strong></td><td>英国 FCA 监管机构通常接受近 3 个月内的水电煤/座机账单、银行月结单、HMRC 税务信函或当年 Council Tax 账单。</td></tr>
           
         </tbody>
       </table>
@@ -1161,16 +1180,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>英国目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 66 套 英国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>英国 Council Tax 账单和普通水电账单在地址证明有效期上有区别吗？</summary>
+          <p>普通水电煤及银行账单通常要求近 3 个月（90 天）内签发；而市政税账单（Council Tax Bill）一般按财政年度签发，多数英国银行接受当年度（12 个月内）有效账单。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取英国真实有效的地址证明或证件？</summary>
-          <p>英国驾照与官方身份材料请直接通过 GOV.UK 官方网站申请或更新住址。</p>
+          <summary>英国驾照地址变更了怎么正规更新？</summary>
+          <p>直接登录 GOV.UK 的 DVLA 在线服务（gov.uk/change-address-driving-licence）免费申请更新，通常 1–2 周内会收到新住址的 Photocard 驾照。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>英国银行对账单里 Sort Code 和 IBAN 各有多少位？</summary>
+          <p>英国 Sort Code 为 6 位数字（常写作 20-00-00），本地账号为 8 位数字，英国 IBAN 为固定 22 位字符（以 GB 开头加 2 位模 97 校验码）。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>数字银行（如 Monzo / Revolut）的电子 PDF 账单被认可吗？</summary>
+          <p>绝大多数持牌数字银行导出的原生 PDF 月结单（含银行抬头、完整姓名、英国邮编地址与日期）已被主流平台认可，但截屏图通常会被拒绝。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/uk-dvla-council-tax-guide/" style="color:var(--brand);text-decoration:underline">英国 DVLA 驾照与 Council Tax 地址证明官方核验标准</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/united-states/" style="color:var(--brand);text-decoration:underline">美国模板目录（302）</a></li>
+        
+        <li><a href="/countries/canada/" style="color:var(--brand);text-decoration:underline">加拿大模板目录（30）</a></li>
+        
+        <li><a href="/countries/australia/" style="color:var(--brand);text-decoration:underline">澳大利亚模板目录（24）</a></li>
+        
+        <li><a href="/countries/germany/" style="color:var(--brand);text-decoration:underline">德国模板目录（20）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -1194,11 +1245,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

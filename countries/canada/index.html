@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"加拿大驾照护照与银行账单模板｜地址证明在线生成器","description":"收录加拿大地区共30套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/canada/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"加拿大","item":"https://kychelp.github.io/countries/canada/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"加拿大目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 30 套 加拿大 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取加拿大真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"加拿大驾照护照与银行账单模板｜地址证明在线生成器","description":"收录加拿大地区共30套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/canada/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"加拿大","item":"https://kychelp.github.io/countries/canada/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"加拿大各省驾照编号格式统一吗？","acceptedAnswer":{"@type":"Answer","text":"不统一。例如安大略省采用 1 位字母 + 14 位数字（X0000-00000-00000），BC 省采用 7 位数字，OCR 校验需按签发省份分别配置正则规则。"}},{"@type":"Question","name":"加拿大开户常用的正规地址证明有哪些？","acceptedAnswer":{"@type":"Answer","text":"通常认可近 90 天内的水电煤气账单（Hydro/Enbridge）、加拿大持牌银行月结单、CRA Notice of Assessment 或省级驾照。"}},{"@type":"Question","name":"加拿大邮编（Postal Code）的校验格式是什么？","acceptedAnswer":{"@type":"Answer","text":"固定为「字母-数字-字母 空格 数字-字母-数字」（如 M5V 3L9），且首位字母不能为 D、F、I、O、Q、U、W、Z。"}},{"@type":"Question","name":"如何正规下载 CRA 税务评估单或银行电子账单？","acceptedAnswer":{"@type":"Answer","text":"请直接登录 CRA My Account（canada.ca）或本人 TD/RBC/BMO 网银的 eStatements 栏目下载官方原生 PDF。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -565,17 +565,34 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 加拿大 地区共 30 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>加拿大联邦证件（电子护照、PR 枫叶卡）强制采用英法双语字段标签与双语月份缩写，各省驾照（如安大略省、不列颠哥伦比亚省、魁北克省）由省级交通厅独立签发并遵循 AAMVA PDF417 条码标准；地址证明常用 90 天内的水电账单（Hydro One、BC Hydro）、五大行对账单（TD、RBC、BMO、Scotiabank、CIBC）或 CRA 税务评估单（NOA）。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html" target="_blank" rel="noopener">加拿大政府护照与移民门户 (canada.ca)</a> — 加拿大电子护照与永久居民卡官方入口</li>
+          
+          <li><a href="https://www.canada.ca/en/revenue-agency.html" target="_blank" rel="noopener">加拿大税务局 CRA (canada.ca/cra)</a> — Notice of Assessment 税务评估单官方门户</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>加拿大政府官网（canada.ca）（https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html）</td></tr>
+          <tr><td><strong>英法双语标签规范</strong></td><td>联邦护照与各省驾照均以英文/法文双语标注姓名、日期与签发机关，日期月份常采用双语缩写（如 JAN/JAN、MAY/MAI）。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>加拿大电子护照与各省驾照均采用英法双语字段标签，日期常用双语月份缩写</td></tr>
+          <tr><td><strong>省级驾照与条码结构</strong></td><td>各省驾照编号位数不同（如安省为 1 字母 + 14 数字分三段显示），背面均配备 AAMVA PDF417 条码。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</td></tr>
+          <tr><td><strong>银行与水电账单字段</strong></td><td>银行对账单含 5 位 Transit Number、3 位 Institution Number 与账号，邮编遵循 A1A 1A1 六位字母数字交替格式。</td></tr>
           
         </tbody>
       </table>
@@ -587,16 +604,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>加拿大目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 30 套 加拿大 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>加拿大各省驾照编号格式统一吗？</summary>
+          <p>不统一。例如安大略省采用 1 位字母 + 14 位数字（X0000-00000-00000），BC 省采用 7 位数字，OCR 校验需按签发省份分别配置正则规则。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取加拿大真实有效的地址证明或证件？</summary>
-          <p>加拿大官方证件与税务单据请通过 Canada.ca 或 CRA My Account 正规获取。</p>
+          <summary>加拿大开户常用的正规地址证明有哪些？</summary>
+          <p>通常认可近 90 天内的水电煤气账单（Hydro/Enbridge）、加拿大持牌银行月结单、CRA Notice of Assessment 或省级驾照。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>加拿大邮编（Postal Code）的校验格式是什么？</summary>
+          <p>固定为「字母-数字-字母 空格 数字-字母-数字」（如 M5V 3L9），且首位字母不能为 D、F、I、O、Q、U、W、Z。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何正规下载 CRA 税务评估单或银行电子账单？</summary>
+          <p>请直接登录 CRA My Account（canada.ca）或本人 TD/RBC/BMO 网银的 eStatements 栏目下载官方原生 PDF。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/kyc-rejection-checklist/" style="color:var(--brand);text-decoration:underline">KYC 与地址证明常见被拒原因排查清单</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/united-states/" style="color:var(--brand);text-decoration:underline">美国模板目录（302）</a></li>
+        
+        <li><a href="/countries/united-kingdom/" style="color:var(--brand);text-decoration:underline">英国模板目录（66）</a></li>
+        
+        <li><a href="/countries/australia/" style="color:var(--brand);text-decoration:underline">澳大利亚模板目录（24）</a></li>
+        
+        <li><a href="/countries/france/" style="color:var(--brand);text-decoration:underline">法国模板目录（19）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -620,11 +669,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"新加坡驾照护照与银行账单模板｜地址证明在线生成器","description":"收录新加坡地区共10套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/singapore/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"新加坡","item":"https://kychelp.github.io/countries/singapore/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"新加坡目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 10 套 新加坡 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取新加坡真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"新加坡官方身份与企业资质文件请通过 Singpass / ICA / ACRA 官方渠道获取。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"新加坡驾照护照与银行账单模板｜地址证明在线生成器","description":"收录新加坡地区共10套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/singapore/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"新加坡","item":"https://kychelp.github.io/countries/singapore/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"新加坡 NRIC 粉卡和蓝卡有什么区别？","acceptedAnswer":{"@type":"Answer","text":"粉红色 NRIC 签发给新加坡公民，蓝色 NRIC 签发给新加坡永久居民（PR），两者均采用 9 位带校验位的编码规则。"}},{"@type":"Question","name":"新加坡企业开户为什么常要求提供近 3 个月的 ACRA BizFile？","acceptedAnswer":{"@type":"Answer","text":"BizFile 记录公司最新的董事、股东及注册地址变更情况，银行与支付机构通常要求在 ACRA 官网（bizfile.gov.sg）下载近期版本以完成 KYB 尽调。"}},{"@type":"Question","name":"新加坡住址证明邮编有几位？","acceptedAnswer":{"@type":"Answer","text":"新加坡邮政编码固定为 6 位纯数字（例如 018956），前两位代表邮区，OCR 识别时可用 `^\\d{6}$` 快速校验。"}},{"@type":"Question","name":"如何通过官方渠道获取新加坡证件与企业文件？","acceptedAnswer":{"@type":"Answer","text":"个人身份与护照请通过 ICA（ica.gov.sg）与 Singpass 办理，企业 BizFile 请直接登录 ACRA 官网付费下载正式电子件。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -245,17 +245,34 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 新加坡 地区共 10 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>新加坡身份与企业资质体系数字化程度极高：居民身份证（NRIC，粉卡为公民、蓝卡为永久居民）与外国准证（FIN）采用「前缀字母 + 7 位数字 + 校验字母」结构；企业 KYB 核验核心文件为 ACRA 签发的 BizFile 商业概况表（含 9–10 位 UEN 编码）；住址证明通常采用 3 个月内的 SP Group 水电账单、电信账单或本地银行月结单。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.ica.gov.sg/" target="_blank" rel="noopener">新加坡移民与关卡局 ICA (ica.gov.sg)</a> — 新加坡 NRIC 身份证与电子护照官方机构</li>
+          
+          <li><a href="https://www.acra.gov.sg/" target="_blank" rel="noopener">新加坡会计与企业管制局 ACRA (acra.gov.sg)</a> — 新加坡公司 BizFile 注册纸与 UEN 官方门户</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>新加坡移民与关卡局 ICA（ica.gov.sg）与 ACRA（https://www.ica.gov.sg/）</td></tr>
+          <tr><td><strong>NRIC / FIN 校验位规则</strong></td><td>共 9 位字符：前缀 S/T（公民/PR）或 F/G/M（外籍准证）+ 7 位数字 + 模 11 加权校验字母（权重 2,7,6,5,4,3,2）。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>新加坡 NRIC 采用字母前缀 + 7 位数字 + 校验字母结构，企业注册由 ACRA BizFile 签发</td></tr>
+          <tr><td><strong>ACRA BizFile 与 UEN 规范</strong></td><td>新加坡企业唯一实体编号（UEN）多为 9–10 位字母数字组合，BizFile 明确列出董事、股东、实缴资本与注册地址。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>新加坡官方身份与企业资质文件请通过 Singpass / ICA / ACRA 官方渠道获取。</td></tr>
+          <tr><td><strong>新加坡地址证明（POA）标准</strong></td><td>金融开户多采用 3 个月内 SP Group 公共事业账单、Singtel/StarHub 账单、DBS/OCBC/UOB 银行月结单或 IRAS 税单。</td></tr>
           
         </tbody>
       </table>
@@ -267,16 +284,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>新加坡目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 10 套 新加坡 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>新加坡 NRIC 粉卡和蓝卡有什么区别？</summary>
+          <p>粉红色 NRIC 签发给新加坡公民，蓝色 NRIC 签发给新加坡永久居民（PR），两者均采用 9 位带校验位的编码规则。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取新加坡真实有效的地址证明或证件？</summary>
-          <p>新加坡官方身份与企业资质文件请通过 Singpass / ICA / ACRA 官方渠道获取。</p>
+          <summary>新加坡企业开户为什么常要求提供近 3 个月的 ACRA BizFile？</summary>
+          <p>BizFile 记录公司最新的董事、股东及注册地址变更情况，银行与支付机构通常要求在 ACRA 官网（bizfile.gov.sg）下载近期版本以完成 KYB 尽调。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>新加坡住址证明邮编有几位？</summary>
+          <p>新加坡邮政编码固定为 6 位纯数字（例如 018956），前两位代表邮区，OCR 识别时可用 `^\d{6}$` 快速校验。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何通过官方渠道获取新加坡证件与企业文件？</summary>
+          <p>个人身份与护照请通过 ICA（ica.gov.sg）与 Singpass 办理，企业 BizFile 请直接登录 ACRA 官网付费下载正式电子件。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/kyc-rejection-checklist/" style="color:var(--brand);text-decoration:underline">KYC 与地址证明常见被拒原因排查清单</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/china/" style="color:var(--brand);text-decoration:underline">中国模板目录（142）</a></li>
+        
+        <li><a href="/countries/malaysia/" style="color:var(--brand);text-decoration:underline">马来西亚模板目录（11）</a></li>
+        
+        <li><a href="/countries/australia/" style="color:var(--brand);text-decoration:underline">澳大利亚模板目录（24）</a></li>
+        
+        <li><a href="/countries/united-kingdom/" style="color:var(--brand);text-decoration:underline">英国模板目录（66）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -300,11 +349,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

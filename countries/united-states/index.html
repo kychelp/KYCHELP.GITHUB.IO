@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"美国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录美国地区共302套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/united-states/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"美国","item":"https://kychelp.github.io/countries/united-states/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"美国目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 302 套 美国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取美国真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"申请或换领 REAL ID 驾照请前往所在州官方 DMV 网站查询所需住址与身份材料。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"美国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录美国地区共302套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/united-states/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"美国","item":"https://kychelp.github.io/countries/united-states/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"美国 REAL ID 驾照与普通驾照在版式上有什么区别？","acceptedAnswer":{"@type":"Answer","text":"REAL ID 符合联邦《真实身份法案》标准，卡面右上角印有金色或黑色五角星标识，申办时需向所在州 DMV 提交两份不同来源的真实住址证明及 SSN 核验材料。"}},{"@type":"Question","name":"美国银行开户接受哪些类型的地址证明（POA）？","acceptedAnswer":{"@type":"Answer","text":"主流金融机构通常接受近 60–90 天内的水电煤气账单、宽带/座机账单、持牌银行月结单、政府税务信函（IRS）或正式房屋租赁合同，不接受手写收据与 P.O. Box 地址。"}},{"@type":"Question","name":"如何从美国官方渠道正规获取真实证件与电子账单？","acceptedAnswer":{"@type":"Answer","text":"护照请通过 travel.state.gov 申请，驾照请前往所在州官方 DMV 门户预约，银行与水电账单可直接登录本人 Chase、BOA、Citibank 或本地电力公司官网下载原生 PDF 月结单。"}},{"@type":"Question","name":"本站展示的美国文档样本可用于真实开户或审核吗？","acceptedAnswer":{"@type":"Answer","text":"绝对禁止。本站全部预览图与版式拆解仅限 UI 原型设计、OCR 字段提取训练与非生产环境 eKYC 沙盒测试使用。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -4917,17 +4917,36 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 美国 地区共 302 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>美国身份与地址核验实行联邦与州双轨体系：护照由国务院签发（遵循 ICAO Doc 9303 TD3 规范），驾照与州 ID 由 50 个州 DMV 依 AAMVA DL/ID-2020 标准独立核发（带星标 REAL ID 标识及背面 PDF417 条码）；金融与跨境开户通常要求 60–90 天内签发的水电煤账单、持牌银行对账单或租约作为住址证明（POA）。本枢纽页汇总美国主流证件与账单版式结构，供 OCR 识别调校、前端拍摄框设计与 eKYC 沙盒测试参考。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://travel.state.gov/content/travel/en/passports.html" target="_blank" rel="noopener">美国国务院领事事务局 (travel.state.gov)</a> — 美国护照与护照卡官方申办门户</li>
+          
+          <li><a href="https://www.uscis.gov/green-card" target="_blank" rel="noopener">美国公民及移民服务局 USCIS (uscis.gov)</a> — 永久居民卡（Form I-551 绿卡）官方机构</li>
+          
+          <li><a href="https://www.aamva.org/" target="_blank" rel="noopener">美国机动车辆管理局协会 AAMVA (aamva.org)</a> — 各州 DMV REAL ID 驾照与 PDF417 条码标准</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>美国各州 DMV 与 AAMVA 标准规范（aamva.org）（https://www.aamva.org/）</td></tr>
+          <tr><td><strong>证件尺寸与条码规范</strong></td><td>CR80 卡片标准 85.60 × 53.98 mm，各州驾照背面含 AAMVA PDF417 二维条码，护照与绿卡分别采用 TD3（2×44）和 TD1（3×30）MRZ 机读区。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>美国各州驾照遵循 AAMVA DL/ID-2020 标准，背面采用 PDF417 二维条码编码核心字段</td></tr>
+          <tr><td><strong>地址证明（POA）时效</strong></td><td>银行与券商通常要求近 60–90 天内出具的水电燃气账单（如 ConEdison、SoCalGas、PG&amp;E）或持牌银行月结单，且不支持 P.O. Box 信箱地址。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>申请或换领 REAL ID 驾照请前往所在州官方 DMV 网站查询所需住址与身份材料。</td></tr>
+          <tr><td><strong>日期与编号特征</strong></td><td>美国驾照与账单普遍采用 MM/DD/YYYY 美式日期格式，银行账单标明 Account Number 与 9 位 ABA Routing Number。</td></tr>
           
         </tbody>
       </table>
@@ -4939,16 +4958,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>美国目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 302 套 美国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>美国 REAL ID 驾照与普通驾照在版式上有什么区别？</summary>
+          <p>REAL ID 符合联邦《真实身份法案》标准，卡面右上角印有金色或黑色五角星标识，申办时需向所在州 DMV 提交两份不同来源的真实住址证明及 SSN 核验材料。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取美国真实有效的地址证明或证件？</summary>
-          <p>申请或换领 REAL ID 驾照请前往所在州官方 DMV 网站查询所需住址与身份材料。</p>
+          <summary>美国银行开户接受哪些类型的地址证明（POA）？</summary>
+          <p>主流金融机构通常接受近 60–90 天内的水电煤气账单、宽带/座机账单、持牌银行月结单、政府税务信函（IRS）或正式房屋租赁合同，不接受手写收据与 P.O. Box 地址。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何从美国官方渠道正规获取真实证件与电子账单？</summary>
+          <p>护照请通过 travel.state.gov 申请，驾照请前往所在州官方 DMV 门户预约，银行与水电账单可直接登录本人 Chase、BOA、Citibank 或本地电力公司官网下载原生 PDF 月结单。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>本站展示的美国文档样本可用于真实开户或审核吗？</summary>
+          <p>绝对禁止。本站全部预览图与版式拆解仅限 UI 原型设计、OCR 字段提取训练与非生产环境 eKYC 沙盒测试使用。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/us-real-id-poa-guide/" style="color:var(--brand);text-decoration:underline">美国 REAL ID 与银行开户地址证明官方材料指南</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/canada/" style="color:var(--brand);text-decoration:underline">加拿大模板目录（30）</a></li>
+        
+        <li><a href="/countries/united-kingdom/" style="color:var(--brand);text-decoration:underline">英国模板目录（66）</a></li>
+        
+        <li><a href="/countries/australia/" style="color:var(--brand);text-decoration:underline">澳大利亚模板目录（24）</a></li>
+        
+        <li><a href="/countries/china/" style="color:var(--brand);text-decoration:underline">中国模板目录（142）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -4972,11 +5023,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

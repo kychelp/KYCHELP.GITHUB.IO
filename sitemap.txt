@@ -1017,6 +1017,12 @@ https://kychelp.github.io/resources/e9f8b7dc30091367ce75b50270a17e36/
 https://kychelp.github.io/resources/photoshop-photoshop21/
 https://kychelp.github.io/resources/test/
 https://kychelp.github.io/resources/adobe-illustrator-ai-2023/
+https://kychelp.github.io/guides/poa-compliance-checker/
+https://kychelp.github.io/guides/hk-proof-of-address-guide/
+https://kychelp.github.io/guides/us-real-id-poa-guide/
+https://kychelp.github.io/guides/japan-license-juminhyo-guide/
+https://kychelp.github.io/guides/uk-dvla-council-tax-guide/
+https://kychelp.github.io/guides/kyc-rejection-checklist/
 https://kychelp.github.io/guides/claude-code-compliance-guide/
 https://kychelp.github.io/guides/document-dpi-and-font-specs/
 https://kychelp.github.io/guides/icao-9303-mrz-validator/

@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"法国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录法国地区共19套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/france/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"法国","item":"https://kychelp.github.io/countries/france/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"法国目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 19 套 法国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取法国真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"法国驾照护照与银行账单模板｜地址证明在线生成器","description":"收录法国地区共19套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/france/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"法国","item":"https://kychelp.github.io/countries/france/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"法国新版电子身份证（CNIe）和旧版大卡有什么区别？","acceptedAnswer":{"@type":"Answer","text":"新版 CNIe 采用标准 CR80 卡片尺寸并内置加密芯片与背面 TD1 MRZ，旧版塑封大卡尺寸较大且仅正面底部含 2 行机读区。"}},{"@type":"Question","name":"法国银行提供的 RIB 文件可以用来做什么？","acceptedAnswer":{"@type":"Answer","text":"RIB（Relevé d’Identité Bancaire）包含完整的账户持有人姓名、法国地址、27 位 IBAN 与 BIC 代码，常用于工资代发、自动扣款及部分场景的地址核对。"}},{"@type":"Question","name":"法国地址证明的常规有效期是多久？","acceptedAnswer":{"@type":"Answer","text":"水电燃气与宽带账单通常要求 3 个月（90 天）内有效，年度个人所得税通知单（Avis d’imposition）一般当年有效。"}},{"@type":"Question","name":"如何通过法国官方渠道正规申请证件？","acceptedAnswer":{"@type":"Answer","text":"请直接通过 service-public.fr 查询材料清单，并在法国国家安全证件署（ants.gouv.fr）提交在线预申请。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -389,17 +389,34 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 法国 地区共 19 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>法国新版电子身份证（CNIe，2021 年起全面启用）已升级为 CR80 信用卡尺寸，采用法英双语字段并附背面 TD1 三行 MRZ 及数字防伪二维码；法国地址证明（Justificatif de domicile）广泛认可 3 个月内的 EDF 电费单、水费/宽带账单、税务通知单（Avis d’imposition）及 FR 开头 27 位 IBAN 银行对账单（RIB）。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.service-public.fr/" target="_blank" rel="noopener">法国政府公共服务门户 (service-public.fr)</a> — 法国身份证 CNI、护照与驾照官方办理指南</li>
+          
+          <li><a href="https://ants.gouv.fr/" target="_blank" rel="noopener">法国国家安全证件署 ANTS (ants.gouv.fr)</a> — 法国驾照与证件在线申办门户</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>国际民航组织 ICAO Doc 9303 与 ISO/IEC 7810 标准（icao.int）（https://www.icao.int/publications/pages/publication.aspx?docnum=9303）</td></tr>
+          <tr><td><strong>新版 CNIe 与欧盟驾照</strong></td><td>法国新版身份证尺寸 85.60 × 53.98 mm，背面含 TD1 MRZ 与居住地址；驾照由 ANTS 签发，符合欧盟 1–9 号字段布局。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>ID-1 卡片标准尺寸 85.60×53.98mm，TD3 护照页 125×88mm，推荐 300/600 DPI 印前与 OCR 采样</td></tr>
+          <tr><td><strong>法国 IBAN / RIB 规范</strong></td><td>法国银行账号（IBAN）为固定 27 位（FR + 2 校验位 + 23 位 BBAN），常见文件为银行出具的 RIB（Relevé d’Identité Bancaire）。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。</td></tr>
+          <tr><td><strong>地址证明（Justificatif de domicile）</strong></td><td>法国官方与银行普遍要求 3 个月内的 EDF/Engie 能源账单、座机宽带单或最新年度税单。</td></tr>
           
         </tbody>
       </table>
@@ -411,16 +428,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>法国目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 19 套 法国 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>法国新版电子身份证（CNIe）和旧版大卡有什么区别？</summary>
+          <p>新版 CNIe 采用标准 CR80 卡片尺寸并内置加密芯片与背面 TD1 MRZ，旧版塑封大卡尺寸较大且仅正面底部含 2 行机读区。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取法国真实有效的地址证明或证件？</summary>
-          <p>办理任何真实 KYC/KYB 核验请直接向发证机关、银行或公共事业官方渠道获取本人真实有效单据。</p>
+          <summary>法国银行提供的 RIB 文件可以用来做什么？</summary>
+          <p>RIB（Relevé d’Identité Bancaire）包含完整的账户持有人姓名、法国地址、27 位 IBAN 与 BIC 代码，常用于工资代发、自动扣款及部分场景的地址核对。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>法国地址证明的常规有效期是多久？</summary>
+          <p>水电燃气与宽带账单通常要求 3 个月（90 天）内有效，年度个人所得税通知单（Avis d’imposition）一般当年有效。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>如何通过法国官方渠道正规申请证件？</summary>
+          <p>请直接通过 service-public.fr 查询材料清单，并在法国国家安全证件署（ants.gouv.fr）提交在线预申请。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/kyc-rejection-checklist/" style="color:var(--brand);text-decoration:underline">KYC 与地址证明常见被拒原因排查清单</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/germany/" style="color:var(--brand);text-decoration:underline">德国模板目录（20）</a></li>
+        
+        <li><a href="/countries/italy/" style="color:var(--brand);text-decoration:underline">意大利模板目录（13）</a></li>
+        
+        <li><a href="/countries/united-kingdom/" style="color:var(--brand);text-decoration:underline">英国模板目录（66）</a></li>
+        
+        <li><a href="/countries/canada/" style="color:var(--brand);text-decoration:underline">加拿大模板目录（30）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -444,11 +493,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>

@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/atom+xml" title="KYCHelp｜文档版式与 UI 原型视觉研究目录" href="/atom.xml">
   <link rel="stylesheet" href="/styles.css?v=20261227h">
   
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"日本驾照护照与银行账单模板｜地址证明在线生成器","description":"收录日本地区共10套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/japan/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"日本","item":"https://kychelp.github.io/countries/japan/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"日本目录目前收录了哪些类型的文档样本？","acceptedAnswer":{"@type":"Answer","text":"共收录 10 套 日本 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。"}},{"@type":"Question","name":"如何合规获取日本真实有效的地址证明或证件？","acceptedAnswer":{"@type":"Answer","text":"日本驾照换领（外免切替）及住民票地址证明请前往当地警察署免许中心或区役所正规办理。"}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"日本驾照护照与银行账单模板｜地址证明在线生成器","description":"收录日本地区共10套驾照、护照、ID卡、银行账单与水电地址证明PSD/PDF模板，拆解当地证件编码与账单字段，支持在线生成预览与eKYC/OCR沙盒测试（非官方单据）。","url":"https://kychelp.github.io/countries/japan/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kychelp.github.io/"},{"@type":"ListItem","position":2,"name":"日本","item":"https://kychelp.github.io/countries/japan/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"日本驾照（外免切替）换领需要准备哪些官方材料？","acceptedAnswer":{"@type":"Answer","text":"需准备有效外国驾照原件、JAF（日本自动车联盟）官方日文翻译件、3 个月内住民票、护照及在留卡，预约当地警察署驾驶免许中心进行书面与实操审核。"}},{"@type":"Question","name":"在日本办理银行或券商开户，住民票怎么开最方便？","acceptedAnswer":{"@type":"Answer","text":"持本人 My Number 个人番号卡，可在全日本 7-Eleven、Lawson、FamilyMart 等便利店多功能复印机直接打印正式「住民票の写し」（费用约 200–300 日元），或前往所在区役所窗口领取。"}},{"@type":"Question","name":"日本驾照有底部 MRZ 机读码吗？OCR 识别难点在哪里？","acceptedAnswer":{"@type":"Answer","text":"日本驾照没有 ICAO MRZ 机读码，OCR 识别核心难点在于和历年份（令和/平成/昭和）与西历换算、汉字/假名混排地址以及右上角准驾车型矩阵格。"}},{"@type":"Question","name":"日本水电煤账单作为地址证明有什么格式要求？","acceptedAnswer":{"@type":"Answer","text":"一般需清晰显示本人完整姓名（与身份证件一致）、日本居住地址、公共事业机构名称（如东京电力/东京燃气）以及 3 个月内的签发日期。"}}]}]</script>
   
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body>
@@ -245,17 +245,36 @@
   <section class="seo-article">
     
       <h2>官方规范与字段结构校准</h2>
-      <p>本国家枢纽页整理了 日本 地区共 10 套常见身份与地址证明版式样本（涵盖驾照、护照、身份证、水电账单与银行对账单），并结合官方机构公开规范校准字段结构，助力研发与合规团队开展本地化 UI 原型及 OCR 沙盒测试。</p>
+      <p>日本身份与住址证明体系以高度规范的日文版式与和历/西历双纪年著称：日本驾驶免许证（驾照）采用 12 位免许编号、蓝/金/绿有效期色带与准驾种类网格，背面不设 MRZ；在留卡包含 12 位字母数字卡号（2 字母 + 8 数字 + 2 字母）；正规住址证明则以区役所/市役所签发的 3 个月内「住民票の写し」以及水电燃气账单为核心。本页整理日本高频单据字段结构，便于研发团队开展日文 OCR 与本地化表单校验测试。</p>
+
+      
+      <div class="trust-box">
+        <div class="trust-box-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          官方权威办理与事实核验入口
+        </div>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          
+          <li><a href="https://www.npa.go.jp/" target="_blank" rel="noopener">日本警察厅 (npa.go.jp)</a> — 日本驾驶免许证（驾照）与外免切替官方主管机构</li>
+          
+          <li><a href="https://www.mofa.go.jp/mofaj/toko/passport/" target="_blank" rel="noopener">日本外务省 (mofa.go.jp)</a> — 日本电子护照官方申办与换发门户</li>
+          
+          <li><a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener">出入国在留管理厅 (moj.go.jp)</a> — 在留卡（Residence Card）官方核发与验证机构</li>
+          
+        </ul>
+      </div>
+      
+
       
       <table class="field-table">
         <thead><tr><th>核验维度 / 机构规范</th><th>官方事实校准与字段特征</th></tr></thead>
         <tbody>
           
-          <tr><td><strong>官方基准机构</strong></td><td>日本警察厅（npa.go.jp）与法务省（https://www.npa.go.jp/）</td></tr>
+          <tr><td><strong>日本驾照（免许证）特征</strong></td><td>12 位编号（前 2 位为公安委员会代码、第 3-4 位为初次取得年份、第 11 位为校验位），有效期限按令和和历与西历并行标注。</td></tr>
           
-          <tr><td><strong>地区单据特征</strong></td><td>日本驾驶免许证包含 12 位免许编号、和历/西历有效期与准驾种类网格，无底部 MRZ</td></tr>
+          <tr><td><strong>日本护照与在留卡规范</strong></td><td>日本电子护照遵循 ICAO Doc 9303 TD3 规范（两行 44 位 MRZ）；在留卡内置 IC 芯片并印有在留资格与就劳限制栏位。</td></tr>
           
-          <tr><td><strong>正规获取指引</strong></td><td>日本驾照换领（外免切替）及住民票地址证明请前往当地警察署免许中心或区役所正规办理。</td></tr>
+          <tr><td><strong>日本正规地址证明（住民票）</strong></td><td>金融机构与电信开户通常要求 3 个月内由市区町村役所出具的住民票（可凭 My Number 卡在便利店多功能机打印）或公共事业账单。</td></tr>
           
         </tbody>
       </table>
@@ -267,16 +286,48 @@
       <div class="faq-list">
         
         <details class="faq-acc" open>
-          <summary>日本目录目前收录了哪些类型的文档样本？</summary>
-          <p>共收录 10 套 日本 地区驾照、护照、身份证、水电地址证明及银行对账单 PSD/PDF/Word 样本。</p>
+          <summary>日本驾照（外免切替）换领需要准备哪些官方材料？</summary>
+          <p>需准备有效外国驾照原件、JAF（日本自动车联盟）官方日文翻译件、3 个月内住民票、护照及在留卡，预约当地警察署驾驶免许中心进行书面与实操审核。</p>
         </details>
         
         <details class="faq-acc" >
-          <summary>如何合规获取日本真实有效的地址证明或证件？</summary>
-          <p>日本驾照换领（外免切替）及住民票地址证明请前往当地警察署免许中心或区役所正规办理。</p>
+          <summary>在日本办理银行或券商开户，住民票怎么开最方便？</summary>
+          <p>持本人 My Number 个人番号卡，可在全日本 7-Eleven、Lawson、FamilyMart 等便利店多功能复印机直接打印正式「住民票の写し」（费用约 200–300 日元），或前往所在区役所窗口领取。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>日本驾照有底部 MRZ 机读码吗？OCR 识别难点在哪里？</summary>
+          <p>日本驾照没有 ICAO MRZ 机读码，OCR 识别核心难点在于和历年份（令和/平成/昭和）与西历换算、汉字/假名混排地址以及右上角准驾车型矩阵格。</p>
+        </details>
+        
+        <details class="faq-acc" >
+          <summary>日本水电煤账单作为地址证明有什么格式要求？</summary>
+          <p>一般需清晰显示本人完整姓名（与身份证件一致）、日本居住地址、公共事业机构名称（如东京电力/东京燃气）以及 3 个月内的签发日期。</p>
         </details>
         
       </div>
+    
+
+    
+      <h2>配套白帽自检工具与关联目录</h2>
+      <ul>
+        
+        <li><a href="/guides/japan-license-juminhyo-guide/" style="color:var(--brand);text-decoration:underline">日本外免切替驾照与住民票地址证明办理全流程</a></li>
+        
+        <li><a href="/guides/poa-compliance-checker/" style="color:var(--brand);text-decoration:underline">免费地址证明 60/90 天时效与 300 DPI 本地自检工具</a></li>
+        
+        <li><a href="/guides/icao-9303-mrz-validator/" style="color:var(--brand);text-decoration:underline">ICAO 9303 护照 MRZ 机读码校验器</a></li>
+        
+        
+        <li><a href="/countries/china/" style="color:var(--brand);text-decoration:underline">中国模板目录（142）</a></li>
+        
+        <li><a href="/countries/singapore/" style="color:var(--brand);text-decoration:underline">新加坡模板目录（10）</a></li>
+        
+        <li><a href="/countries/australia/" style="color:var(--brand);text-decoration:underline">澳大利亚模板目录（24）</a></li>
+        
+        <li><a href="/countries/united-states/" style="color:var(--brand);text-decoration:underline">美国模板目录（302）</a></li>
+        
+      </ul>
     
   </section>
   
@@ -300,11 +351,12 @@
           <a href="/categories/financial-document/">银行账单与信用卡</a>
         </div>
         <div>
-          <h3>技术专题与规范</h3>
+          <h3>免费工具与官方指南</h3>
+          <a href="/guides/poa-compliance-checker/">POA 时效与 DPI 自检工具</a>
           <a href="/guides/icao-9303-mrz-validator/">ICAO 9303 MRZ 校验</a>
-          <a href="/guides/document-dpi-and-font-specs/">ISO 7810 DPI 与字体规范</a>
-          <a href="/guides/claude-code-compliance-guide/">Claude Code 合规与核验指南</a>
-          <a href="/about/">目录用途与限制</a>
+          <a href="/guides/hk-proof-of-address-guide/">香港住址证明办理清单</a>
+          <a href="/guides/us-real-id-poa-guide/">美国 REAL ID 与 POA 指南</a>
+          <a href="/guides/kyc-rejection-checklist/">KYC 常见被拒排查清单</a>
         </div>
         <div>
           <h3>外部归属与索引</h3>
