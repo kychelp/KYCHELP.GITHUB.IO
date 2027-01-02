@@ -10,10 +10,10 @@
 - [图片版权与许可说明](https://kychelp.github.io/license/)
 
 ## 分类目录（8 大类）
-- [水电账单与地址证明（366）](https://kychelp.github.io/categories/proof-of-address/)
+- [ID卡与身份证模板（79）](https://kychelp.github.io/categories/identity-document/)
 - [驾照模板（180）](https://kychelp.github.io/categories/driver-license/)
 - [护照模板（115）](https://kychelp.github.io/categories/passport/)
-- [ID卡与身份证模板（79）](https://kychelp.github.io/categories/identity-document/)
+- [水电账单与地址证明（366）](https://kychelp.github.io/categories/proof-of-address/)
 - [银行账单与信用卡（64）](https://kychelp.github.io/categories/financial-document/)
 - [企业注册与证书模板（210）](https://kychelp.github.io/categories/template/)
 - [收入及存款证明（1）](https://kychelp.github.io/categories/income-document/)
@@ -34,8 +34,8 @@
 - [印度尼西亚（13）](https://kychelp.github.io/countries/indonesia/)
 - [马来西亚（11）](https://kychelp.github.io/countries/malaysia/)
 - [越南（11）](https://kychelp.github.io/countries/vietnam/)
-- [新加坡（10）](https://kychelp.github.io/countries/singapore/)
 - [日本（10）](https://kychelp.github.io/countries/japan/)
+- [新加坡（10）](https://kychelp.github.io/countries/singapore/)
 - [波兰（10）](https://kychelp.github.io/countries/poland/)
 
 ## 站点地图
